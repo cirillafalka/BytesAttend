@@ -1,0 +1,17 @@
+{
+  "name": "Staff Leave Tracker",
+  "short_name": "Leave Tracker",
+  "description": "Aplikasi rekod cuti staf, kursus, CR, CK, dan laporan harian",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f1115",
+  "theme_color": "#38bdf8",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2693/2693507.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
