@@ -997,7 +997,7 @@
                   <label for="tarikhMulaInput">Tarikh mula</label>
                   <input type="date" id="tarikhMulaInput" onchange="selaraskanTarikhTamat()" />
                 </div>
-                <div>
+                <div id="wrapTarikhTamat" class="hidden">
                   <label for="tarikhTamatInput">Tarikh tamat</label>
                   <input type="date" id="tarikhTamatInput" onchange="kemaskiniPanduanTempoh()" />
                 </div>
@@ -1312,10 +1312,19 @@
 
     function kemaskiniPanduanTempoh() {
       const mula = document.getElementById('tarikhMulaInput').value;
-      const tamat = document.getElementById('tarikhTamatInput').value || mula;
+      const tamatEl = document.getElementById('tarikhTamatInput');
+      const wrapTamat = document.getElementById('wrapTarikhTamat');
       const cb = document.getElementById('lebihSatuHariCb').checked;
       const box = document.getElementById('kotakTempohPanduan');
 
+      if (wrapTamat) {
+        wrapTamat.classList.toggle('hidden', !cb);
+      }
+      if (!cb && mula && tamatEl) {
+        tamatEl.value = mula;
+      }
+
+      const tamat = tamatEl ? (tamatEl.value || mula) : mula;
       if (!mula) return;
       if (!cb) {
         box.textContent = `Tempoh: 1 hari · ${mula}`;
