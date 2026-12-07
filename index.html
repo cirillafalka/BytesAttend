@@ -583,6 +583,72 @@
       background: var(--bg-dark);
     }
 
+    /* CK MONTHLY FREQUENCY SUMMARY */
+    .ck-summary-box {
+      border: 1px solid var(--border);
+      background: #f9fbf8;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .ck-summary-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ck-summary-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .ck-summary-meta {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .ck-freq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .ck-freq-card {
+      background: var(--bg-card);
+      border: 1px solid #e7ebe5;
+      border-radius: 12px;
+      padding: 11px 13px;
+    }
+
+    .ck-freq-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .ck-freq-name {
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .ck-freq-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--stat-lime);
+      color: #1a2e05;
+      white-space: nowrap;
+    }
+
     .split-2 {
       display: grid;
       grid-template-columns: 1.5fr 1fr;
@@ -606,6 +672,7 @@
 
     input[type="text"],
     input[type="date"],
+    input[type="month"],
     select,
     textarea {
       width: 100%;
@@ -712,8 +779,17 @@
       margin-bottom: 14px;
     }
 
+    .ck-toolbar {
+      display: grid;
+      grid-template-columns: 180px 1.5fr auto;
+      gap: 10px;
+      align-items: start;
+      margin-bottom: 14px;
+    }
+
     .filter-toolbar input,
-    .filter-toolbar select {
+    .filter-toolbar select,
+    .ck-toolbar input {
       margin-bottom: 0;
     }
 
@@ -800,7 +876,8 @@
 
       .hero-grid,
       .bottom-grid,
-      .split-2 {
+      .split-2,
+      .ck-freq-grid {
         grid-template-columns: 1fr;
         gap: 12px;
       }
@@ -816,6 +893,7 @@
       }
 
       .filter-toolbar,
+      .ck-toolbar,
       .form-grid-2 {
         grid-template-columns: 1fr;
       }
@@ -1070,18 +1148,21 @@
           </div>
         </section>
 
-        <!-- 4. REKOD CK -->
+        <!-- 4. REKOD CUTI KECEMASAN (CK) -->
         <section id="pageCk" class="hidden">
           <div class="panel-card">
-            <h3 class="panel-title">Rekod Cuti Kuarantin / CK</h3>
-            <div class="panel-sub">Senarai khusus rekod yang mempunyai kategori atau catatan CK.</div>
+            <h3 class="panel-title">Rekod Cuti Kecemasan / CK</h3>
+            <div class="panel-sub">Senarai rekod Cuti Kecemasan (CK) mengikut bulan serta kekerapan staf mengambil CK.</div>
 
-            <div class="filter-toolbar" style="grid-template-columns: 1fr auto;">
+            <div class="ck-toolbar">
+              <input type="month" id="bulanCkInput" onchange="renderCkRekod()" />
               <input type="text" id="carianCk" placeholder="Cari nama, tarikh atau catatan..." oninput="renderCkRekod()" />
               <button class="btn-outline" onclick="muatSemulaData()">Muat semula</button>
             </div>
 
-            <div id="senaraiCkRekod">Memuatkan rekod CK...</div>
+            <div id="ringkasanCkBulanan" class="ck-summary-box">Memuatkan ringkasan bulanan...</div>
+
+            <div id="senaraiCkRekod">Memuatkan rekod Cuti Kecemasan...</div>
           </div>
         </section>
 
@@ -1157,6 +1238,18 @@
       return `${y}-${m}-${d}`;
     }
 
+    function todayYyyyMm() {
+      return todayYyyyMmDd().slice(0, 7);
+    }
+
+    function formatBulanMelayu(yyyyMm) {
+      const parts = String(yyyyMm || '').split('-');
+      if (parts.length !== 2) return yyyyMm || 'Semua bulan';
+      const bulan = ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'];
+      const idx = Math.max(0, Math.min(11, Number(parts[1]) - 1));
+      return `${bulan[idx]} ${parts[0]}`;
+    }
+
     function formatTarikhHeaderMelayu(yyyyMmDd) {
       const parts = String(yyyyMmDd || '').split('-');
       if (parts.length !== 3) return yyyyMmDd;
@@ -1183,13 +1276,14 @@
     document.getElementById('tarikhMulaInput').value = todayStr;
     document.getElementById('tarikhTamatInput').value = todayStr;
     document.getElementById('tarikhLaporanInput').value = todayStr;
+    document.getElementById('bulanCkInput').value = todayYyyyMm();
     updateDateWidget(todayStr);
 
     const pageConfig = {
       dashboard: { sec: 'pageDashboard', title: 'Selamat datang kembali', nav: 'navDashboard' },
       isytihar: { sec: 'pageIsytihar', title: 'Isytihar rekod baharu', nav: 'navIsytihar' },
       rekod: { sec: 'pageRekod', title: 'Semua rekod staf', nav: 'navRekod' },
-      ck: { sec: 'pageCk', title: 'Rekod Cuti Kuarantin', nav: 'navCk' },
+      ck: { sec: 'pageCk', title: 'Rekod Cuti Kecemasan', nav: 'navCk' },
       laporan: { sec: 'pageLaporan', title: 'Laporan harian', nav: 'navLaporan' }
     };
 
@@ -1364,9 +1458,68 @@
     }
 
     function renderCkRekod() {
+      const bulan = document.getElementById('bulanCkInput').value || '';
       const q = String(document.getElementById('carianCk').value || '').trim().toLowerCase();
-      const filtered = semuaRekod.filter(r => {
+
+      const ckBulanList = semuaRekod.filter(r => {
         if (!isRekodCk(r)) return false;
+        if (bulan && !String(r.tarikh || '').startsWith(bulan)) return false;
+        return true;
+      });
+
+      const kiraanMap = new Map();
+      ckBulanList.forEach(r => {
+        const nama = String(r.namaStaf || '').trim() || 'Tanpa Nama';
+        const key = nama.toLowerCase();
+        if (!kiraanMap.has(key)) {
+          kiraanMap.set(key, { nama, count: 0 });
+        }
+        kiraanMap.get(key).count += 1;
+      });
+
+      const rankingStaf = Array.from(kiraanMap.values()).sort((a, b) => {
+        if (b.count !== a.count) return b.count - a.count;
+        return a.nama.localeCompare(b.nama, 'ms');
+      });
+
+      const labelBulan = bulan ? formatBulanMelayu(bulan) : 'Semua Bulan';
+      const ringkasanEl = document.getElementById('ringkasanCkBulanan');
+
+      if (rankingStaf.length === 0) {
+        ringkasanEl.innerHTML = `
+          <div class="ck-summary-head" style="margin-bottom:0;">
+            <h4 class="ck-summary-title">Kekerapan Cuti Kecemasan — ${esc(labelBulan)}</h4>
+            <span class="ck-summary-meta">0 rekod CK</span>
+          </div>
+          <div style="font-size:0.82rem; color:var(--muted); margin-top:6px;">Tiada staf mengambil CK pada bulan ini.</div>
+        `;
+      } else {
+        const maxCk = Math.max(1, rankingStaf[0].count);
+        const cardsHtml = rankingStaf.map(staf => {
+          const pct = Math.round((staf.count / maxCk) * 100);
+          return `
+            <div class="ck-freq-card">
+              <div class="ck-freq-top">
+                <span class="ck-freq-name">${esc(staf.nama)}</span>
+                <span class="ck-freq-badge">${staf.count} kali</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:${pct}%;"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        ringkasanEl.innerHTML = `
+          <div class="ck-summary-head">
+            <h4 class="ck-summary-title">Kekerapan Cuti Kecemasan — ${esc(labelBulan)}</h4>
+            <span class="ck-summary-meta">${rankingStaf.length} staf · ${ckBulanList.length} rekod CK</span>
+          </div>
+          <div class="ck-freq-grid">${cardsHtml}</div>
+        `;
+      }
+
+      const filtered = ckBulanList.filter(r => {
         if (!q) return true;
         return String(r.namaStaf || '').toLowerCase().includes(q) ||
           String(r.tarikh || '').toLowerCase().includes(q) ||
@@ -1375,7 +1528,7 @@
 
       document.getElementById('senaraiCkRekod').innerHTML = renderStaffList(
         filtered,
-        'Tiada rekod CK ditemui.'
+        `Tiada rekod Cuti Kecemasan ditemui untuk ${labelBulan}.`
       );
     }
 
