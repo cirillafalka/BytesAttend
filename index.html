@@ -3,286 +3,1046 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#38bdf8" />
+  <meta name="theme-color" content="#141815" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/2693/2693507.png" />
-  <title>Staff Leave Tracker</title>
+  <title>Staffly — Leave Management</title>
   <style>
     :root {
-      --bg: #0f1115;
-      --card: #181b22;
-      --card-2: #1f2430;
-      --border: #2a2f3a;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #38bdf8;
-      --accent-text: #082f49;
-      --success: #22c55e;
-      --badge: #243447;
+      --bg-page: #f6f7f5;
+      --bg-sidebar: #f3f5f2;
+      --bg-card: #ffffff;
+      --bg-dark: #141815;
+      --bg-dark-2: #1e241f;
+      --border: #e5e8e4;
+      --text: #141815;
+      --muted: #6b7280;
+      --accent-green: #b7eb57;
+      --accent-green-dark: #2c4c08;
+      --stat-lime: #c4f363;
+      --stat-purple: #8f7ae6;
+      --stat-sky: #88d8f7;
+      --stat-coral: #fca48b;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
     body {
       margin: 0;
-      background: var(--bg);
+      background: linear-gradient(135deg, #f5f7f3 0%, #f8f9f7 55%, #eef7e4 100%);
       color: var(--text);
-      padding: 16px;
-      padding-bottom: 48px;
+      min-height: 100vh;
     }
-    .container { max-width: 720px; margin: 0 auto; }
-    .header-row {
+
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 240px;
+      flex-shrink: 0;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--bg-dark);
+      color: var(--accent-green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .workspace-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 0 8px 8px;
+      text-transform: uppercase;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: #374151;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(20, 24, 21, 0.05);
+    }
+
+    .nav-btn.active {
+      background: var(--bg-dark);
+      color: #ffffff;
+    }
+
+    .install-card {
+      background: var(--bg-dark);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 16px;
+    }
+
+    .install-card-tag {
+      font-size: 0.72rem;
+      color: #9ca3af;
+      margin-bottom: 4px;
+    }
+
+    .install-card-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+
+    .install-card-btn {
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--bg-dark);
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* MOBILE TOP NAV */
+    .mobile-topbar {
+      display: none;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .mobile-top-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    h1 { font-size: 1.35rem; margin: 0; }
-    .header-actions { display: flex; gap: 8px; }
-    .refresh-btn {
-      padding: 8px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .install-btn {
-      padding: 8px 12px;
-      border-radius: 10px;
-      border: none;
-      background: var(--accent);
-      color: var(--accent-text);
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 6px;
-      margin-bottom: 16px;
-    }
-    @media (max-width: 600px) {
-      .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    .tab-btn {
-      padding: 10px 8px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--muted);
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.84rem;
-      cursor: pointer;
-      text-align: center;
-    }
-    .tab-btn.active {
-      background: var(--accent);
-      color: var(--accent-text);
-      border-color: var(--accent);
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-    .section-title { font-size: 1rem; font-weight: 700; margin: 0 0 10px; }
-    .muted-note { font-size: 0.84rem; color: var(--muted); margin-bottom: 12px; }
-    label { display: block; font-size: 0.88rem; color: var(--muted); margin-bottom: 6px; }
-    input, select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #111318;
-      color: var(--text);
-      font-size: 0.95rem;
-      margin-bottom: 12px;
-    }
-    .checkbox-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: #111318;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
-      cursor: pointer;
-    }
-    .checkbox-row input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      margin: 0;
-      accent-color: var(--accent);
-    }
-    .checkbox-label { margin: 0; font-size: 0.9rem; color: var(--text); cursor: pointer; }
-    .btn {
-      width: 100%;
-      padding: 12px 14px;
-      border: none;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-primary { background: var(--accent); color: var(--accent-text); }
-    .btn-copy {
-      background: #232732;
-      color: var(--text);
-      border: 1px solid var(--border);
-      margin-top: 10px;
-    }
-    .record-item {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
       margin-bottom: 10px;
     }
-    .record-top {
+
+    .mobile-nav-scroll {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .mobile-nav-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      color: #374151;
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .mobile-nav-btn.active {
+      background: var(--bg-dark);
+      color: #ffffff;
+      border-color: var(--bg-dark);
+    }
+
+    /* MAIN CONTENT */
+    .main-area {
+      flex: 1;
+      padding: 24px 28px 48px;
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 6px;
+      gap: 16px;
+      margin-bottom: 20px;
     }
-    .staff-name { font-weight: 700; font-size: 0.98rem; }
-    .badge {
-      background: var(--badge);
-      color: var(--accent);
-      font-size: 0.76rem;
-      font-weight: 600;
-      padding: 4px 8px;
+
+    .date-kicker {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .page-heading {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .page-heading span.dot {
+      color: #65a30d;
+    }
+
+    .user-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .pill-circle {
+      width: 34px;
+      height: 34px;
       border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      color: #374151;
+    }
+
+    .pill-hr {
+      background: #fde68a;
+      color: #78350f;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 7px 10px;
+      border-radius: 999px;
+    }
+
+    /* DASHBOARD TOP GRID */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.75fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .hero-dark-card {
+      background: var(--bg-dark);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      color: #d1d5db;
+      margin-bottom: 14px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent-green);
+    }
+
+    .hero-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.18;
+      margin: 0 0 10px;
+      max-width: 440px;
+    }
+
+    .hero-desc {
+      font-size: 0.86rem;
+      color: #9ca3af;
+      line-height: 1.45;
+      margin: 0 0 18px;
+      max-width: 420px;
+    }
+
+    .hero-cta {
+      border: none;
+      border-radius: 999px;
+      background: var(--accent-green);
+      color: var(--accent-green-dark);
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 10px 16px;
+      cursor: pointer;
+    }
+
+    .date-widget-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .date-widget-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .date-ring-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 10px auto;
+      width: 112px;
+      height: 112px;
+      border-radius: 999px;
+      border: 7px solid #e5e7eb;
+      border-top-color: #84cc16;
+      border-right-color: #84cc16;
+    }
+
+    .date-day-num {
+      font-size: 1.8rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .date-month-lbl {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .mini-date-input {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.78rem;
+      color: var(--text);
+      background: #fafafa;
+    }
+
+    /* 4 COLOR STAT CARDS */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      border-radius: 18px;
+      padding: 16px;
+      min-height: 118px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stat-lime { background: var(--stat-lime); color: #1a2e05; }
+    .stat-purple { background: var(--stat-purple); color: #ffffff; }
+    .stat-sky { background: var(--stat-sky); color: #0c2d48; }
+    .stat-coral { background: var(--stat-coral); color: #3b1208; }
+
+    .stat-icon-box {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .stat-num {
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-top: 10px;
+    }
+
+    .stat-lbl {
+      font-size: 0.78rem;
+      font-weight: 600;
+      opacity: 0.88;
+      margin-top: 2px;
+    }
+
+    /* BOTTOM DASHBOARD GRID */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 16px;
+    }
+
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .panel-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .link-btn {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .staff-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid #eef0ed;
+      border-radius: 14px;
+      margin-bottom: 10px;
+      background: #fcfdfb;
+    }
+
+    .staff-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .avatar-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 700;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .staff-name-txt {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .staff-sub-txt {
+      font-size: 0.78rem;
+      color: var(--muted);
+      word-break: break-word;
+    }
+
+    .cat-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #4338ca;
       white-space: nowrap;
     }
-    .record-meta { font-size: 0.84rem; color: var(--muted); }
-    pre.report-box {
+
+    /* BREAKDOWN BARS */
+    .bar-item {
+      margin-bottom: 14px;
+    }
+
+    .bar-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      margin-bottom: 5px;
+    }
+
+    .bar-track {
+      height: 6px;
+      border-radius: 999px;
+      background: #eef0ed;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--bg-dark);
+    }
+
+    /* FORM & OTHER PAGES */
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 5px;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    textarea {
+      min-height: 86px;
+      resize: vertical;
+    }
+
+    .check-box-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      background: #fafafa;
+      font-size: 0.85rem;
+    }
+
+    .check-box-row input {
+      margin: 0;
+      width: 16px;
+      height: 16px;
+    }
+
+    .btn-dark {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      background: var(--bg-dark);
+      color: #ffffff;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-outline {
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--text);
+      padding: 9px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .guide-dark-card {
+      background: var(--bg-dark);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 20px;
+    }
+
+    .guide-step {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--accent-green);
+      color: var(--accent-green-dark);
+      font-size: 0.75rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .tempoh-pill {
+      background: var(--bg-dark-2);
+      color: var(--accent-green);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    .filter-toolbar {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr auto;
+      gap: 10px;
+      align-items: start;
+      margin-bottom: 14px;
+    }
+
+    .filter-toolbar input,
+    .filter-toolbar select {
+      margin-bottom: 0;
+    }
+
+    .report-pre {
+      background: var(--bg-dark);
+      color: #f3f4f6;
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 0.85rem;
+      line-height: 1.55;
       white-space: pre-wrap;
       word-break: break-word;
-      background: #111318;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
       margin: 0;
-      font-size: 0.92rem;
-      line-height: 1.5;
-      color: var(--text);
     }
-    .status { margin-top: 10px; font-size: 0.88rem; color: var(--success); min-height: 20px; }
-    .empty-state { text-align: center; color: var(--muted); padding: 20px 10px; font-size: 0.9rem; }
-    .hidden { display: none; }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #15803d;
+      min-height: 18px;
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--muted);
+      padding: 24px 10px;
+      font-size: 0.86rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 920px) {
+      .sidebar {
+        display: none;
+      }
+
+      .mobile-topbar {
+        display: block;
+      }
+
+      .main-area {
+        padding: 16px 14px 44px;
+      }
+
+      .page-heading {
+        font-size: 1.5rem;
+      }
+
+      .hero-grid,
+      .bottom-grid,
+      .split-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .filter-toolbar,
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="header-row">
-      <h1>Staff Leave Tracker</h1>
-      <div class="header-actions">
-        <button class="install-btn hidden" id="installAppBtn" onclick="pasangAplikasi()">Install App</button>
-        <button class="refresh-btn" onclick="muatSemulaData()">Muat Semula</button>
-      </div>
-    </div>
+  <div class="app-shell">
+    <!-- SIDEBAR DESKTOP -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand-box">
+          <div class="brand-icon">✓</div>
+          <div>
+            <div class="brand-title">Staffly.</div>
+            <div class="brand-sub">Leave management</div>
+          </div>
+        </div>
 
-    <div class="tabs">
-      <button class="tab-btn active" id="tabHariIniBtn" onclick="switchTab('hariIni')">1. Hari Ini</button>
-      <button class="tab-btn" id="tabIsytiharBtn" onclick="switchTab('isytihar')">2. Isytihar</button>
-      <button class="tab-btn" id="tabKategoriBtn" onclick="switchTab('kategori')">3. Kategori</button>
-      <button class="tab-btn" id="tabCkBtn" onclick="switchTab('ck')">4. Rekod CK</button>
-      <button class="tab-btn" id="tabLaporanBtn" onclick="switchTab('laporan')">5. Laporan</button>
-    </div>
-
-    <!-- PAPARAN 1: REKOD HARI INI -->
-    <div id="hariIniSection" class="card">
-      <div class="section-title">Rekod Hari Ini</div>
-      <div class="muted-note">Paparan rekod mengikut tarikh dipilih (lalai: tarikh hari ini).</div>
-      <label for="tarikhHariIni">Pilih Tarikh</label>
-      <input type="date" id="tarikhHariIni" onchange="renderHariIni()" />
-      <div id="senaraiHariIni">Memuatkan rekod...</div>
-    </div>
-
-    <!-- PAPARAN 2: ISYTIHAR (BORANG) -->
-    <div id="isytiharSection" class="card hidden">
-      <div class="section-title">Borang Isytihar</div>
-      <div class="muted-note">Untuk CR atau Kursus berbilang hari, aktifkan Tarikh Tamat supaya sistem rekodkan setiap hari secara automatik.</div>
-
-      <label for="namaInput">Nama Staf</label>
-      <input type="text" id="namaInput" placeholder="Contoh: Siti Nurhaliza" required />
-
-      <label for="kategoriInput">Kategori</label>
-      <select id="kategoriInput" onchange="kemaskiniPilihanTarikh()">
-        <option value="CR / CK / CS">CR / CK / CS</option>
-        <option value="KURSUS / BENGKEL / MESY /KERJA LUAR">KURSUS / BENGKEL / MESY /KERJA LUAR</option>
-        <option value="HARI BEKERJA HIBRID (HBH)">HARI BEKERJA HIBRID (HBH)</option>
-        <option value="LAIN-LAIN">LAIN-LAIN</option>
-      </select>
-
-      <label for="tarikhMulaInput">Tarikh Mula</label>
-      <input type="date" id="tarikhMulaInput" onchange="selaraskanTarikhTamat()" required />
-
-      <div class="checkbox-row" onclick="toggleJulatDariBaris()">
-        <input type="checkbox" id="gunaJulatCheckbox" onchange="kemaskiniJulatUi()" onclick="event.stopPropagation()" />
-        <label for="gunaJulatCheckbox" class="checkbox-label">Berbilang hari (ada Tarikh Tamat — sesuai untuk CR / Kursus)</label>
+        <div class="workspace-label">Workspace</div>
+        <nav class="nav-list">
+          <button class="nav-btn active" id="navDashboard" onclick="goPage('dashboard')">
+            <span>⊞</span><span>Dashboard</span>
+          </button>
+          <button class="nav-btn" id="navIsytihar" onclick="goPage('isytihar')">
+            <span>+</span><span>Isytihar Cuti</span>
+          </button>
+          <button class="nav-btn" id="navRekod" onclick="goPage('rekod')">
+            <span>≡</span><span>Semua Rekod</span>
+          </button>
+          <button class="nav-btn" id="navCk" onclick="goPage('ck')">
+            <span>✓</span><span>Rekod CK</span>
+          </button>
+          <button class="nav-btn" id="navLaporan" onclick="goPage('laporan')">
+            <span>ılı</span><span>Laporan</span>
+          </button>
+        </nav>
       </div>
 
-      <div id="tarikhTamatWrap" class="hidden">
-        <label for="tarikhTamatInput">Tarikh Tamat</label>
-        <input type="date" id="tarikhTamatInput" onchange="kiraRingkasanHari()" />
-        <div class="muted-note" id="ringkasanHariText">Tempoh: 1 hari</div>
+      <div class="install-card">
+        <div class="install-card-tag">Akses pantas</div>
+        <div class="install-card-title">Pasang aplikasi pada peranti anda.</div>
+        <button class="install-card-btn" onclick="pasangAplikasi()">Pasang Staffly</button>
       </div>
+    </aside>
 
-      <label for="catatanInput">Jenis / Catatan</label>
-      <input type="text" id="catatanInput" placeholder="Contoh: CR, Kursus 3 Hari, CK, CS" />
+    <!-- MAIN WRAPPER -->
+    <div style="flex: 1; min-width: 0;">
+      <!-- MOBILE TOP BAR -->
+      <header class="mobile-topbar">
+        <div class="mobile-top-row">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <div class="brand-icon" style="width: 30px; height: 30px; font-size: 0.9rem;">✓</div>
+            <div>
+              <div style="font-weight: 800; font-size: 0.92rem;">Staffly.</div>
+              <div style="font-size: 0.7rem; color: var(--muted);">Leave management</div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 6px; align-items: center;">
+            <button class="btn-outline" style="padding: 6px 10px; font-size: 0.75rem;" onclick="pasangAplikasi()">Pasang</button>
+            <span class="pill-hr">HR</span>
+          </div>
+        </div>
+        <div class="mobile-nav-scroll">
+          <button class="mobile-nav-btn active" id="mNavDashboard" onclick="goPage('dashboard')">Dashboard</button>
+          <button class="mobile-nav-btn" id="mNavIsytihar" onclick="goPage('isytihar')">+ Isytihar Cuti</button>
+          <button class="mobile-nav-btn" id="mNavRekod" onclick="goPage('rekod')">Semua Rekod</button>
+          <button class="mobile-nav-btn" id="mNavCk" onclick="goPage('ck')">Rekod CK</button>
+          <button class="mobile-nav-btn" id="mNavLaporan" onclick="goPage('laporan')">Laporan</button>
+        </div>
+      </header>
 
-      <button class="btn btn-primary" onclick="hantarIsytihar()">Simpan Rekod</button>
-      <div class="status" id="simpanStatus"></div>
-    </div>
+      <main class="main-area">
+        <div class="top-bar">
+          <div>
+            <div class="date-kicker" id="tarikhHariMelayu">Selasa, 8 Disember 2026</div>
+            <h1 class="page-heading" id="tajukHalaman">Selamat datang kembali<span class="dot">.</span></h1>
+          </div>
+          <div class="user-pills">
+            <div class="pill-circle" title="Muat semula data" onclick="muatSemulaData()" style="cursor:pointer;">⟳</div>
+            <div class="pill-hr">HR</div>
+          </div>
+        </div>
 
-    <!-- PAPARAN 3: REKOD MENGIKUT KATEGORI -->
-    <div id="kategoriSection" class="card hidden">
-      <div class="section-title">Rekod Mengikut Kategori</div>
-      <div class="muted-note">Pilih kategori untuk melihat rekod staf yang berkaitan.</div>
+        <!-- 1. DASHBOARD -->
+        <section id="pageDashboard">
+          <div class="hero-grid">
+            <div class="hero-dark-card">
+              <div class="live-badge">
+                <span class="live-dot"></span>
+                <span>Gambaran langsung pasukan</span>
+              </div>
+              <h2 class="hero-title">Urus keberadaan staf dengan lebih tenang.</h2>
+              <p class="hero-desc">Semak siapa yang bercuti, berkursus atau bekerja secara hibrid dalam satu paparan yang mudah.</p>
+              <button class="hero-cta" onclick="goPage('isytihar')">+ Isytihar rekod baharu</button>
+            </div>
 
-      <label for="pilihKategori">Kategori</label>
-      <select id="pilihKategori" onchange="renderKategori()">
-        <option value="SEMUA">Semua Kategori</option>
-        <option value="CR / CK / CS">CR / CK / CS</option>
-        <option value="KURSUS / BENGKEL / MESY /KERJA LUAR">KURSUS / BENGKEL / MESY /KERJA LUAR</option>
-        <option value="HARI BEKERJA HIBRID (HBH)">HARI BEKERJA HIBRID (HBH)</option>
-        <option value="LAIN-LAIN">LAIN-LAIN</option>
-      </select>
+            <div class="date-widget-card">
+              <div class="date-widget-top">
+                <span>Tarikh paparan</span>
+                <input type="date" id="tarikhDashboard" class="mini-date-input" onchange="renderDashboard()" />
+              </div>
+              <div class="date-ring-wrap">
+                <div class="date-day-num" id="ringHari">08</div>
+                <div class="date-month-lbl" id="ringBulan">DIS</div>
+              </div>
+              <div style="text-align:center; font-size:0.75rem; color:var(--muted);" id="ringPenuh">08/12/2026</div>
+            </div>
+          </div>
 
-      <div id="senaraiKategori">Memuatkan rekod...</div>
-    </div>
+          <div class="stats-grid">
+            <div class="stat-card stat-lime">
+              <div class="stat-icon-box">👥</div>
+              <div>
+                <div class="stat-num" id="statJumlahHariIni">0</div>
+                <div class="stat-lbl">Jumlah rekod hari ini</div>
+              </div>
+            </div>
+            <div class="stat-card stat-purple">
+              <div class="stat-icon-box">✉</div>
+              <div>
+                <div class="stat-num" id="statCrCkCs">0</div>
+                <div class="stat-lbl">Cuti / CR / CK / CS</div>
+              </div>
+            </div>
+            <div class="stat-card stat-sky">
+              <div class="stat-icon-box">🎓</div>
+              <div>
+                <div class="stat-num" id="statKursus">0</div>
+                <div class="stat-lbl">Kursus &amp; urusan luar</div>
+              </div>
+            </div>
+            <div class="stat-card stat-coral">
+              <div class="stat-icon-box">⌂</div>
+              <div>
+                <div class="stat-num" id="statHbh">0</div>
+                <div class="stat-lbl">Hari bekerja hibrid</div>
+              </div>
+            </div>
+          </div>
 
-    <!-- PAPARAN 4: REKOD ORANG AMEK CK -->
-    <div id="ckSection" class="card hidden">
-      <div class="section-title">Rekod Cuti Kuarantin / CK</div>
-      <div class="muted-note">Menyenaraikan rekod yang mempunyai catatan atau kategori CK.</div>
+          <div class="bottom-grid">
+            <div class="panel-card">
+              <div class="panel-header">
+                <h3 class="panel-title">Siapa tiada hari ini?</h3>
+                <button class="link-btn" onclick="goPage('rekod')">Lihat semua →</button>
+              </div>
+              <div class="panel-sub">Rekod staf berdasarkan tarikh yang dipilih.</div>
+              <div id="senaraiHariIniDash">Memuatkan rekod...</div>
+            </div>
 
-      <label for="carianCk">Tapis Nama atau Tarikh (Pilihan)</label>
-      <input type="text" id="carianCk" placeholder="Contoh: 2026-12-08 atau nama staf" oninput="renderCk()" />
+            <div class="panel-card">
+              <h3 class="panel-title">Pecahan kategori</h3>
+              <div class="panel-sub">Distribusi semua rekod semasa.</div>
+              <div id="pecahanKategoriBox">Memuatkan pecahan...</div>
+            </div>
+          </div>
+        </section>
 
-      <div id="senaraiCk">Memuatkan rekod CK...</div>
-    </div>
+        <!-- 2. ISYTIHAR CUTI -->
+        <section id="pageIsytihar" class="hidden">
+          <div class="split-2">
+            <div class="panel-card">
+              <h3 class="panel-title">Isytihar rekod staf</h3>
+              <div class="panel-sub">Lengkapkan maklumat di bawah. Rekod berbilang hari akan disimpan secara automatik.</div>
 
-    <!-- PAPARAN 5: LAPORAN HARIAN -->
-    <div id="laporanSection" class="card hidden">
-      <div class="section-title">Laporan Harian</div>
-      <div class="muted-note">Jana teks laporan mengikut tarikh dan salin terus ke WhatsApp.</div>
+              <label for="namaStafInput">Nama staf</label>
+              <input type="text" id="namaStafInput" placeholder="Contoh: Nur Aina Binti Rahman" />
 
-      <label for="tarikhLaporan">Tarikh laporan</label>
-      <input type="date" id="tarikhLaporan" onchange="muatLaporan()" />
+              <label for="kategoriInput">Kategori</label>
+              <select id="kategoriInput" onchange="kemaskiniPilihanTarikh()">
+                <option value="CR / CK / CS">CR / CK / CS</option>
+                <option value="KURSUS / BENGKEL / MESY /KERJA LUAR">KURSUS / BENGKEL / MESY /KERJA LUAR</option>
+                <option value="HARI BEKERJA HIBRID (HBH)">HARI BEKERJA HIBRID (HBH)</option>
+                <option value="LAIN-LAIN">LAIN-LAIN</option>
+              </select>
 
-      <pre class="report-box" id="teksLaporan">Memuatkan laporan...</pre>
+              <div class="form-grid-2">
+                <div>
+                  <label for="tarikhMulaInput">Tarikh mula</label>
+                  <input type="date" id="tarikhMulaInput" onchange="selaraskanTarikhTamat()" />
+                </div>
+                <div>
+                  <label for="tarikhTamatInput">Tarikh tamat</label>
+                  <input type="date" id="tarikhTamatInput" onchange="kemaskiniPanduanTempoh()" />
+                </div>
+              </div>
 
-      <button class="btn btn-copy" onclick="salinWhatsApp()">Salin untuk WhatsApp</button>
-      <div class="status" id="salinStatus"></div>
+              <label class="check-box-row">
+                <input type="checkbox" id="lebihSatuHariCb" onchange="kemaskiniPanduanTempoh()" />
+                <span>Rekod ini melibatkan lebih daripada satu hari</span>
+              </label>
+
+              <label for="catatanInput">Jenis / catatan</label>
+              <textarea id="catatanInput" placeholder="Tambah catatan ringkas untuk rujukan (contoh: CK, CS, CR, Kursus)..."></textarea>
+
+              <button class="btn-dark" onclick="simpanRekodBaru()">Simpan rekod</button>
+              <div class="status-msg" id="statusSimpan"></div>
+            </div>
+
+            <div class="guide-dark-card">
+              <h3 class="panel-title" style="color:#ffffff; margin-bottom:4px;">Semak sebelum simpan</h3>
+              <div class="panel-sub" style="color:#9ca3af;">Tiga langkah ringkas untuk rekod yang tepat.</div>
+
+              <div class="guide-step">
+                <div class="step-num">01</div>
+                <div>
+                  <div style="font-weight:700; font-size:0.86rem;">Identiti staf</div>
+                  <div style="font-size:0.78rem; color:#9ca3af;">Masukkan nama penuh staf.</div>
+                </div>
+              </div>
+
+              <div class="guide-step">
+                <div class="step-num">02</div>
+                <div>
+                  <div style="font-weight:700; font-size:0.86rem;">Kategori &amp; tarikh</div>
+                  <div style="font-size:0.78rem; color:#9ca3af;">Pilih sebab dan tempoh yang betul.</div>
+                </div>
+              </div>
+
+              <div class="guide-step">
+                <div class="step-num">03</div>
+                <div>
+                  <div style="font-weight:700; font-size:0.86rem;">Simpan rekod</div>
+                  <div style="font-size:0.78rem; color:#9ca3af;">Data dihantar terus ke Google Sheets.</div>
+                </div>
+              </div>
+
+              <div class="tempoh-pill" id="kotakTempohPanduan">Tempoh: 1 hari · 2026-12-08</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. SEMUA REKOD -->
+        <section id="pageRekod" class="hidden">
+          <div class="panel-card">
+            <h3 class="panel-title">Semua rekod staf</h3>
+            <div class="panel-sub">Cari dan tapis rekod berdasarkan kategori.</div>
+
+            <div class="filter-toolbar">
+              <input type="text" id="carianSemua" placeholder="Cari nama, tarikh atau catatan..." oninput="renderSemuaRekod()" />
+              <select id="tapisKategoriSemua" onchange="renderSemuaRekod()">
+                <option value="SEMUA">Semua kategori</option>
+                <option value="CR / CK / CS">CR / CK / CS</option>
+                <option value="KURSUS / BENGKEL / MESY /KERJA LUAR">KURSUS / BENGKEL / MESY /KERJA LUAR</option>
+                <option value="HARI BEKERJA HIBRID (HBH)">HARI BEKERJA HIBRID (HBH)</option>
+                <option value="LAIN-LAIN">LAIN-LAIN</option>
+              </select>
+              <button class="btn-outline" onclick="muatSemulaData()">Muat semula</button>
+            </div>
+
+            <div id="senaraiSemuaRekod">Memuatkan rekod...</div>
+          </div>
+        </section>
+
+        <!-- 4. REKOD CK -->
+        <section id="pageCk" class="hidden">
+          <div class="panel-card">
+            <h3 class="panel-title">Rekod Cuti Kuarantin / CK</h3>
+            <div class="panel-sub">Senarai khusus rekod yang mempunyai kategori atau catatan CK.</div>
+
+            <div class="filter-toolbar" style="grid-template-columns: 1fr auto;">
+              <input type="text" id="carianCk" placeholder="Cari nama, tarikh atau catatan..." oninput="renderCkRekod()" />
+              <button class="btn-outline" onclick="muatSemulaData()">Muat semula</button>
+            </div>
+
+            <div id="senaraiCkRekod">Memuatkan rekod CK...</div>
+          </div>
+        </section>
+
+        <!-- 5. LAPORAN HARIAN -->
+        <section id="pageLaporan" class="hidden">
+          <div class="split-2">
+            <div class="panel-card">
+              <h3 class="panel-title">Laporan harian</h3>
+              <div class="panel-sub">Jana teks laporan dan salin terus untuk dikongsi di WhatsApp.</div>
+
+              <label for="tarikhLaporanInput">Tarikh laporan</label>
+              <input type="date" id="tarikhLaporanInput" onchange="muatLaporanHarian()" />
+
+              <pre class="report-pre" id="teksLaporanPre">Memuatkan laporan...</pre>
+              <div class="status-msg" id="statusSalin"></div>
+            </div>
+
+            <div class="panel-card">
+              <h3 class="panel-title">Sedia untuk dikongsi?</h3>
+              <div class="panel-sub">Salin laporan yang telah dijana dan tampal terus ke kumpulan WhatsApp anda.</div>
+              <button class="btn-dark" onclick="salinLaporanWhatsapp()">Salin laporan</button>
+            </div>
+          </div>
+        </section>
+      </main>
     </div>
   </div>
 
@@ -293,16 +1053,17 @@
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredPrompt = e;
-      document.getElementById('installAppBtn').classList.remove('hidden');
     });
 
     function pasangAplikasi() {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      deferredPrompt.userChoice.then(() => {
-        deferredPrompt = null;
-        document.getElementById('installAppBtn').classList.add('hidden');
-      });
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(() => {
+          deferredPrompt = null;
+        });
+      } else {
+        alert('Untuk memasang Staffly:\n• Android (Chrome): ketik menu ⋮ > Install app / Add to Home screen.\n• iPhone (Safari): ketik Share > Add to Home Screen.');
+      }
     }
 
     if ('serviceWorker' in navigator) {
@@ -311,9 +1072,9 @@
       });
     }
 
-    let semuaRekodCache = [];
+    let semuaRekod = [];
 
-    function todayStr() {
+    function todayYyyyMmDd() {
       const now = new Date();
       const y = now.getFullYear();
       const m = String(now.getMonth() + 1).padStart(2, '0');
@@ -321,35 +1082,149 @@
       return `${y}-${m}-${d}`;
     }
 
-    document.getElementById('tarikhHariIni').value = todayStr();
-    document.getElementById('tarikhMulaInput').value = todayStr();
-    document.getElementById('tarikhTamatInput').value = todayStr();
-    document.getElementById('tarikhLaporan').value = todayStr();
-
-    function toggleJulatDariBaris() {
-      const cb = document.getElementById('gunaJulatCheckbox');
-      cb.checked = !cb.checked;
-      kemaskiniJulatUi();
+    function formatTarikhHeaderMelayu(yyyyMmDd) {
+      const parts = String(yyyyMmDd || '').split('-');
+      if (parts.length !== 3) return yyyyMmDd;
+      const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      const hari = ['Ahad', 'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu'];
+      const bulan = ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'];
+      return `${hari[dt.getDay()]}, ${dt.getDate()} ${bulan[dt.getMonth()]} ${dt.getFullYear()}`;
     }
 
-    function kemaskiniJulatUi() {
-      const aktif = document.getElementById('gunaJulatCheckbox').checked;
-      document.getElementById('tarikhTamatWrap').classList.toggle('hidden', !aktif);
-      if (aktif) {
-        selaraskanTarikhTamat();
-        kiraRingkasanHari();
-      } else {
-        document.getElementById('tarikhTamatInput').value = document.getElementById('tarikhMulaInput').value;
+    function updateDateWidget(yyyyMmDd) {
+      const parts = String(yyyyMmDd || '').split('-');
+      const bulanRingkas = ['JAN', 'FEB', 'MAC', 'APR', 'MEI', 'JUN', 'JUL', 'OGO', 'SEP', 'OKT', 'NOV', 'DIS'];
+      if (parts.length === 3) {
+        document.getElementById('ringHari').textContent = parts[2];
+        const mIdx = Math.max(0, Math.min(11, Number(parts[1]) - 1));
+        document.getElementById('ringBulan').textContent = bulanRingkas[mIdx];
+        document.getElementById('ringPenuh').textContent = `${parts[2]}/${parts[1]}/${parts[0]}`;
+        document.getElementById('tarikhHariMelayu').textContent = formatTarikhHeaderMelayu(yyyyMmDd);
       }
+    }
+
+    const todayStr = todayYyyyMmDd();
+    document.getElementById('tarikhDashboard').value = todayStr;
+    document.getElementById('tarikhMulaInput').value = todayStr;
+    document.getElementById('tarikhTamatInput').value = todayStr;
+    document.getElementById('tarikhLaporanInput').value = todayStr;
+    updateDateWidget(todayStr);
+
+    const pageConfig = {
+      dashboard: { sec: 'pageDashboard', title: 'Selamat datang kembali', nav: 'navDashboard', mNav: 'mNavDashboard' },
+      isytihar: { sec: 'pageIsytihar', title: 'Isytihar rekod baharu', nav: 'navIsytihar', mNav: 'mNavIsytihar' },
+      rekod: { sec: 'pageRekod', title: 'Semua rekod staf', nav: 'navRekod', mNav: 'mNavRekod' },
+      ck: { sec: 'pageCk', title: 'Rekod Cuti Kuarantin', nav: 'navCk', mNav: 'mNavCk' },
+      laporan: { sec: 'pageLaporan', title: 'Laporan harian', nav: 'navLaporan', mNav: 'mNavLaporan' }
+    };
+
+    function goPage(key) {
+      Object.keys(pageConfig).forEach(k => {
+        const active = k === key;
+        document.getElementById(pageConfig[k].sec).classList.toggle('hidden', !active);
+        const dBtn = document.getElementById(pageConfig[k].nav);
+        const mBtn = document.getElementById(pageConfig[k].mNav);
+        if (dBtn) dBtn.classList.toggle('active', active);
+        if (mBtn) mBtn.classList.toggle('active', active);
+      });
+
+      const cfg = pageConfig[key];
+      document.getElementById('tajukHalaman').innerHTML = `${esc(cfg.title)}<span class="dot">.</span>`;
+
+      if (key === 'dashboard') renderDashboard();
+      if (key === 'rekod') renderSemuaRekod();
+      if (key === 'ck') renderCkRekod();
+      if (key === 'laporan') muatLaporanHarian();
+      if (key === 'isytihar') kemaskiniPanduanTempoh();
+    }
+
+    function esc(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getInitials(nama) {
+      const clean = String(nama || '').trim();
+      if (!clean) return 'S';
+      const parts = clean.split(/\s+/);
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function renderStaffList(list, emptyText) {
+      if (!list || list.length === 0) {
+        return `<div class="empty-msg">${esc(emptyText)}</div>`;
+      }
+      return list.map(item => {
+        const sub = item.catatan ? `${item.tarikh} · ${item.catatan}` : item.tarikh;
+        return `
+          <div class="staff-row">
+            <div class="staff-left">
+              <div class="avatar-circle">${esc(getInitials(item.namaStaf))}</div>
+              <div>
+                <div class="staff-name-txt">${esc(item.namaStaf || '-')}</div>
+                <div class="staff-sub-txt">${esc(sub || '-')}</div>
+              </div>
+            </div>
+            <span class="cat-pill">${esc(item.kategori || 'LAIN-LAIN')}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderDashboard() {
+      const tarikh = document.getElementById('tarikhDashboard').value || todayYyyyMmDd();
+      updateDateWidget(tarikh);
+
+      const hariIniList = semuaRekod.filter(r => r.tarikh === tarikh);
+      document.getElementById('statJumlahHariIni').textContent = hariIniList.length;
+      document.getElementById('statCrCkCs').textContent = hariIniList.filter(r => r.kategori === 'CR / CK / CS').length;
+      document.getElementById('statKursus').textContent = hariIniList.filter(r => r.kategori === 'KURSUS / BENGKEL / MESY /KERJA LUAR').length;
+      document.getElementById('statHbh').textContent = hariIniList.filter(r => r.kategori === 'HARI BEKERJA HIBRID (HBH)').length;
+
+      document.getElementById('senaraiHariIniDash').innerHTML = renderStaffList(
+        hariIniList,
+        `Tiada rekod staf pada tarikh ${tarikh}.`
+      );
+
+      const pecahan = [
+        { label: 'Cuti / CR / CK', key: 'CR / CK / CS' },
+        { label: 'Kursus / Urusan luar', key: 'KURSUS / BENGKEL / MESY /KERJA LUAR' },
+        { label: 'Kerja hibrid', key: 'HARI BEKERJA HIBRID (HBH)' },
+        { label: 'Lain-lain', key: 'LAIN-LAIN' }
+      ];
+
+      const maxCount = Math.max(
+        1,
+        ...pecahan.map(p => semuaRekod.filter(r => r.kategori === p.key).length)
+      );
+
+      document.getElementById('pecahanKategoriBox').innerHTML = pecahan.map(p => {
+        const cnt = semuaRekod.filter(r => r.kategori === p.key).length;
+        const pct = Math.round((cnt / maxCount) * 100);
+        return `
+          <div class="bar-item">
+            <div class="bar-top">
+              <span>${esc(p.label)}</span>
+              <strong>${cnt}</strong>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:${pct}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     function kemaskiniPilihanTarikh() {
       const kat = document.getElementById('kategoriInput').value;
-      const cb = document.getElementById('gunaJulatCheckbox');
       if (kat === 'KURSUS / BENGKEL / MESY /KERJA LUAR') {
-        cb.checked = true;
-        kemaskiniJulatUi();
+        document.getElementById('lebihSatuHariCb').checked = true;
       }
+      kemaskiniPanduanTempoh();
     }
 
     function selaraskanTarikhTamat() {
@@ -358,151 +1233,98 @@
       if (!tamatEl.value || tamatEl.value < mula) {
         tamatEl.value = mula;
       }
-      kiraRingkasanHari();
+      kemaskiniPanduanTempoh();
     }
 
-    function kiraRingkasanHari() {
+    function kemaskiniPanduanTempoh() {
       const mula = document.getElementById('tarikhMulaInput').value;
-      const tamat = document.getElementById('tarikhTamatInput').value;
-      const infoEl = document.getElementById('ringkasanHariText');
-      if (!mula || !tamat) return;
+      const tamat = document.getElementById('tarikhTamatInput').value || mula;
+      const cb = document.getElementById('lebihSatuHariCb').checked;
+      const box = document.getElementById('kotakTempohPanduan');
 
+      if (!mula) return;
+      if (!cb) {
+        box.textContent = `Tempoh: 1 hari · ${mula}`;
+        return;
+      }
       const d1 = new Date(mula + 'T00:00:00');
       const d2 = new Date(tamat + 'T00:00:00');
-      const diff = Math.round((d2 - d1) / (1000 * 60 * 60 * 24)) + 1;
-
-      if (diff < 1) {
-        infoEl.textContent = 'Tarikh Tamat perlu sama atau selepas Tarikh Mula.';
-      } else {
-        infoEl.textContent = `Akan direkodkan sebanyak ${diff} hari (${mula} hingga ${tamat}).`;
-      }
+      const days = Math.round((d2 - d1) / (1000 * 60 * 60 * 24)) + 1;
+      box.textContent = days > 0
+        ? `Tempoh: ${days} hari · ${mula} hingga ${tamat}`
+        : 'Sila pastikan Tarikh tamat sama atau selepas Tarikh mula.';
     }
 
-    const tabMap = {
-      hariIni: { section: 'hariIniSection', btn: 'tabHariIniBtn' },
-      isytihar: { section: 'isytiharSection', btn: 'tabIsytiharBtn' },
-      kategori: { section: 'kategoriSection', btn: 'tabKategoriBtn' },
-      ck: { section: 'ckSection', btn: 'tabCkBtn' },
-      laporan: { section: 'laporanSection', btn: 'tabLaporanBtn' }
-    };
+    function renderSemuaRekod() {
+      const q = String(document.getElementById('carianSemua').value || '').trim().toLowerCase();
+      const kat = document.getElementById('tapisKategoriSemua').value;
 
-    function switchTab(tabKey) {
-      Object.keys(tabMap).forEach(key => {
-        const active = key === tabKey;
-        document.getElementById(tabMap[key].section).classList.toggle('hidden', !active);
-        document.getElementById(tabMap[key].btn).classList.toggle('active', active);
+      const filtered = semuaRekod.filter(r => {
+        const matchKat = kat === 'SEMUA' || r.kategori === kat;
+        const matchQ = !q ||
+          String(r.namaStaf || '').toLowerCase().includes(q) ||
+          String(r.tarikh || '').toLowerCase().includes(q) ||
+          String(r.catatan || '').toLowerCase().includes(q);
+        return matchKat && matchQ;
       });
 
-      if (tabKey === 'hariIni') renderHariIni();
-      if (tabKey === 'kategori') renderKategori();
-      if (tabKey === 'ck') renderCk();
-      if (tabKey === 'laporan') muatLaporan();
-    }
-
-    function escapeHtml(text) {
-      return String(text || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function renderKadRekod(list, kosongMesej) {
-      if (!list || list.length === 0) {
-        return `<div class="empty-state">${escapeHtml(kosongMesej)}</div>`;
-      }
-      return list.map(item => `
-        <div class="record-item">
-          <div class="record-top">
-            <div class="staff-name">${escapeHtml(item.namaStaf || '-')}</div>
-            <span class="badge">${escapeHtml(item.kategori || 'LAIN-LAIN')}</span>
-          </div>
-          <div class="record-meta">
-            Tarikh: <strong>${escapeHtml(item.tarikh || '-')}</strong>
-            ${item.catatan ? ` · Catatan: <strong>${escapeHtml(item.catatan)}</strong>` : ''}
-          </div>
-        </div>
-      `).join('');
-    }
-
-    async function muatSemulaData() {
-      document.getElementById('senaraiHariIni').innerHTML = '<div class="empty-state">Memuatkan rekod...</div>';
-      document.getElementById('senaraiKategori').innerHTML = '<div class="empty-state">Memuatkan rekod...</div>';
-      document.getElementById('senaraiCk').innerHTML = '<div class="empty-state">Memuatkan rekod CK...</div>';
-
-      try {
-        const res = await fetch(`${API_URL}?action=getRecords`);
-        const json = await res.json();
-        if (!json.ok) throw new Error(json.error || 'Gagal memuatkan data');
-        semuaRekodCache = Array.isArray(json.data) ? json.data : [];
-        renderHariIni();
-        renderKategori();
-        renderCk();
-      } catch (err) {
-        const msg = 'Ralat memuatkan data: ' + (err && err.message ? err.message : err);
-        document.getElementById('senaraiHariIni').innerHTML = `<div class="empty-state">${escapeHtml(msg)}</div>`;
-        document.getElementById('senaraiKategori').innerHTML = `<div class="empty-state">${escapeHtml(msg)}</div>`;
-        document.getElementById('senaraiCk').innerHTML = `<div class="empty-state">${escapeHtml(msg)}</div>`;
-      }
-    }
-
-    function renderHariIni() {
-      const tarikh = document.getElementById('tarikhHariIni').value;
-      const tapis = semuaRekodCache.filter(r => r.tarikh === tarikh);
-      document.getElementById('senaraiHariIni').innerHTML = renderKadRekod(
-        tapis,
-        `Tiada rekod direkodkan pada tarikh ${tarikh}.`
+      document.getElementById('senaraiSemuaRekod').innerHTML = renderStaffList(
+        filtered,
+        'Tiada rekod ditemui.'
       );
     }
 
-    function renderKategori() {
-      const kat = document.getElementById('pilihKategori').value;
-      const tapis = kat === 'SEMUA'
-        ? semuaRekodCache
-        : semuaRekodCache.filter(r => r.kategori === kat);
-      document.getElementById('senaraiKategori').innerHTML = renderKadRekod(
-        tapis,
-        `Tiada rekod untuk kategori ${kat}.`
-      );
+    function isRekodCk(r) {
+      const kat = String(r.kategori || '').toUpperCase();
+      const cat = String(r.catatan || '').toUpperCase();
+      return /\bCK\b/.test(cat) || cat.includes('CK') || (kat === 'CR / CK / CS' && cat.includes('CK'));
     }
 
-    function isRekodCk(item) {
-      const kat = String(item.kategori || '').toUpperCase();
-      const catatan = String(item.catatan || '').toUpperCase();
-      const adaCkDalamCatatan = /\bCK\b/.test(catatan) || catatan.includes('CK');
-      return adaCkDalamCatatan || (kat === 'CR / CK / CS' && catatan.includes('CK'));
-    }
+    function renderCkRekod() {
+      const q = String(document.getElementById('carianCk').value || '').trim().toLowerCase();
+      const filtered = semuaRekod.filter(r => {
+        if (!isRekodCk(r)) return false;
+        if (!q) return true;
+        return String(r.namaStaf || '').toLowerCase().includes(q) ||
+          String(r.tarikh || '').toLowerCase().includes(q) ||
+          String(r.catatan || '').toLowerCase().includes(q);
+      });
 
-    function renderCk() {
-      const kataKunci = String(document.getElementById('carianCk').value || '').trim().toLowerCase();
-      let tapis = semuaRekodCache.filter(isRekodCk);
-      if (kataKunci) {
-        tapis = tapis.filter(r =>
-          String(r.namaStaf || '').toLowerCase().includes(kataKunci) ||
-          String(r.tarikh || '').toLowerCase().includes(kataKunci) ||
-          String(r.catatan || '').toLowerCase().includes(kataKunci)
-        );
-      }
-      document.getElementById('senaraiCk').innerHTML = renderKadRekod(
-        tapis,
+      document.getElementById('senaraiCkRekod').innerHTML = renderStaffList(
+        filtered,
         'Tiada rekod CK ditemui.'
       );
     }
 
-    async function hantarIsytihar() {
+    async function muatSemulaData() {
+      try {
+        const res = await fetch(`${API_URL}?action=getRecords`);
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.error || 'Gagal memuatkan data');
+        semuaRekod = Array.isArray(json.data) ? json.data : [];
+        renderDashboard();
+        renderSemuaRekod();
+        renderCkRekod();
+      } catch (err) {
+        const msg = 'Ralat memuatkan data: ' + (err && err.message ? err.message : err);
+        document.getElementById('senaraiHariIniDash').innerHTML = `<div class="empty-msg">${esc(msg)}</div>`;
+      }
+    }
+
+    async function simpanRekodBaru() {
       const mula = document.getElementById('tarikhMulaInput').value;
-      const gunaJulat = document.getElementById('gunaJulatCheckbox').checked;
-      const tamat = gunaJulat ? document.getElementById('tarikhTamatInput').value : mula;
+      const lebihSatu = document.getElementById('lebihSatuHariCb').checked;
+      const tamat = lebihSatu ? (document.getElementById('tarikhTamatInput').value || mula) : mula;
 
       const payload = {
         tarikhMula: mula,
         tarikhTamat: tamat,
-        namaStaf: document.getElementById('namaInput').value,
+        namaStaf: document.getElementById('namaStafInput').value,
         kategori: document.getElementById('kategoriInput').value,
         catatan: document.getElementById('catatanInput').value
       };
 
-      const statusEl = document.getElementById('simpanStatus');
+      const statusEl = document.getElementById('statusSimpan');
       statusEl.textContent = 'Menyimpan rekod...';
 
       try {
@@ -517,56 +1339,43 @@
         statusEl.textContent = hari > 1
           ? `Berjaya menyimpan ${hari} hari rekod ke Google Sheets!`
           : 'Rekod berjaya disimpan ke Google Sheets!';
-        document.getElementById('namaInput').value = '';
+
+        document.getElementById('namaStafInput').value = '';
         document.getElementById('catatanInput').value = '';
-        document.getElementById('gunaJulatCheckbox').checked = false;
-        kemaskiniJulatUi();
+        document.getElementById('lebihSatuHariCb').checked = false;
+        kemaskiniPanduanTempoh();
         muatSemulaData();
       } catch (err) {
         statusEl.textContent = 'Ralat: ' + (err && err.message ? err.message : err);
       }
     }
 
-    async function muatLaporan() {
-      const tarikh = document.getElementById('tarikhLaporan').value;
-      const box = document.getElementById('teksLaporan');
-      box.textContent = 'Menjana laporan...';
+    async function muatLaporanHarian() {
+      const tarikh = document.getElementById('tarikhLaporanInput').value;
+      const pre = document.getElementById('teksLaporanPre');
+      pre.textContent = 'Menjana laporan...';
 
       try {
         const res = await fetch(`${API_URL}?action=getReport&date=${encodeURIComponent(tarikh)}`);
         const json = await res.json();
         if (!json.ok) throw new Error(json.error || 'Gagal menjana laporan');
-        box.textContent = json.report;
+        pre.textContent = json.report;
       } catch (err) {
-        box.textContent = 'Ralat menjana laporan: ' + (err && err.message ? err.message : err);
+        pre.textContent = 'Ralat menjana laporan: ' + (err && err.message ? err.message : err);
       }
     }
 
-    function salinWhatsApp() {
-      const teks = document.getElementById('teksLaporan').textContent;
-      const statusEl = document.getElementById('salinStatus');
-
+    function salinLaporanWhatsapp() {
+      const teks = document.getElementById('teksLaporanPre').textContent;
+      const statusEl = document.getElementById('statusSalin');
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(teks).then(() => {
-          statusEl.textContent = 'Teks laporan disalin untuk WhatsApp!';
-        }).catch(() => {
-          fallbackCopy(teks, statusEl);
+          statusEl.textContent = 'Laporan disalin untuk WhatsApp!';
         });
-      } else {
-        fallbackCopy(teks, statusEl);
       }
     }
 
-    function fallbackCopy(teks, statusEl) {
-      const ta = document.createElement('textarea');
-      ta.value = teks;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      statusEl.textContent = 'Teks laporan disalin untuk WhatsApp!';
-    }
-
+    kemaskiniPanduanTempoh();
     muatSemulaData();
   </script>
 </body>
