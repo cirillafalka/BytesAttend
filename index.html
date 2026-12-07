@@ -1121,7 +1121,7 @@
                 </div>
               </div>
 
-              <div class="tempoh-pill" id="kotakTempohPanduan">Tempoh: 1 hari · 2026-12-08</div>
+              <div class="tempoh-pill" id="kotakTempohPanduan">Tempoh: 1 hari · 08-12-2026</div>
             </div>
           </div>
         </section>
@@ -1242,6 +1242,20 @@
       return todayYyyyMmDd().slice(0, 7);
     }
 
+    function formatDdMmYyyy(val) {
+      if (!val) return '';
+      const s = String(val).trim();
+      const isoMatch = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (isoMatch) {
+        return `${isoMatch[3]}-${isoMatch[2]}-${isoMatch[1]}`;
+      }
+      return s;
+    }
+
+    function tukarFormatLaporanKeDdMmYyyy(teks) {
+      return String(teks || '').replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g, '$3-$2-$1');
+    }
+
     function formatBulanMelayu(yyyyMm) {
       const parts = String(yyyyMm || '').split('-');
       if (parts.length !== 2) return yyyyMm || 'Semua bulan';
@@ -1266,7 +1280,7 @@
         document.getElementById('ringHari').textContent = parts[2];
         const mIdx = Math.max(0, Math.min(11, Number(parts[1]) - 1));
         document.getElementById('ringBulan').textContent = bulanRingkas[mIdx];
-        document.getElementById('ringPenuh').textContent = `${parts[2]}/${parts[1]}/${parts[0]}`;
+        document.getElementById('ringPenuh').textContent = `${parts[2]}-${parts[1]}-${parts[0]}`;
         document.getElementById('tarikhHariMelayu').textContent = formatTarikhHeaderMelayu(yyyyMmDd);
       }
     }
@@ -1327,7 +1341,8 @@
         return `<div class="empty-msg">${esc(emptyText)}</div>`;
       }
       return list.map(item => {
-        const sub = item.catatan ? `${item.tarikh} · ${item.catatan}` : item.tarikh;
+        const tarikhPapar = formatDdMmYyyy(item.tarikh);
+        const sub = item.catatan ? `${tarikhPapar} · ${item.catatan}` : tarikhPapar;
         return `
           <div class="staff-row">
             <div class="staff-left">
@@ -1355,7 +1370,7 @@
 
       document.getElementById('senaraiHariIniDash').innerHTML = renderStaffList(
         hariIniList,
-        `Tiada rekod staf pada tarikh ${tarikh}.`
+        `Tiada rekod staf pada tarikh ${formatDdMmYyyy(tarikh)}.`
       );
 
       const pecahan = [
@@ -1421,14 +1436,14 @@
       const tamat = tamatEl ? (tamatEl.value || mula) : mula;
       if (!mula) return;
       if (!cb) {
-        box.textContent = `Tempoh: 1 hari · ${mula}`;
+        box.textContent = `Tempoh: 1 hari · ${formatDdMmYyyy(mula)}`;
         return;
       }
       const d1 = new Date(mula + 'T00:00:00');
       const d2 = new Date(tamat + 'T00:00:00');
       const days = Math.round((d2 - d1) / (1000 * 60 * 60 * 24)) + 1;
       box.textContent = days > 0
-        ? `Tempoh: ${days} hari · ${mula} hingga ${tamat}`
+        ? `Tempoh: ${days} hari · ${formatDdMmYyyy(mula)} hingga ${formatDdMmYyyy(tamat)}`
         : 'Sila pastikan Tarikh tamat sama atau selepas Tarikh mula.';
     }
 
@@ -1438,9 +1453,11 @@
 
       const filtered = semuaRekod.filter(r => {
         const matchKat = kat === 'SEMUA' || r.kategori === kat;
+        const tarikhDdMm = formatDdMmYyyy(r.tarikh).toLowerCase();
         const matchQ = !q ||
           String(r.namaStaf || '').toLowerCase().includes(q) ||
           String(r.tarikh || '').toLowerCase().includes(q) ||
+          tarikhDdMm.includes(q) ||
           String(r.catatan || '').toLowerCase().includes(q);
         return matchKat && matchQ;
       });
@@ -1521,8 +1538,10 @@
 
       const filtered = ckBulanList.filter(r => {
         if (!q) return true;
+        const tarikhDdMm = formatDdMmYyyy(r.tarikh).toLowerCase();
         return String(r.namaStaf || '').toLowerCase().includes(q) ||
           String(r.tarikh || '').toLowerCase().includes(q) ||
+          tarikhDdMm.includes(q) ||
           String(r.catatan || '').toLowerCase().includes(q);
       });
 
@@ -1595,7 +1614,7 @@
         const res = await fetch(`${API_URL}?action=getReport&date=${encodeURIComponent(tarikh)}`);
         const json = await res.json();
         if (!json.ok) throw new Error(json.error || 'Gagal menjana laporan');
-        pre.textContent = json.report;
+        pre.textContent = tukarFormatLaporanKeDdMmYyyy(json.report);
       } catch (err) {
         pre.textContent = 'Ralat menjana laporan: ' + (err && err.message ? err.message : err);
       }
