@@ -42,9 +42,26 @@
       min-height: 100vh;
     }
 
-    /* SIDEBAR */
+    /* BACKDROP FOR MOBILE DRAWER */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(2px);
+      z-index: 45;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+      opacity: 1;
+    }
+
+    /* SIDEBAR / SLIDE-OUT DRAWER */
     .sidebar {
-      width: 240px;
+      width: 248px;
       flex-shrink: 0;
       background: var(--bg-sidebar);
       border-right: 1px solid var(--border);
@@ -55,26 +72,36 @@
       position: sticky;
       top: 0;
       height: 100vh;
+      z-index: 50;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .brand-box {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
       margin-bottom: 24px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .brand-icon {
       width: 38px;
       height: 38px;
-      border-radius: 10px;
+      border-radius: 11px;
       background: var(--bg-dark);
       color: var(--accent-green);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
+      flex-shrink: 0;
     }
 
     .brand-title {
@@ -84,8 +111,21 @@
     }
 
     .brand-sub {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--muted);
+    }
+
+    .close-drawer-btn {
+      display: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .workspace-label {
@@ -108,8 +148,8 @@
       border: none;
       background: transparent;
       color: #374151;
-      padding: 10px 12px;
-      border-radius: 10px;
+      padding: 11px 12px;
+      border-radius: 11px;
       font-size: 0.88rem;
       font-weight: 600;
       display: flex;
@@ -144,7 +184,7 @@
     }
 
     .install-card-title {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
       line-height: 1.35;
       margin-bottom: 10px;
@@ -162,47 +202,45 @@
       cursor: pointer;
     }
 
-    /* MOBILE TOP NAV */
+    /* MOBILE TOP BAR */
     .mobile-topbar {
       display: none;
-      background: var(--bg-card);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 14px;
+      padding: 10px 14px;
       position: sticky;
       top: 0;
       z-index: 30;
     }
 
-    .mobile-top-row {
+    .mobile-header-inner {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      gap: 10px;
     }
 
-    .mobile-nav-scroll {
+    .logo-trigger-btn {
       display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-    }
-
-    .mobile-nav-btn {
+      align-items: center;
+      gap: 10px;
       border: 1px solid var(--border);
-      background: var(--bg-page);
-      color: #374151;
-      padding: 7px 11px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      white-space: nowrap;
+      background: var(--bg-card);
+      border-radius: 12px;
+      padding: 5px 10px 5px 6px;
       cursor: pointer;
+      text-align: left;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
     }
 
-    .mobile-nav-btn.active {
-      background: var(--bg-dark);
-      color: #ffffff;
-      border-color: var(--bg-dark);
+    .menu-hint-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: #eef2e8;
+      color: #374151;
+      padding: 3px 7px;
+      border-radius: 999px;
     }
 
     /* MAIN CONTENT */
@@ -259,15 +297,6 @@
       color: #374151;
     }
 
-    .pill-hr {
-      background: #fde68a;
-      color: #78350f;
-      font-weight: 800;
-      font-size: 0.78rem;
-      padding: 7px 10px;
-      border-radius: 999px;
-    }
-
     /* DASHBOARD TOP GRID */
     .hero-grid {
       display: grid;
@@ -281,8 +310,6 @@
       color: #ffffff;
       border-radius: 20px;
       padding: 24px;
-      position: relative;
-      overflow: hidden;
     }
 
     .live-badge {
@@ -397,7 +424,7 @@
     .stat-card {
       border-radius: 18px;
       padding: 16px;
-      min-height: 118px;
+      min-height: 116px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -482,7 +509,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       padding: 12px;
       border: 1px solid #eef0ed;
       border-radius: 14px;
@@ -493,7 +520,7 @@
     .staff-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       min-width: 0;
     }
 
@@ -517,22 +544,21 @@
     }
 
     .staff-sub-txt {
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       color: var(--muted);
       word-break: break-word;
     }
 
     .cat-pill {
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 700;
-      padding: 5px 10px;
+      padding: 5px 9px;
       border-radius: 999px;
       background: #eef2ff;
       color: #4338ca;
       white-space: nowrap;
     }
 
-    /* BREAKDOWN BARS */
     .bar-item {
       margin-bottom: 14px;
     }
@@ -557,7 +583,6 @@
       background: var(--bg-dark);
     }
 
-    /* FORM & OTHER PAGES */
     .split-2 {
       display: grid;
       grid-template-columns: 1.5fr 1fr;
@@ -607,7 +632,7 @@
       padding: 10px 12px;
       margin-bottom: 12px;
       background: #fafafa;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
 
     .check-box-row input {
@@ -633,8 +658,8 @@
       border-radius: 10px;
       background: #ffffff;
       color: var(--text);
-      padding: 9px 14px;
-      font-size: 0.84rem;
+      padding: 8px 12px;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
@@ -697,7 +722,7 @@
       color: #f3f4f6;
       border-radius: 14px;
       padding: 16px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       line-height: 1.55;
       white-space: pre-wrap;
       word-break: break-word;
@@ -725,7 +750,24 @@
 
     @media (max-width: 920px) {
       .sidebar {
-        display: none;
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 268px;
+        max-width: 82vw;
+        transform: translateX(-100%);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .close-drawer-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
       }
 
       .mobile-topbar {
@@ -737,17 +779,40 @@
       }
 
       .page-heading {
-        font-size: 1.5rem;
+        font-size: 1.45rem;
+      }
+
+      .hero-dark-card {
+        padding: 18px;
+        border-radius: 16px;
+      }
+
+      .hero-title {
+        font-size: 1.32rem;
+      }
+
+      .panel-card,
+      .date-widget-card,
+      .guide-dark-card {
+        padding: 16px;
+        border-radius: 16px;
       }
 
       .hero-grid,
       .bottom-grid,
       .split-2 {
         grid-template-columns: 1fr;
+        gap: 12px;
       }
 
       .stats-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .staff-row {
+        flex-direction: column;
+        align-items: flex-start;
       }
 
       .filter-toolbar,
@@ -758,33 +823,38 @@
   </style>
 </head>
 <body>
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+
   <div class="app-shell">
-    <!-- SIDEBAR DESKTOP -->
-    <aside class="sidebar">
+    <!-- SIDEBAR / MOBILE DRAWER -->
+    <aside class="sidebar" id="sidebarDrawer">
       <div>
         <div class="brand-box">
-          <div class="brand-icon">✓</div>
-          <div>
-            <div class="brand-title">Staffly.</div>
-            <div class="brand-sub">Leave management</div>
+          <div class="brand-left">
+            <div class="brand-icon">✓</div>
+            <div>
+              <div class="brand-title">Staffly.</div>
+              <div class="brand-sub">Leave management</div>
+            </div>
           </div>
+          <button class="close-drawer-btn" onclick="closeDrawer()" aria-label="Tutup menu">✕</button>
         </div>
 
         <div class="workspace-label">Workspace</div>
         <nav class="nav-list">
-          <button class="nav-btn active" id="navDashboard" onclick="goPage('dashboard')">
+          <button class="nav-btn active" id="navDashboard" onclick="selectPage('dashboard')">
             <span>⊞</span><span>Dashboard</span>
           </button>
-          <button class="nav-btn" id="navIsytihar" onclick="goPage('isytihar')">
+          <button class="nav-btn" id="navIsytihar" onclick="selectPage('isytihar')">
             <span>+</span><span>Isytihar Cuti</span>
           </button>
-          <button class="nav-btn" id="navRekod" onclick="goPage('rekod')">
+          <button class="nav-btn" id="navRekod" onclick="selectPage('rekod')">
             <span>≡</span><span>Semua Rekod</span>
           </button>
-          <button class="nav-btn" id="navCk" onclick="goPage('ck')">
+          <button class="nav-btn" id="navCk" onclick="selectPage('ck')">
             <span>✓</span><span>Rekod CK</span>
           </button>
-          <button class="nav-btn" id="navLaporan" onclick="goPage('laporan')">
+          <button class="nav-btn" id="navLaporan" onclick="selectPage('laporan')">
             <span>ılı</span><span>Laporan</span>
           </button>
         </nav>
@@ -799,27 +869,22 @@
 
     <!-- MAIN WRAPPER -->
     <div style="flex: 1; min-width: 0;">
-      <!-- MOBILE TOP BAR -->
+      <!-- MOBILE TOP BAR WITH LOGO TRIGGER -->
       <header class="mobile-topbar">
-        <div class="mobile-top-row">
-          <div style="display: flex; align-items: center; gap: 8px;">
+        <div class="mobile-header-inner">
+          <button class="logo-trigger-btn" onclick="openDrawer()" aria-label="Buka menu">
             <div class="brand-icon" style="width: 30px; height: 30px; font-size: 0.9rem;">✓</div>
             <div>
-              <div style="font-weight: 800; font-size: 0.92rem;">Staffly.</div>
-              <div style="font-size: 0.7rem; color: var(--muted);">Leave management</div>
+              <div style="font-weight: 800; font-size: 0.9rem; line-height: 1.1;">Staffly.</div>
+              <div style="font-size: 0.68rem; color: var(--muted);">Menu</div>
             </div>
-          </div>
+            <span class="menu-hint-badge">☰</span>
+          </button>
+
           <div style="display: flex; gap: 6px; align-items: center;">
-            <button class="btn-outline" style="padding: 6px 10px; font-size: 0.75rem;" onclick="pasangAplikasi()">Pasang</button>
-            <span class="pill-hr">HR</span>
+            <button class="btn-outline" style="padding: 6px 10px; font-size: 0.76rem;" onclick="muatSemulaData()">⟳ Muat</button>
+            <button class="btn-outline" style="padding: 6px 10px; font-size: 0.76rem;" onclick="pasangAplikasi()">Pasang</button>
           </div>
-        </div>
-        <div class="mobile-nav-scroll">
-          <button class="mobile-nav-btn active" id="mNavDashboard" onclick="goPage('dashboard')">Dashboard</button>
-          <button class="mobile-nav-btn" id="mNavIsytihar" onclick="goPage('isytihar')">+ Isytihar Cuti</button>
-          <button class="mobile-nav-btn" id="mNavRekod" onclick="goPage('rekod')">Semua Rekod</button>
-          <button class="mobile-nav-btn" id="mNavCk" onclick="goPage('ck')">Rekod CK</button>
-          <button class="mobile-nav-btn" id="mNavLaporan" onclick="goPage('laporan')">Laporan</button>
         </div>
       </header>
 
@@ -831,7 +896,6 @@
           </div>
           <div class="user-pills">
             <div class="pill-circle" title="Muat semula data" onclick="muatSemulaData()" style="cursor:pointer;">⟳</div>
-            <div class="pill-hr">HR</div>
           </div>
         </div>
 
@@ -845,7 +909,7 @@
               </div>
               <h2 class="hero-title">Urus keberadaan staf dengan lebih tenang.</h2>
               <p class="hero-desc">Semak siapa yang bercuti, berkursus atau bekerja secara hibrid dalam satu paparan yang mudah.</p>
-              <button class="hero-cta" onclick="goPage('isytihar')">+ Isytihar rekod baharu</button>
+              <button class="hero-cta" onclick="selectPage('isytihar')">+ Isytihar rekod baharu</button>
             </div>
 
             <div class="date-widget-card">
@@ -896,7 +960,7 @@
             <div class="panel-card">
               <div class="panel-header">
                 <h3 class="panel-title">Siapa tiada hari ini?</h3>
-                <button class="link-btn" onclick="goPage('rekod')">Lihat semua →</button>
+                <button class="link-btn" onclick="selectPage('rekod')">Lihat semua →</button>
               </div>
               <div class="panel-sub">Rekod staf berdasarkan tarikh yang dipilih.</div>
               <div id="senaraiHariIniDash">Memuatkan rekod...</div>
@@ -1056,6 +1120,7 @@
     });
 
     function pasangAplikasi() {
+      closeDrawer();
       if (deferredPrompt) {
         deferredPrompt.prompt();
         deferredPrompt.userChoice.then(() => {
@@ -1070,6 +1135,16 @@
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
+    }
+
+    function openDrawer() {
+      document.getElementById('sidebarDrawer').classList.add('open');
+      document.getElementById('drawerBackdrop').classList.add('open');
+    }
+
+    function closeDrawer() {
+      document.getElementById('sidebarDrawer').classList.remove('open');
+      document.getElementById('drawerBackdrop').classList.remove('open');
     }
 
     let semuaRekod = [];
@@ -1111,25 +1186,24 @@
     updateDateWidget(todayStr);
 
     const pageConfig = {
-      dashboard: { sec: 'pageDashboard', title: 'Selamat datang kembali', nav: 'navDashboard', mNav: 'mNavDashboard' },
-      isytihar: { sec: 'pageIsytihar', title: 'Isytihar rekod baharu', nav: 'navIsytihar', mNav: 'mNavIsytihar' },
-      rekod: { sec: 'pageRekod', title: 'Semua rekod staf', nav: 'navRekod', mNav: 'mNavRekod' },
-      ck: { sec: 'pageCk', title: 'Rekod Cuti Kuarantin', nav: 'navCk', mNav: 'mNavCk' },
-      laporan: { sec: 'pageLaporan', title: 'Laporan harian', nav: 'navLaporan', mNav: 'mNavLaporan' }
+      dashboard: { sec: 'pageDashboard', title: 'Selamat datang kembali', nav: 'navDashboard' },
+      isytihar: { sec: 'pageIsytihar', title: 'Isytihar rekod baharu', nav: 'navIsytihar' },
+      rekod: { sec: 'pageRekod', title: 'Semua rekod staf', nav: 'navRekod' },
+      ck: { sec: 'pageCk', title: 'Rekod Cuti Kuarantin', nav: 'navCk' },
+      laporan: { sec: 'pageLaporan', title: 'Laporan harian', nav: 'navLaporan' }
     };
 
-    function goPage(key) {
+    function selectPage(key) {
       Object.keys(pageConfig).forEach(k => {
         const active = k === key;
         document.getElementById(pageConfig[k].sec).classList.toggle('hidden', !active);
         const dBtn = document.getElementById(pageConfig[k].nav);
-        const mBtn = document.getElementById(pageConfig[k].mNav);
         if (dBtn) dBtn.classList.toggle('active', active);
-        if (mBtn) mBtn.classList.toggle('active', active);
       });
 
       const cfg = pageConfig[key];
       document.getElementById('tajukHalaman').innerHTML = `${esc(cfg.title)}<span class="dot">.</span>`;
+      closeDrawer();
 
       if (key === 'dashboard') renderDashboard();
       if (key === 'rekod') renderSemuaRekod();
