@@ -1425,7 +1425,7 @@
   </div>
 
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbxc9Y_LCjhMUXhCGT-i8Q9ODCTyxUKJqr6Th3RH-Vtou6S4E_cUKOzl4FGKe4Cafha0gg/exec';
+    const API_URL = 'TAMPAL_WEB_APP_URL_ANDA_DI_SINI';
 
     let deferredPrompt = null;
     window.addEventListener('beforeinstallprompt', (e) => {
@@ -2137,198 +2137,83 @@
       }
     }
 
-let pdfOverlayStateAktif = false;
+    let pdfOverlayStateAktif = false;
 
-function tutupPaparanPdfA4(dariBackEvent = false) {
-  const overlay = document.getElementById('modalPdfA4Overlay');
-  if (overlay) overlay.remove();
-  if (pdfOverlayStateAktif) {
-    pdfOverlayStateAktif = false;
-    if (!dariBackEvent && window.history.state && window.history.state.pdfA4) {
-      window.history.back();
+    function tutupPaparanPdfA4(dariBackEvent = false) {
+      const overlay = document.getElementById('modalPdfA4Overlay');
+      if (overlay) overlay.remove();
+      if (pdfOverlayStateAktif) {
+        pdfOverlayStateAktif = false;
+        if (!dariBackEvent && window.history.state && window.history.state.pdfA4) {
+          window.history.back();
+        }
+      }
     }
-  }
-}
 
-window.addEventListener('popstate', function () {
-  if (pdfOverlayStateAktif) {
-    tutupPaparanPdfA4(true);
-  }
-});
-
-function janaPdfA4Berbingkai() {
-  const tarikhIso = document.getElementById('tarikhLaporanInput').value || todayYyyyMmDd();
-  const tarikhPapar = formatDdMmYyyy(tarikhIso);
-  const teksLaporan = document.getElementById('teksLaporanPre').textContent || '';
-  const statusEl = document.getElementById('statusSalin');
-
-  tutupPaparanPdfA4(false);
-
-  const overlay = document.createElement('div');
-  overlay.id = 'modalPdfA4Overlay';
-  overlay.style.cssText = 'position:fixed;inset:0;z-index:9999;background:#f3f4f6;overflow:auto;padding:14px;';
-  overlay.innerHTML = `
-    <style>
-      @media print {
-        body * { visibility: hidden !important; }
-        #modalPdfA4Overlay, #modalPdfA4Overlay * { visibility: visible !important; }
-        #modalPdfA4Overlay { position:static !important; background:#fff !important; padding:0 !important; overflow:visible !important; }
-        .pdf-toolbar-no-print { display:none !important; }
-        .a4-modal-sheet { box-shadow:none !important; margin:0 !important; width:100% !important; }
+    window.addEventListener('popstate', function () {
+      if (pdfOverlayStateAktif) {
+        tutupPaparanPdfA4(true);
       }
-      .pdf-toolbar-no-print {
-        max-width:794px; margin:0 auto 12px; display:flex; gap:8px; justify-content:space-between; align-items:center;
-        background:#ffffff; padding:10px 14px; border-radius:12px; border:1px solid #d1d5db;
-      }
-      .a4-modal-sheet {
-        max-width:794px; min-height:1120px; margin:0 auto; background:#ffffff; color:#141815;
-        border:2px solid #151916; outline:1px solid #9ca3af; outline-offset:4px; padding:22px 24px;
-        display:flex; flex-direction:column; justify-content:space-between; box-shadow:0 10px 25px rgba(0,0,0,0.08);
-      }
-    </style>
-    <div class="pdf-toolbar-no-print">
-      <button type="button" onclick="tutupPaparanPdfA4(false)" style="padding:8px 14px;border-radius:8px;border:1px solid #d1d5db;background:#fff;font-weight:700;cursor:pointer;">← Kembali ke App</button>
-      <button type="button" onclick="window.print()" style="padding:8px 14px;border-radius:8px;border:none;background:#151916;color:#fff;font-weight:700;cursor:pointer;">Cetak / Simpan PDF</button>
-    </div>
-    <div class="a4-modal-sheet">
-      <div>
-        <div style="border-bottom:2px solid #151916;padding-bottom:10px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;">
+    });
+
+    function janaPdfA4Berbingkai() {
+      const tarikhIso = document.getElementById('tarikhLaporanInput').value || todayYyyyMmDd();
+      const tarikhPapar = formatDdMmYyyy(tarikhIso);
+      const teksLaporan = document.getElementById('teksLaporanPre').textContent || '';
+      const statusEl = document.getElementById('statusSalin');
+
+      tutupPaparanPdfA4(false);
+
+      const overlay = document.createElement('div');
+      overlay.id = 'modalPdfA4Overlay';
+      overlay.style.cssText = 'position:fixed;inset:0;z-index:9999;background:#f3f4f6;overflow:auto;padding:14px;';
+      overlay.innerHTML = `
+        <style>
+          @media print {
+            body * { visibility: hidden !important; }
+            #modalPdfA4Overlay, #modalPdfA4Overlay * { visibility: visible !important; }
+            #modalPdfA4Overlay { position:static !important; background:#fff !important; padding:0 !important; overflow:visible !important; }
+            .pdf-toolbar-no-print { display:none !important; }
+            .a4-modal-sheet { box-shadow:none !important; margin:0 !important; width:100% !important; }
+          }
+          .pdf-toolbar-no-print {
+            max-width:794px; margin:0 auto 12px; display:flex; gap:8px; justify-content:space-between; align-items:center;
+            background:#ffffff; padding:10px 14px; border-radius:12px; border:1px solid #d1d5db;
+          }
+          .a4-modal-sheet {
+            max-width:794px; min-height:1120px; margin:0 auto; background:#ffffff; color:#141815;
+            border:2px solid #151916; outline:1px solid #9ca3af; outline-offset:4px; padding:22px 24px;
+            display:flex; flex-direction:column; justify-content:space-between; box-shadow:0 10px 25px rgba(0,0,0,0.08);
+          }
+        </style>
+        <div class="pdf-toolbar-no-print">
+          <button type="button" onclick="tutupPaparanPdfA4(false)" style="padding:8px 14px;border-radius:8px;border:1px solid #d1d5db;background:#fff;font-weight:700;cursor:pointer;">← Kembali ke App</button>
+          <button type="button" onclick="window.print()" style="padding:8px 14px;border-radius:8px;border:none;background:#151916;color:#fff;font-weight:700;cursor:pointer;">Cetak / Simpan PDF</button>
+        </div>
+        <div class="a4-modal-sheet">
           <div>
-            <div style="font-size:1.15rem;font-weight:800;">BytesAttend — JPPH Melaka</div>
-            <div style="font-size:0.82rem;color:#4b5563;">Laporan Rasmi Keberadaan Kakitangan</div>
+            <div style="border-bottom:2px solid #151916;padding-bottom:10px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div style="font-size:1.15rem;font-weight:800;">BytesAttend — JPPH Melaka</div>
+                <div style="font-size:0.82rem;color:#4b5563;">Laporan Rasmi Keberadaan Kakitangan</div>
+              </div>
+              <div style="border:1.5px solid #151916;padding:5px 9px;border-radius:6px;font-size:0.75rem;font-weight:800;text-align:right;">
+                SAIZ A4<br/>${esc(tarikhPapar)}
+              </div>
+            </div>
+            <pre style="white-space:pre-wrap;word-break:break-word;font-size:0.88rem;line-height:1.55;margin:0;">${esc(teksLaporan)}</pre>
           </div>
-          <div style="border:1.5px solid #151916;padding:5px 9px;border-radius:6px;font-size:0.75rem;font-weight:800;text-align:right;">
-            SAIZ A4<br/>${esc(tarikhPapar)}
+          <div style="border-top:1px solid #cbd5e1;padding-top:8px;margin-top:16px;font-size:0.75rem;color:#4b5563;display:flex;justify-content:space-between;">
+            <span>Dijana melalui BytesAttend</span>
+            <span>Tarikh Rujukan: ${esc(tarikhPapar)}</span>
           </div>
         </div>
-        <pre style="white-space:pre-wrap;word-break:break-word;font-size:0.88rem;line-height:1.55;margin:0;">${esc(teksLaporan)}</pre>
-      </div>
-      <div style="border-top:1px solid #cbd5e1;padding-top:8px;margin-top:16px;font-size:0.75rem;color:#4b5563;display:flex;justify-content:space-between;">
-        <span>Dijana melalui BytesAttend</span>
-        <span>Tarikh Rujukan: ${esc(tarikhPapar)}</span>
-      </div>
-    </div>
-  `;
+      `;
 
-  document.body.appendChild(overlay);
-  window.history.pushState({ pdfA4: true }, '');
-  pdfOverlayStateAktif = true;
-  statusEl.textContent = 'Lembaran A4 dibuka — tekan Back atau Kembali untuk tutup.';
-}
-
-      const htmlDoc = `<!DOCTYPE html>
-<html lang="ms">
-<head>
-  <meta charset="UTF-8" />
-  <title>Laporan BytesAttend (${esc(tarikhPapar)})</title>
-  <style>
-    @page {
-      size: A4 portrait;
-      margin: 14mm;
-    }
-    * {
-      box-sizing: border-box;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    }
-    body {
-      margin: 0;
-      background: #ffffff;
-      color: #141815;
-    }
-    .a4-frame {
-      width: 100%;
-      min-height: calc(297mm - 28mm);
-      border: 2px solid #151916;
-      outline: 1px solid #9ca3af;
-      outline-offset: 4px;
-      padding: 22px 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .doc-header {
-      border-bottom: 2px solid #151916;
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-    .doc-title {
-      margin: 0;
-      font-size: 1.25rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-    .doc-sub {
-      font-size: 0.85rem;
-      color: #4b5563;
-      margin-top: 2px;
-      font-weight: 600;
-    }
-    .doc-badge {
-      border: 1.5px solid #151916;
-      padding: 6px 10px;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-align: right;
-    }
-    .doc-body {
-      white-space: pre-wrap;
-      word-break: break-word;
-      font-size: 0.9rem;
-      line-height: 1.6;
-      margin: 0;
-      flex: 1;
-    }
-    .doc-footer {
-      border-top: 1px solid #cbd5e1;
-      padding-top: 10px;
-      margin-top: 18px;
-      font-size: 0.76rem;
-      color: #4b5563;
-      display: flex;
-      justify-content: space-between;
-    }
-    @media print {
-      .no-print { display: none; }
-    }
-  </style>
-</head>
-<body>
-  <div class="a4-frame">
-    <div>
-      <div class="doc-header">
-        <div>
-          <h1 class="doc-title">BytesAttend — JPPH Melaka</h1>
-          <div class="doc-sub">Laporan Rasmi Keberadaan Kakitangan</div>
-        </div>
-        <div class="doc-badge">
-          SAIZ A4<br/>
-          ${esc(tarikhPapar)}
-        </div>
-      </div>
-      <pre class="doc-body">${esc(teksLaporan)}</pre>
-    </div>
-    <div class="doc-footer">
-      <span>Dijana melalui BytesAttend</span>
-      <span>Tarikh Rujukan: ${esc(tarikhPapar)}</span>
-    </div>
-  </div>
-  <script>
-    window.onload = function() {
-      setTimeout(function() { window.print(); }, 250);
-    };
-  <\/script>
-</body>
-</html>`;
-
-      win.document.open();
-      win.document.write(htmlDoc);
-      win.document.close();
-      statusEl.textContent = 'Paparan PDF A4 berbingkai dibuka — pilih Save as PDF.';
+      document.body.appendChild(overlay);
+      window.history.pushState({ pdfA4: true }, '');
+      pdfOverlayStateAktif = true;
+      statusEl.textContent = 'Lembaran A4 dibuka — tekan Back atau Kembali untuk tutup.';
     }
 
     kemaskiniMedanKategori();
