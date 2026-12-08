@@ -1,4 +1,4 @@
-const CACHE_NAME = 'staff-leave-tracker-v1';
+const CACHE_NAME = 'bytesattend-v2';
 const ASSETS = [
   './',
   './index.html',
