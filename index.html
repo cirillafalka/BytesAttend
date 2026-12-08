@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#141815" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/2693/2693507.png" />
+  <link rel="apple-touch-icon" href="./logoba.jpeg" />
   <title>BytesAttend</title>
   <meta name="application-name" content="BytesAttend" />
   <meta name="apple-mobile-web-app-title" content="BytesAttend" />
@@ -44,7 +44,6 @@
       min-height: 100vh;
     }
 
-    /* BACKDROP FOR MOBILE DRAWER */
     .drawer-backdrop {
       display: none;
       position: fixed;
@@ -61,7 +60,6 @@
       opacity: 1;
     }
 
-    /* SIDEBAR / SLIDE-OUT DRAWER */
     .sidebar {
       width: 248px;
       flex-shrink: 0;
@@ -92,17 +90,11 @@
       gap: 10px;
     }
 
-    .brand-icon {
-      width: 38px;
-      height: 38px;
+    .brand-logo-img {
+      width: 42px;
+      height: 42px;
       border-radius: 12px;
-      background: var(--bg-dark);
-      color: var(--accent-green);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 1.05rem;
+      object-fit: cover;
       flex-shrink: 0;
     }
 
@@ -219,7 +211,6 @@
       cursor: pointer;
     }
 
-    /* MOBILE TOP BAR */
     .mobile-topbar {
       display: none;
       background: rgba(252, 253, 251, 0.92);
@@ -260,7 +251,6 @@
       border-radius: 999px;
     }
 
-    /* MAIN CONTENT */
     .main-area {
       flex: 1;
       padding: 24px 28px 48px;
@@ -314,7 +304,6 @@
       color: #374151;
     }
 
-    /* DASHBOARD TOP GRID */
     .hero-grid {
       display: grid;
       grid-template-columns: 1.78fr 1fr;
@@ -504,7 +493,6 @@
       margin-top: 4px;
     }
 
-    /* 4 COLOR STAT CARDS */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -550,7 +538,6 @@
       margin-top: 3px;
     }
 
-    /* BOTTOM DASHBOARD GRID */
     .bottom-grid {
       display: grid;
       grid-template-columns: 1.65fr 1fr;
@@ -673,7 +660,6 @@
       background: var(--bg-dark);
     }
 
-    /* CK MONTHLY FREQUENCY SUMMARY */
     .ck-summary-box {
       border: 1px solid var(--border);
       background: #f8faf5;
@@ -883,7 +869,6 @@
       margin-bottom: 0;
     }
 
-    /* MONTHLY GRAPH STYLES */
     .graph-filters-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -931,6 +916,12 @@
       white-space: pre-wrap;
       word-break: break-word;
       margin: 0;
+    }
+
+    .report-actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
     .status-msg {
@@ -1040,12 +1031,11 @@
   <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
 
   <div class="app-shell">
-    <!-- SIDEBAR / MOBILE DRAWER -->
     <aside class="sidebar" id="sidebarDrawer">
       <div>
         <div class="brand-box">
           <div class="brand-left">
-            <div class="brand-icon">✓</div>
+            <img src="./logoba.jpeg" alt="Logo BytesAttend" class="brand-logo-img" onerror="this.style.display='none'" />
             <div>
               <div class="brand-title">BytesAttend</div>
               <div class="brand-sub">JPPH Melaka</div>
@@ -1108,13 +1098,11 @@
       </div>
     </aside>
 
-    <!-- MAIN WRAPPER -->
     <div style="flex: 1; min-width: 0;">
-      <!-- MOBILE TOP BAR WITH LOGO TRIGGER -->
       <header class="mobile-topbar">
         <div class="mobile-header-inner">
           <button class="logo-trigger-btn" onclick="openDrawer()" aria-label="Buka menu">
-            <div class="brand-icon" style="width: 30px; height: 30px; font-size: 0.9rem;">✓</div>
+            <img src="./logoba.jpeg" alt="Logo BytesAttend" style="width: 32px; height: 32px; border-radius: 9px; object-fit: cover;" onerror="this.style.display='none'" />
             <div>
               <div style="font-weight: 800; font-size: 0.88rem; line-height: 1.1;">BytesAttend</div>
               <div style="font-size: 0.68rem; color: var(--muted);">JPPH Melaka</div>
@@ -1140,7 +1128,6 @@
           </div>
         </div>
 
-        <!-- 1. DASHBOARD -->
         <section id="pageDashboard">
           <div class="hero-grid">
             <div class="hero-dark-card">
@@ -1254,7 +1241,6 @@
           </div>
         </section>
 
-        <!-- 2. ISYTIHAR CUTI -->
         <section id="pageIsytihar" class="hidden">
           <div class="split-2">
             <div class="panel-card">
@@ -1274,7 +1260,6 @@
                 <option value="Lain-Lain">Lain-Lain</option>
               </select>
 
-              <!-- AUTOHIDE DROP LIST: CUTI KECEMASAN, CUTI REHAT, CUTI SAKIT -->
               <div id="wrapJenisCuti" class="hidden">
                 <label for="jenisCutiSelect">Jenis Cuti</label>
                 <select id="jenisCutiSelect">
@@ -1285,7 +1270,6 @@
                 </select>
               </div>
 
-              <!-- AUTOHIDE CATATAN: KURSUS/BENGKEL/MESY/KERJA LUAR & LAIN-LAIN -->
               <div id="wrapCatatan" class="hidden">
                 <label for="catatanInput">Catatan</label>
                 <textarea id="catatanInput" placeholder="Masukkan catatan ringkas..."></textarea>
@@ -1344,7 +1328,6 @@
           </div>
         </section>
 
-        <!-- 3. SEMUA REKOD -->
         <section id="pageRekod" class="hidden">
           <div class="panel-card">
             <h3 class="panel-title">Semua rekod kakitangan</h3>
@@ -1366,7 +1349,6 @@
           </div>
         </section>
 
-        <!-- 4. REKOD CUTI KECEMASAN -->
         <section id="pageCk" class="hidden">
           <div class="panel-card">
             <h3 class="panel-title">Rekod Cuti Kecemasan</h3>
@@ -1384,7 +1366,6 @@
           </div>
         </section>
 
-        <!-- 5. LAPORAN & GRAF BULANAN -->
         <section id="pageLaporan" class="hidden">
           <div class="panel-card">
             <h3 class="panel-title">Graf bulanan mengikut kategori &amp; nama kakitangan</h3>
@@ -1420,7 +1401,7 @@
           <div class="split-2">
             <div class="panel-card">
               <h3 class="panel-title">Laporan harian</h3>
-              <div class="panel-sub">Jana teks laporan dan salin terus untuk dikongsi di WhatsApp.</div>
+              <div class="panel-sub">Jana teks laporan untuk WhatsApp atau eksport PDF saiz A4 berbingkai formal.</div>
 
               <label for="tarikhLaporanInput">Tarikh laporan</label>
               <input type="date" id="tarikhLaporanInput" onchange="muatLaporanHarian()" />
@@ -1431,8 +1412,11 @@
 
             <div class="panel-card">
               <h3 class="panel-title">Sedia untuk dikongsi?</h3>
-              <div class="panel-sub">Salin laporan yang telah dijana dan tampal terus ke kumpulan WhatsApp anda.</div>
-              <button class="btn-dark" onclick="salinLaporanWhatsapp()">Salin laporan</button>
+              <div class="panel-sub">Salin ke WhatsApp atau jana PDF saiz A4 dengan bingkai laporan rasmi.</div>
+              <div class="report-actions-stack">
+                <button class="btn-dark" onclick="salinLaporanWhatsapp()">Salin laporan</button>
+                <button class="btn-outline" style="width:100%; padding:11px 14px; font-weight:700;" onclick="janaPdfA4Berbingkai()">Jana PDF (A4 Berbingkai)</button>
+              </div>
             </div>
           </div>
         </section>
@@ -2151,6 +2135,133 @@
           statusEl.textContent = 'Laporan disalin untuk WhatsApp!';
         });
       }
+    }
+
+    function janaPdfA4Berbingkai() {
+      const tarikhIso = document.getElementById('tarikhLaporanInput').value || todayYyyyMmDd();
+      const tarikhPapar = formatDdMmYyyy(tarikhIso);
+      const teksLaporan = document.getElementById('teksLaporanPre').textContent || '';
+      const statusEl = document.getElementById('statusSalin');
+
+      const win = window.open('', '_blank', 'width=900,height=1100');
+      if (!win) {
+        statusEl.textContent = 'Sila benarkan pop-up pelayar untuk menjana PDF A4.';
+        return;
+      }
+
+      const htmlDoc = `<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <title>Laporan BytesAttend (${esc(tarikhPapar)})</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    body {
+      margin: 0;
+      background: #ffffff;
+      color: #141815;
+    }
+    .a4-frame {
+      width: 100%;
+      min-height: calc(297mm - 28mm);
+      border: 2px solid #151916;
+      outline: 1px solid #9ca3af;
+      outline-offset: 4px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .doc-header {
+      border-bottom: 2px solid #151916;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .doc-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .doc-sub {
+      font-size: 0.85rem;
+      color: #4b5563;
+      margin-top: 2px;
+      font-weight: 600;
+    }
+    .doc-badge {
+      border: 1.5px solid #151916;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-align: right;
+    }
+    .doc-body {
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin: 0;
+      flex: 1;
+    }
+    .doc-footer {
+      border-top: 1px solid #cbd5e1;
+      padding-top: 10px;
+      margin-top: 18px;
+      font-size: 0.76rem;
+      color: #4b5563;
+      display: flex;
+      justify-content: space-between;
+    }
+    @media print {
+      .no-print { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="a4-frame">
+    <div>
+      <div class="doc-header">
+        <div>
+          <h1 class="doc-title">BytesAttend — JPPH Melaka</h1>
+          <div class="doc-sub">Laporan Rasmi Keberadaan Kakitangan</div>
+        </div>
+        <div class="doc-badge">
+          SAIZ A4<br/>
+          ${esc(tarikhPapar)}
+        </div>
+      </div>
+      <pre class="doc-body">${esc(teksLaporan)}</pre>
+    </div>
+    <div class="doc-footer">
+      <span>Dijana melalui BytesAttend</span>
+      <span>Tarikh Rujukan: ${esc(tarikhPapar)}</span>
+    </div>
+  </div>
+  <script>
+    window.onload = function() {
+      setTimeout(function() { window.print(); }, 250);
+    };
+  <\/script>
+</body>
+</html>`;
+
+      win.document.open();
+      win.document.write(htmlDoc);
+      win.document.close();
+      statusEl.textContent = 'Paparan PDF A4 berbingkai dibuka — pilih Save as PDF.';
     }
 
     kemaskiniMedanKategori();
