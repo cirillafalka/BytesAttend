@@ -1,12 +1,8 @@
-[
-  {
-    "relation": ["delegate_permission/common.handle_all_urls"],
-    "target": {
-      "namespace": "android_app",
-      "package_name": "io.github.cirillafalka.twa",
-      "sha256_cert_fingerprints": [
-        "97:C1:2D:B9:C4:9C:E6:2C:7A:8C:77:DF:59:1F:4C:0A:4A:C7:E6:84:1C:10:20:01:80:98:FA:8A:AA:CC:22:DF"
-      ]
-    }
-  }
-]
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.cirillafalka.twa",
+        "sha256_cert_fingerprints": ["EA:93:66:0B:5A:40:4A:63:A7:49:81:57:0E:ED:F9:5B:6D:49:20:97:BC:63:4D:97:53:B8:54:9D:FB:79:25:DF"]
+      }
+    }]
