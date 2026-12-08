@@ -6,7 +6,9 @@
   <meta name="theme-color" content="#141815" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/2693/2693507.png" />
-  <title>BytesAttend — JPPH Melaka</title>
+  <title>BytesAttend</title>
+  <meta name="application-name" content="BytesAttend" />
+  <meta name="apple-mobile-web-app-title" content="BytesAttend" />
   <style>
     :root {
       --bg-page: #f6f8f4;
@@ -1384,7 +1386,6 @@
 
         <!-- 5. LAPORAN & GRAF BULANAN -->
         <section id="pageLaporan" class="hidden">
-          <!-- GRAF BULANAN: SORT BY KATEGORI & NAMA KAKITANGAN -->
           <div class="panel-card">
             <h3 class="panel-title">Graf bulanan mengikut kategori &amp; nama kakitangan</h3>
             <div class="panel-sub">Pilih bulan, tapis kategori, dan pilih nama kakitangan untuk melihat perbandingan rekod bulanan.</div>
@@ -1747,7 +1748,6 @@
 
       const labelBulan = bulan ? formatBulanMelayu(bulan) : 'Semua Bulan';
 
-      // Kira pecahan ikut kategori (sorted menurun)
       const kategoriList = [
         { key: 'Cuti Rehat / Cuti Kecemasan / Cuti Sakit', short: 'Cuti (CR/CK/CS)', color: '#8f7ae6' },
         { key: 'Kursus / Bengkel / Mesyuarat / Kerja Luar', short: 'Kursus / Luar', color: '#38bdf8' },
@@ -1762,7 +1762,6 @@
         }))
         .sort((a, b) => b.count - a.count || a.short.localeCompare(b.short, 'ms'));
 
-      // Kira pecahan ikut nama kakitangan (sorted menurun ikut jumlah)
       const stafMap = new Map();
       filteredByKat.forEach(r => {
         const nama = String(r.namaKakitangan || r.namaStaf || '').trim() || 'Tanpa Nama';
@@ -1867,7 +1866,6 @@
         wrapCatatan.classList.remove('hidden');
         jenisCutiSelect.value = '';
       } else {
-        // Hari Bekerja Hibrid (HBH) — tiada autohide catatan
         wrapJenisCuti.classList.add('hidden');
         wrapCatatan.classList.add('hidden');
         jenisCutiSelect.value = '';
