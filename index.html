@@ -1087,7 +1087,7 @@
             <svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
-            <span>Rekod CK</span>
+            <span>Rekod Cuti Kecemasan</span>
           </button>
 
           <button class="nav-btn" id="navLaporan" onclick="selectPage('laporan')">
@@ -1205,7 +1205,7 @@
               </div>
               <div>
                 <div class="stat-num" id="statCuti">0</div>
-                <div class="stat-lbl">Cuti Rehat / Kecemasan / Sakit</div>
+                <div class="stat-lbl">Cuti Rehat / Cuti Kecemasan / Cuti Sakit</div>
               </div>
             </div>
 
@@ -1274,14 +1274,14 @@
                 <option value="Lain-Lain">Lain-Lain</option>
               </select>
 
-              <!-- AUTOHIDE DROP LIST: CS, CK, CR -->
+              <!-- AUTOHIDE DROP LIST: CUTI KECEMASAN, CUTI REHAT, CUTI SAKIT -->
               <div id="wrapJenisCuti" class="hidden">
                 <label for="jenisCutiSelect">Jenis Cuti</label>
                 <select id="jenisCutiSelect">
                   <option value="">-- Pilih Jenis Cuti --</option>
-                  <option value="CS">Cuti Sakit</option>
-                  <option value="CK">Cuti Kecemasan</option>
-                  <option value="CR">Cuti Rehat</option>
+                  <option value="Cuti Kecemasan">Cuti Kecemasan</option>
+                  <option value="Cuti Rehat">Cuti Rehat</option>
+                  <option value="Cuti Sakit">Cuti Sakit</option>
                 </select>
               </div>
 
@@ -1366,11 +1366,11 @@
           </div>
         </section>
 
-        <!-- 4. REKOD CUTI KECEMASAN (CK) -->
+        <!-- 4. REKOD CUTI KECEMASAN -->
         <section id="pageCk" class="hidden">
           <div class="panel-card">
-            <h3 class="panel-title">Rekod Cuti Kecemasan / CK</h3>
-            <div class="panel-sub">Senarai rekod Cuti Kecemasan (CK) mengikut bulan serta kekerapan kakitangan mengambil CK.</div>
+            <h3 class="panel-title">Rekod Cuti Kecemasan</h3>
+            <div class="panel-sub">Senarai rekod Cuti Kecemasan mengikut bulan serta kekerapan kakitangan mengambil Cuti Kecemasan.</div>
 
             <div class="ck-toolbar">
               <input type="month" id="bulanCkInput" onchange="renderCkRekod()" />
@@ -1441,7 +1441,7 @@
   </div>
 
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbwR7qeM9x1VltAnGwUhByPRcaWMwE40qWNkJuP0WRA7BWkIwV7ChyikUD3eDrSqlBxrjA/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbxc9Y_LCjhMUXhCGT-i8Q9ODCTyxUKJqr6Th3RH-Vtou6S4E_cUKOzl4FGKe4Cafha0gg/exec';
 
     let deferredPrompt = null;
     window.addEventListener('beforeinstallprompt', (e) => {
@@ -1524,8 +1524,21 @@
       return s;
     }
 
+    function selaraskanLabelJenisCuti(val) {
+      const clean = String(val || '').trim();
+      const up = clean.toUpperCase();
+      if (up === 'CK' || up === 'CUTI KECEMASAN') return 'Cuti Kecemasan';
+      if (up === 'CR' || up === 'CUTI REHAT') return 'Cuti Rehat';
+      if (up === 'CS' || up === 'CUTI SAKIT') return 'Cuti Sakit';
+      return clean;
+    }
+
     function tukarFormatLaporanKeDdMmYyyy(teks) {
-      return String(teks || '').replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g, '$3-$2-$1');
+      return String(teks || '')
+        .replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g, '$3-$2-$1')
+        .replace(/\bCK\b/g, 'Cuti Kecemasan')
+        .replace(/\bCR\b/g, 'Cuti Rehat')
+        .replace(/\bCS\b/g, 'Cuti Sakit');
     }
 
     function formatBulanMelayu(yyyyMm) {
@@ -1662,7 +1675,8 @@
       return list.map(item => {
         const nama = item.namaKakitangan || item.namaStaf || '-';
         const tarikhPapar = formatDdMmYyyy(item.tarikh);
-        const sub = item.catatan ? `${tarikhPapar} · ${item.catatan}` : tarikhPapar;
+        const catatanPapar = selaraskanLabelJenisCuti(item.catatan);
+        const sub = catatanPapar ? `${tarikhPapar} · ${catatanPapar}` : tarikhPapar;
         return `
           <div class="staff-row">
             <div class="staff-left">
@@ -1694,7 +1708,7 @@
       );
 
       const pecahan = [
-        { label: 'Cuti Rehat / Kecemasan / Sakit', key: 'Cuti Rehat / Cuti Kecemasan / Cuti Sakit' },
+        { label: 'Cuti Rehat / Cuti Kecemasan / Cuti Sakit', key: 'Cuti Rehat / Cuti Kecemasan / Cuti Sakit' },
         { label: 'Kursus / Bengkel / Mesyuarat / Kerja Luar', key: 'Kursus / Bengkel / Mesyuarat / Kerja Luar' },
         { label: 'Hari Bekerja Hibrid (HBH)', key: 'Hari Bekerja Hibrid (HBH)' },
         { label: 'Lain-Lain', key: 'Lain-Lain' }
@@ -1924,11 +1938,13 @@
         const nama = (r.namaKakitangan || r.namaStaf || '').toLowerCase();
         const tarikhNorm = normalizeRecordDate(r.tarikh).toLowerCase();
         const tarikhDdMm = formatDdMmYyyy(r.tarikh).toLowerCase();
+        const catatanSelaras = selaraskanLabelJenisCuti(r.catatan).toLowerCase();
         const matchQ = !q ||
           nama.includes(q) ||
           tarikhNorm.includes(q) ||
           tarikhDdMm.includes(q) ||
-          String(r.catatan || '').toLowerCase().includes(q);
+          String(r.catatan || '').toLowerCase().includes(q) ||
+          catatanSelaras.includes(q);
         return matchKat && matchQ;
       });
 
@@ -1941,7 +1957,13 @@
     function isRekodCk(r) {
       const kat = String(r.kategori || '').toUpperCase();
       const cat = String(r.catatan || '').toUpperCase().trim();
-      return cat === 'CK' || /\bCK\b/.test(cat) || cat.includes('CK') || (kat.includes('CUTI') && cat.includes('CK'));
+      return (
+        cat === 'CK' ||
+        /\bCK\b/.test(cat) ||
+        cat.includes('CK') ||
+        cat.includes('CUTI KECEMASAN') ||
+        (kat.includes('CUTI') && (cat.includes('CK') || cat.includes('KECEMASAN')))
+      );
     }
 
     function renderCkRekod() {
@@ -1977,9 +1999,9 @@
         ringkasanEl.innerHTML = `
           <div class="ck-summary-head" style="margin-bottom:0;">
             <h4 class="ck-summary-title">Kekerapan Cuti Kecemasan — ${esc(labelBulan)}</h4>
-            <span class="ck-summary-meta">0 rekod CK</span>
+            <span class="ck-summary-meta">0 rekod Cuti Kecemasan</span>
           </div>
-          <div style="font-size:0.82rem; color:var(--muted); margin-top:6px;">Tiada kakitangan mengambil CK pada bulan ini.</div>
+          <div style="font-size:0.82rem; color:var(--muted); margin-top:6px;">Tiada kakitangan mengambil Cuti Kecemasan pada bulan ini.</div>
         `;
       } else {
         const maxCk = Math.max(1, rankingStaf[0].count);
@@ -2001,7 +2023,7 @@
         ringkasanEl.innerHTML = `
           <div class="ck-summary-head">
             <h4 class="ck-summary-title">Kekerapan Cuti Kecemasan — ${esc(labelBulan)}</h4>
-            <span class="ck-summary-meta">${rankingStaf.length} kakitangan · ${ckBulanList.length} rekod CK</span>
+            <span class="ck-summary-meta">${rankingStaf.length} kakitangan · ${ckBulanList.length} rekod Cuti Kecemasan</span>
           </div>
           <div class="ck-freq-grid">${cardsHtml}</div>
         `;
@@ -2012,10 +2034,12 @@
         const nama = (r.namaKakitangan || r.namaStaf || '').toLowerCase();
         const tarikhNorm = normalizeRecordDate(r.tarikh).toLowerCase();
         const tarikhDdMm = formatDdMmYyyy(r.tarikh).toLowerCase();
+        const catatanSelaras = selaraskanLabelJenisCuti(r.catatan).toLowerCase();
         return nama.includes(q) ||
           tarikhNorm.includes(q) ||
           tarikhDdMm.includes(q) ||
-          String(r.catatan || '').toLowerCase().includes(q);
+          String(r.catatan || '').toLowerCase().includes(q) ||
+          catatanSelaras.includes(q);
       });
 
       document.getElementById('senaraiCkRekod').innerHTML = renderStaffList(
@@ -2064,7 +2088,7 @@
       const tamat = lebihSatu ? (document.getElementById('tarikhTamatInput').value || mula) : mula;
       const namaKakitangan = document.getElementById('namaKakitanganSelect').value;
       const kategori = document.getElementById('kategoriInput').value;
-      const jenisCuti = document.getElementById('jenisCutiSelect').value;
+      const jenisCuti = selaraskanLabelJenisCuti(document.getElementById('jenisCutiSelect').value);
       const catatan = document.getElementById('catatanInput').value;
 
       const payload = {
