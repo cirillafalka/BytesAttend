@@ -8,7 +8,7 @@
   "theme_color": "#141815",
   "icons": [
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/2693/2693507.png",
+      "src": "./logoba.jpeg",
       "sizes": "512x512",
       "type": "image/png"
     }
