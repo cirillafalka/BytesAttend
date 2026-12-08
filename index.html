@@ -2327,29 +2327,24 @@
         const overlay = document.createElement('div');
         overlay.id = OVERLAY_ID;
         overlay.className = 'pdf-overlay-backdrop';
-        overlay.innerHTML = `
-          <div class="pdf-overlay-bar">
-            <button type="button" class="btn-outline" onclick="PdfA4Controller.tutup(false)">← Kembali ke App</button>
-            <button type="button" class="btn-dark" style="width:auto; padding:8px 14px;" onclick="PdfA4Controller.cetak()">Cetak / Simpan PDF</button>
-          </div>
+overlay.innerHTML = `
+  <div class="pdf-overlay-bar">
+    <button type="button" class="btn-outline" onclick="PdfA4Controller.tutup(false)">← Kembali ke App</button>
+    <button type="button" class="btn-dark" style="width:auto; padding:8px 14px;" onclick="PdfA4Controller.cetak()">Cetak / Simpan PDF</button>
+  </div>
 
-          <article class="pdf-a4-sheet">
-            <div>
-              <header class="pdf-a4-head">
-                <div>
-                  <div class="pdf-a4-title">BytesAttend — JPPH Melaka</div>
-                  <div class="pdf-a4-sub">Laporan Rasmi Keberadaan Kakitangan</div>
-                </div>
-                <div class="pdf-a4-tag">A4 · ${esc(tarikhPapar)}</div>
-              </header>
-              <pre class="pdf-a4-body">${esc(teksLaporan)}</pre>
-            </div>
-            <footer class="pdf-a4-foot">
-              <span>Dijana melalui BytesAttend</span>
-              <span>Tarikh: ${esc(tarikhPapar)}</span>
-            </footer>
-          </article>
-        `;
+  <article class="pdf-a4-sheet">
+    <div>
+      <header class="pdf-a4-head">
+        <div>
+          <div class="pdf-a4-title">BytesAttend — JPPH Melaka</div>
+          <div class="pdf-a4-sub">Laporan Rasmi Keberadaan Kakitangan</div>
+        </div>
+      </header>
+      <pre class="pdf-a4-body">${esc(teksLaporan)}</pre>
+    </div>
+  </article>
+`;
 
         document.body.appendChild(overlay);
         window.history.pushState({ bytesAttendPdf: true }, '');
