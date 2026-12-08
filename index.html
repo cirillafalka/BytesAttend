@@ -106,7 +106,7 @@
 
     .brand-title {
       font-weight: 800;
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       line-height: 1.15;
       letter-spacing: -0.02em;
     }
@@ -114,6 +114,7 @@
     .brand-sub {
       font-size: 0.74rem;
       color: var(--muted);
+      font-weight: 600;
     }
 
     .close-drawer-btn {
@@ -325,7 +326,7 @@
       background: #141815;
       color: #ffffff;
       border-radius: 26px;
-      padding: 32px 28px;
+      padding: 28px;
       display: flex;
       align-items: center;
       box-shadow: 0 14px 30px rgba(20, 24, 21, 0.08);
@@ -362,21 +363,21 @@
       width: 100%;
     }
 
-    .hero-title {
-      font-size: 2.1rem;
-      font-weight: 800;
-      line-height: 1.12;
-      letter-spacing: -0.03em;
-      margin: 0 0 14px;
-      max-width: 450px;
+    .hero-lines {
+      margin: 0 0 20px;
+      max-width: 470px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
     }
 
-    .hero-desc {
-      font-size: 0.94rem;
-      color: #b8bec6;
-      line-height: 1.52;
-      margin: 0 0 24px;
-      max-width: 430px;
+    .hero-line-item {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+      color: #f9fafb;
     }
 
     .hero-cta {
@@ -957,8 +958,8 @@
         right: -45px;
       }
 
-      .hero-title {
-        font-size: 1.48rem;
+      .hero-line-item {
+        font-size: 0.92rem;
       }
 
       .panel-card,
@@ -1005,8 +1006,8 @@
           <div class="brand-left">
             <div class="brand-icon">✓</div>
             <div>
-              <div class="brand-title">Staffly.</div>
-              <div class="brand-sub">Leave management</div>
+              <div class="brand-title">BytesAttend</div>
+              <div class="brand-sub">JPPH Melaka</div>
             </div>
           </div>
           <button class="close-drawer-btn" onclick="closeDrawer()" aria-label="Tutup menu">✕</button>
@@ -1061,8 +1062,8 @@
 
       <div class="install-card">
         <div class="install-card-tag">Akses pantas</div>
-        <div class="install-card-title">Pasang aplikasi pada peranti anda.</div>
-        <button class="install-card-btn" onclick="pasangAplikasi()">Pasang Staffly</button>
+        <div class="install-card-title">Pasang BytesAttend pada peranti anda.</div>
+        <button class="install-card-btn" onclick="pasangAplikasi()">Pasang BytesAttend</button>
       </div>
     </aside>
 
@@ -1074,8 +1075,8 @@
           <button class="logo-trigger-btn" onclick="openDrawer()" aria-label="Buka menu">
             <div class="brand-icon" style="width: 30px; height: 30px; font-size: 0.9rem;">✓</div>
             <div>
-              <div style="font-weight: 800; font-size: 0.9rem; line-height: 1.1;">Staffly.</div>
-              <div style="font-size: 0.68rem; color: var(--muted);">Menu</div>
+              <div style="font-weight: 800; font-size: 0.88rem; line-height: 1.1;">BytesAttend</div>
+              <div style="font-size: 0.68rem; color: var(--muted);">JPPH Melaka</div>
             </div>
             <span class="menu-hint-badge">☰</span>
           </button>
@@ -1103,8 +1104,12 @@
           <div class="hero-grid">
             <div class="hero-dark-card">
               <div class="hero-content-layer">
-                <h2 class="hero-title">Smart Attendance, Smarter Workplace. One Tap, One Record, Total Control.</h2>
-                <p class="hero-desc">Digital Presence, Better Performance. Your Attendance, Our Innovation.</p>
+                <div class="hero-lines">
+                  <p class="hero-line-item">Smart attendance, smarter workplace</p>
+                  <p class="hero-line-item">One Tap, One Record, Total Control.</p>
+                  <p class="hero-line-item">Digital Presence, Better Performance</p>
+                  <p class="hero-line-item">Your Attendance, Our Innovation.</p>
+                </div>
                 <button class="hero-cta" onclick="selectPage('isytihar')">+ Isytihar rekod baharu</button>
               </div>
             </div>
@@ -1158,8 +1163,8 @@
                 </svg>
               </div>
               <div>
-                <div class="stat-num" id="statCrCkCs">0</div>
-                <div class="stat-lbl">Cuti / CR / CK / CS</div>
+                <div class="stat-num" id="statCuti">0</div>
+                <div class="stat-lbl">Cuti Rehat / Kecemasan / Sakit</div>
               </div>
             </div>
 
@@ -1172,7 +1177,7 @@
               </div>
               <div>
                 <div class="stat-num" id="statKursus">0</div>
-                <div class="stat-lbl">Kursus &amp; urusan luar</div>
+                <div class="stat-lbl">Kursus / Bengkel / Mesyuarat / Kerja Luar</div>
               </div>
             </div>
 
@@ -1185,7 +1190,7 @@
               </div>
               <div>
                 <div class="stat-num" id="statHbh">0</div>
-                <div class="stat-lbl">Hari bekerja hibrid</div>
+                <div class="stat-lbl">Hari Bekerja Hibrid (HBH)</div>
               </div>
             </div>
           </div>
@@ -1196,7 +1201,7 @@
                 <h3 class="panel-title">Siapa tiada hari ini?</h3>
                 <button class="link-btn" onclick="selectPage('rekod')">Lihat semua →</button>
               </div>
-              <div class="panel-sub">Rekod staf berdasarkan tarikh yang dipilih.</div>
+              <div class="panel-sub">Rekod kakitangan berdasarkan tarikh yang dipilih.</div>
               <div id="senaraiHariIniDash">Memuatkan rekod...</div>
             </div>
 
@@ -1212,19 +1217,38 @@
         <section id="pageIsytihar" class="hidden">
           <div class="split-2">
             <div class="panel-card">
-              <h3 class="panel-title">Isytihar rekod staf</h3>
+              <h3 class="panel-title">Isytihar rekod kakitangan</h3>
               <div class="panel-sub">Lengkapkan maklumat di bawah. Rekod berbilang hari akan disimpan secara automatik.</div>
 
-              <label for="namaStafInput">Nama staf</label>
-              <input type="text" id="namaStafInput" placeholder="Contoh: Nur Aina Binti Rahman" />
+              <label for="namaKakitanganSelect">Nama Kakitangan</label>
+              <select id="namaKakitanganSelect">
+                <option value="">-- Pilih Nama Kakitangan --</option>
+              </select>
 
               <label for="kategoriInput">Kategori</label>
-              <select id="kategoriInput" onchange="kemaskiniPilihanTarikh()">
-                <option value="CR / CK / CS">CR / CK / CS</option>
-                <option value="KURSUS / BENGKEL / MESY /KERJA LUAR">KURSUS / BENGKEL / MESY /KERJA LUAR</option>
-                <option value="HARI BEKERJA HIBRID (HBH)">HARI BEKERJA HIBRID (HBH)</option>
-                <option value="LAIN-LAIN">LAIN-LAIN</option>
+              <select id="kategoriInput" onchange="kemaskiniMedanKategori()">
+                <option value="Cuti Rehat / Cuti Kecemasan / Cuti Sakit">Cuti Rehat / Cuti Kecemasan / Cuti Sakit</option>
+                <option value="Kursus / Bengkel / Mesyuarat / Kerja Luar">Kursus / Bengkel / Mesyuarat / Kerja Luar</option>
+                <option value="Hari Bekerja Hibrid (HBH)">Hari Bekerja Hibrid (HBH)</option>
+                <option value="Lain-Lain">Lain-Lain</option>
               </select>
+
+              <!-- AUTOHIDE DROP LIST: CS, CK, CR -->
+              <div id="wrapJenisCuti" class="hidden">
+                <label for="jenisCutiSelect">Jenis Cuti</label>
+                <select id="jenisCutiSelect">
+                  <option value="">-- Pilih Jenis Cuti --</option>
+                  <option value="CS">CS</option>
+                  <option value="CK">CK</option>
+                  <option value="CR">CR</option>
+                </select>
+              </div>
+
+              <!-- AUTOHIDE CATATAN: KURSUS/BENGKEL/MESY/KERJA LUAR & LAIN-LAIN -->
+              <div id="wrapCatatan" class="hidden">
+                <label for="catatanInput">Catatan</label>
+                <textarea id="catatanInput" placeholder="Masukkan catatan ringkas..."></textarea>
+              </div>
 
               <div class="form-grid-2">
                 <div>
@@ -1242,9 +1266,6 @@
                 <span>Rekod ini melibatkan lebih daripada satu hari</span>
               </label>
 
-              <label for="catatanInput">Jenis / catatan</label>
-              <textarea id="catatanInput" placeholder="Tambah catatan ringkas untuk rujukan (contoh: CK, CS, CR, Kursus)..."></textarea>
-
               <button class="btn-dark" onclick="simpanRekodBaru()">Simpan rekod</button>
               <div class="status-msg" id="statusSimpan"></div>
             </div>
@@ -1256,8 +1277,8 @@
               <div class="guide-step">
                 <div class="step-num">01</div>
                 <div>
-                  <div style="font-weight:700; font-size:0.86rem;">Identiti staf</div>
-                  <div style="font-size:0.78rem; color:#9ca3af;">Masukkan nama penuh staf.</div>
+                  <div style="font-weight:700; font-size:0.86rem;">Nama Kakitangan</div>
+                  <div style="font-size:0.78rem; color:#9ca3af;">Pilih nama daripada senarai kakitangan JPPH Melaka.</div>
                 </div>
               </div>
 
@@ -1265,7 +1286,7 @@
                 <div class="step-num">02</div>
                 <div>
                   <div style="font-weight:700; font-size:0.86rem;">Kategori &amp; tarikh</div>
-                  <div style="font-size:0.78rem; color:#9ca3af;">Pilih sebab dan tempoh yang betul.</div>
+                  <div style="font-size:0.78rem; color:#9ca3af;">Pilih kategori, jenis cuti/catatan dan tempoh yang betul.</div>
                 </div>
               </div>
 
@@ -1273,7 +1294,7 @@
                 <div class="step-num">03</div>
                 <div>
                   <div style="font-weight:700; font-size:0.86rem;">Simpan rekod</div>
-                  <div style="font-size:0.78rem; color:#9ca3af;">Data dihantar terus ke Google Sheets.</div>
+                  <div style="font-size:0.78rem; color:#9ca3af;">Data dihantar terus ke tab Rekod_Cuti.</div>
                 </div>
               </div>
 
@@ -1285,17 +1306,17 @@
         <!-- 3. SEMUA REKOD -->
         <section id="pageRekod" class="hidden">
           <div class="panel-card">
-            <h3 class="panel-title">Semua rekod staf</h3>
+            <h3 class="panel-title">Semua rekod kakitangan</h3>
             <div class="panel-sub">Cari dan tapis rekod berdasarkan kategori.</div>
 
             <div class="filter-toolbar">
               <input type="text" id="carianSemua" placeholder="Cari nama, tarikh atau catatan..." oninput="renderSemuaRekod()" />
               <select id="tapisKategoriSemua" onchange="renderSemuaRekod()">
                 <option value="SEMUA">Semua kategori</option>
-                <option value="CR / CK / CS">CR / CK / CS</option>
-                <option value="KURSUS / BENGKEL / MESY /KERJA LUAR">KURSUS / BENGKEL / MESY /KERJA LUAR</option>
-                <option value="HARI BEKERJA HIBRID (HBH)">HARI BEKERJA HIBRID (HBH)</option>
-                <option value="LAIN-LAIN">LAIN-LAIN</option>
+                <option value="Cuti Rehat / Cuti Kecemasan / Cuti Sakit">Cuti Rehat / Cuti Kecemasan / Cuti Sakit</option>
+                <option value="Kursus / Bengkel / Mesyuarat / Kerja Luar">Kursus / Bengkel / Mesyuarat / Kerja Luar</option>
+                <option value="Hari Bekerja Hibrid (HBH)">Hari Bekerja Hibrid (HBH)</option>
+                <option value="Lain-Lain">Lain-Lain</option>
               </select>
               <button class="btn-outline" onclick="muatSemulaData()">Muat semula</button>
             </div>
@@ -1308,7 +1329,7 @@
         <section id="pageCk" class="hidden">
           <div class="panel-card">
             <h3 class="panel-title">Rekod Cuti Kecemasan / CK</h3>
-            <div class="panel-sub">Senarai rekod Cuti Kecemasan (CK) mengikut bulan serta kekerapan staf mengambil CK.</div>
+            <div class="panel-sub">Senarai rekod Cuti Kecemasan (CK) mengikut bulan serta kekerapan kakitangan mengambil CK.</div>
 
             <div class="ck-toolbar">
               <input type="month" id="bulanCkInput" onchange="renderCkRekod()" />
@@ -1348,7 +1369,7 @@
   </div>
 
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbwsayPs4b8amGZ_6DdCxrH6rUP3mxMkj4UbEddQQQW80Wkp25RUV7mfdM1uvSF3tfMg8g/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwR7qeM9x1VltAnGwUhByPRcaWMwE40qWNkJuP0WRA7BWkIwV7ChyikUD3eDrSqlBxrjA/exec';
 
     let deferredPrompt = null;
     window.addEventListener('beforeinstallprompt', (e) => {
@@ -1364,7 +1385,7 @@
           deferredPrompt = null;
         });
       } else {
-        alert('Untuk memasang Staffly:\n• Android (Chrome): ketik menu ⋮ > Install app / Add to Home screen.\n• iPhone (Safari): ketik Share > Add to Home Screen.');
+        alert('Untuk memasang BytesAttend:\n• Android (Chrome): ketik menu ⋮ > Install app / Add to Home screen.\n• iPhone (Safari): ketik Share > Add to Home Screen.');
       }
     }
 
@@ -1385,6 +1406,7 @@
     }
 
     let semuaRekod = [];
+    let senaraiKakitangan = [];
 
     function todayYyyyMmDd() {
       const now = new Date();
@@ -1404,6 +1426,28 @@
       const isoMatch = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
       if (isoMatch) {
         return `${isoMatch[3]}-${isoMatch[2]}-${isoMatch[1]}`;
+      }
+      const slashMatch = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+      if (slashMatch) {
+        return `${String(slashMatch[1]).padStart(2, '0')}-${String(slashMatch[2]).padStart(2, '0')}-${slashMatch[3]}`;
+      }
+      return s;
+    }
+
+    function normalizeRecordDate(val) {
+      if (!val) return '';
+      const s = String(val).trim();
+      const isoMatch = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+      if (isoMatch) {
+        return `${isoMatch[1]}-${String(isoMatch[2]).padStart(2, '0')}-${String(isoMatch[3]).padStart(2, '0')}`;
+      }
+      const slashMatch = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+      if (slashMatch) {
+        return `${slashMatch[3]}-${String(slashMatch[2]).padStart(2, '0')}-${String(slashMatch[1]).padStart(2, '0')}`;
+      }
+      const dashMatch = s.match(/^(\d{1,2})-(\d{1,2})-(\d{4})$/);
+      if (dashMatch) {
+        return `${dashMatch[3]}-${String(dashMatch[2]).padStart(2, '0')}-${String(dashMatch[1]).padStart(2, '0')}`;
       }
       return s;
     }
@@ -1452,7 +1496,7 @@
     const pageConfig = {
       dashboard: { sec: 'pageDashboard', title: 'Selamat Datang', nav: 'navDashboard' },
       isytihar: { sec: 'pageIsytihar', title: 'Isytihar rekod baharu', nav: 'navIsytihar' },
-      rekod: { sec: 'pageRekod', title: 'Semua rekod staf', nav: 'navRekod' },
+      rekod: { sec: 'pageRekod', title: 'Semua rekod kakitangan', nav: 'navRekod' },
       ck: { sec: 'pageCk', title: 'Rekod Cuti Kecemasan', nav: 'navCk' },
       laporan: { sec: 'pageLaporan', title: 'Laporan harian', nav: 'navLaporan' }
     };
@@ -1473,7 +1517,10 @@
       if (key === 'rekod') renderSemuaRekod();
       if (key === 'ck') renderCkRekod();
       if (key === 'laporan') muatLaporanHarian();
-      if (key === 'isytihar') kemaskiniPanduanTempoh();
+      if (key === 'isytihar') {
+        kemaskiniMedanKategori();
+        kemaskiniPanduanTempoh();
+      }
     }
 
     function esc(s) {
@@ -1492,23 +1539,37 @@
       return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
     }
 
+    function renderStaffDropdown(names) {
+      const sel = document.getElementById('namaKakitanganSelect');
+      const currentVal = sel.value;
+      const cleanNames = Array.isArray(names) ? names.filter(Boolean) : [];
+
+      sel.innerHTML = '<option value="">-- Pilih Nama Kakitangan --</option>' +
+        cleanNames.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
+
+      if (currentVal && cleanNames.includes(currentVal)) {
+        sel.value = currentVal;
+      }
+    }
+
     function renderStaffList(list, emptyText) {
       if (!list || list.length === 0) {
         return `<div class="empty-msg">${esc(emptyText)}</div>`;
       }
       return list.map(item => {
+        const nama = item.namaKakitangan || item.namaStaf || '-';
         const tarikhPapar = formatDdMmYyyy(item.tarikh);
         const sub = item.catatan ? `${tarikhPapar} · ${item.catatan}` : tarikhPapar;
         return `
           <div class="staff-row">
             <div class="staff-left">
-              <div class="avatar-circle">${esc(getInitials(item.namaStaf))}</div>
+              <div class="avatar-circle">${esc(getInitials(nama))}</div>
               <div>
-                <div class="staff-name-txt">${esc(item.namaStaf || '-')}</div>
+                <div class="staff-name-txt">${esc(nama)}</div>
                 <div class="staff-sub-txt">${esc(sub || '-')}</div>
               </div>
             </div>
-            <span class="cat-pill">${esc(item.kategori || 'LAIN-LAIN')}</span>
+            <span class="cat-pill">${esc(item.kategori || 'Lain-Lain')}</span>
           </div>
         `;
       }).join('');
@@ -1518,22 +1579,22 @@
       const tarikh = document.getElementById('tarikhDashboard').value || todayYyyyMmDd();
       updateDateWidget(tarikh);
 
-      const hariIniList = semuaRekod.filter(r => r.tarikh === tarikh);
+      const hariIniList = semuaRekod.filter(r => normalizeRecordDate(r.tarikh) === tarikh);
       document.getElementById('statJumlahHariIni').textContent = hariIniList.length;
-      document.getElementById('statCrCkCs').textContent = hariIniList.filter(r => r.kategori === 'CR / CK / CS').length;
-      document.getElementById('statKursus').textContent = hariIniList.filter(r => r.kategori === 'KURSUS / BENGKEL / MESY /KERJA LUAR').length;
-      document.getElementById('statHbh').textContent = hariIniList.filter(r => r.kategori === 'HARI BEKERJA HIBRID (HBH)').length;
+      document.getElementById('statCuti').textContent = hariIniList.filter(r => r.kategori === 'Cuti Rehat / Cuti Kecemasan / Cuti Sakit').length;
+      document.getElementById('statKursus').textContent = hariIniList.filter(r => r.kategori === 'Kursus / Bengkel / Mesyuarat / Kerja Luar').length;
+      document.getElementById('statHbh').textContent = hariIniList.filter(r => r.kategori === 'Hari Bekerja Hibrid (HBH)').length;
 
       document.getElementById('senaraiHariIniDash').innerHTML = renderStaffList(
         hariIniList,
-        `Tiada rekod staf pada tarikh ${formatDdMmYyyy(tarikh)}.`
+        `Tiada rekod kakitangan pada tarikh ${formatDdMmYyyy(tarikh)}.`
       );
 
       const pecahan = [
-        { label: 'Cuti / CR / CK', key: 'CR / CK / CS' },
-        { label: 'Kursus / Urusan luar', key: 'KURSUS / BENGKEL / MESY /KERJA LUAR' },
-        { label: 'Kerja hibrid', key: 'HARI BEKERJA HIBRID (HBH)' },
-        { label: 'Lain-lain', key: 'LAIN-LAIN' }
+        { label: 'Cuti Rehat / Kecemasan / Sakit', key: 'Cuti Rehat / Cuti Kecemasan / Cuti Sakit' },
+        { label: 'Kursus / Bengkel / Mesyuarat / Kerja Luar', key: 'Kursus / Bengkel / Mesyuarat / Kerja Luar' },
+        { label: 'Hari Bekerja Hibrid (HBH)', key: 'Hari Bekerja Hibrid (HBH)' },
+        { label: 'Lain-Lain', key: 'Lain-Lain' }
       ];
 
       const maxCount = Math.max(
@@ -1558,9 +1619,30 @@
       }).join('');
     }
 
-    function kemaskiniPilihanTarikh() {
+    function kemaskiniMedanKategori() {
       const kat = document.getElementById('kategoriInput').value;
-      if (kat === 'KURSUS / BENGKEL / MESY /KERJA LUAR') {
+      const wrapJenisCuti = document.getElementById('wrapJenisCuti');
+      const wrapCatatan = document.getElementById('wrapCatatan');
+      const jenisCutiSelect = document.getElementById('jenisCutiSelect');
+      const catatanInput = document.getElementById('catatanInput');
+
+      if (kat === 'Cuti Rehat / Cuti Kecemasan / Cuti Sakit') {
+        wrapJenisCuti.classList.remove('hidden');
+        wrapCatatan.classList.add('hidden');
+        catatanInput.value = '';
+      } else if (kat === 'Kursus / Bengkel / Mesyuarat / Kerja Luar' || kat === 'Lain-Lain') {
+        wrapJenisCuti.classList.add('hidden');
+        wrapCatatan.classList.remove('hidden');
+        jenisCutiSelect.value = '';
+      } else {
+        // Hari Bekerja Hibrid (HBH) — tiada autohide catatan
+        wrapJenisCuti.classList.add('hidden');
+        wrapCatatan.classList.add('hidden');
+        jenisCutiSelect.value = '';
+        catatanInput.value = '';
+      }
+
+      if (kat === 'Kursus / Bengkel / Mesyuarat / Kerja Luar') {
         document.getElementById('lebihSatuHariCb').checked = true;
       }
       kemaskiniPanduanTempoh();
@@ -1609,10 +1691,12 @@
 
       const filtered = semuaRekod.filter(r => {
         const matchKat = kat === 'SEMUA' || r.kategori === kat;
+        const nama = (r.namaKakitangan || r.namaStaf || '').toLowerCase();
+        const tarikhNorm = normalizeRecordDate(r.tarikh).toLowerCase();
         const tarikhDdMm = formatDdMmYyyy(r.tarikh).toLowerCase();
         const matchQ = !q ||
-          String(r.namaStaf || '').toLowerCase().includes(q) ||
-          String(r.tarikh || '').toLowerCase().includes(q) ||
+          nama.includes(q) ||
+          tarikhNorm.includes(q) ||
           tarikhDdMm.includes(q) ||
           String(r.catatan || '').toLowerCase().includes(q);
         return matchKat && matchQ;
@@ -1626,8 +1710,8 @@
 
     function isRekodCk(r) {
       const kat = String(r.kategori || '').toUpperCase();
-      const cat = String(r.catatan || '').toUpperCase();
-      return /\bCK\b/.test(cat) || cat.includes('CK') || (kat === 'CR / CK / CS' && cat.includes('CK'));
+      const cat = String(r.catatan || '').toUpperCase().trim();
+      return cat === 'CK' || /\bCK\b/.test(cat) || cat.includes('CK') || (kat.includes('CUTI') && cat.includes('CK'));
     }
 
     function renderCkRekod() {
@@ -1636,13 +1720,14 @@
 
       const ckBulanList = semuaRekod.filter(r => {
         if (!isRekodCk(r)) return false;
-        if (bulan && !String(r.tarikh || '').startsWith(bulan)) return false;
+        const tarikhNorm = normalizeRecordDate(r.tarikh);
+        if (bulan && !tarikhNorm.startsWith(bulan)) return false;
         return true;
       });
 
       const kiraanMap = new Map();
       ckBulanList.forEach(r => {
-        const nama = String(r.namaStaf || '').trim() || 'Tanpa Nama';
+        const nama = String(r.namaKakitangan || r.namaStaf || '').trim() || 'Tanpa Nama';
         const key = nama.toLowerCase();
         if (!kiraanMap.has(key)) {
           kiraanMap.set(key, { nama, count: 0 });
@@ -1664,7 +1749,7 @@
             <h4 class="ck-summary-title">Kekerapan Cuti Kecemasan — ${esc(labelBulan)}</h4>
             <span class="ck-summary-meta">0 rekod CK</span>
           </div>
-          <div style="font-size:0.82rem; color:var(--muted); margin-top:6px;">Tiada staf mengambil CK pada bulan ini.</div>
+          <div style="font-size:0.82rem; color:var(--muted); margin-top:6px;">Tiada kakitangan mengambil CK pada bulan ini.</div>
         `;
       } else {
         const maxCk = Math.max(1, rankingStaf[0].count);
@@ -1686,7 +1771,7 @@
         ringkasanEl.innerHTML = `
           <div class="ck-summary-head">
             <h4 class="ck-summary-title">Kekerapan Cuti Kecemasan — ${esc(labelBulan)}</h4>
-            <span class="ck-summary-meta">${rankingStaf.length} staf · ${ckBulanList.length} rekod CK</span>
+            <span class="ck-summary-meta">${rankingStaf.length} kakitangan · ${ckBulanList.length} rekod CK</span>
           </div>
           <div class="ck-freq-grid">${cardsHtml}</div>
         `;
@@ -1694,9 +1779,11 @@
 
       const filtered = ckBulanList.filter(r => {
         if (!q) return true;
+        const nama = (r.namaKakitangan || r.namaStaf || '').toLowerCase();
+        const tarikhNorm = normalizeRecordDate(r.tarikh).toLowerCase();
         const tarikhDdMm = formatDdMmYyyy(r.tarikh).toLowerCase();
-        return String(r.namaStaf || '').toLowerCase().includes(q) ||
-          String(r.tarikh || '').toLowerCase().includes(q) ||
+        return nama.includes(q) ||
+          tarikhNorm.includes(q) ||
           tarikhDdMm.includes(q) ||
           String(r.catatan || '').toLowerCase().includes(q);
       });
@@ -1713,6 +1800,12 @@
         const json = await res.json();
         if (!json.ok) throw new Error(json.error || 'Gagal memuatkan data');
         semuaRekod = Array.isArray(json.data) ? json.data : [];
+        if (Array.isArray(json.staff)) {
+          senaraiKakitangan = json.staff;
+          renderStaffDropdown(senaraiKakitangan);
+        } else {
+          muatSenaraiKakitangan();
+        }
         renderDashboard();
         renderSemuaRekod();
         renderCkRekod();
@@ -1722,17 +1815,33 @@
       }
     }
 
+    async function muatSenaraiKakitangan() {
+      try {
+        const res = await fetch(`${API_URL}?action=getStaff`);
+        const json = await res.json();
+        if (json.ok && Array.isArray(json.data)) {
+          senaraiKakitangan = json.data;
+          renderStaffDropdown(senaraiKakitangan);
+        }
+      } catch (_) {}
+    }
+
     async function simpanRekodBaru() {
       const mula = document.getElementById('tarikhMulaInput').value;
       const lebihSatu = document.getElementById('lebihSatuHariCb').checked;
       const tamat = lebihSatu ? (document.getElementById('tarikhTamatInput').value || mula) : mula;
+      const namaKakitangan = document.getElementById('namaKakitanganSelect').value;
+      const kategori = document.getElementById('kategoriInput').value;
+      const jenisCuti = document.getElementById('jenisCutiSelect').value;
+      const catatan = document.getElementById('catatanInput').value;
 
       const payload = {
         tarikhMula: mula,
         tarikhTamat: tamat,
-        namaStaf: document.getElementById('namaStafInput').value,
-        kategori: document.getElementById('kategoriInput').value,
-        catatan: document.getElementById('catatanInput').value
+        namaKakitangan: namaKakitangan,
+        kategori: kategori,
+        jenisCuti: jenisCuti,
+        catatan: catatan
       };
 
       const statusEl = document.getElementById('statusSimpan');
@@ -1751,9 +1860,11 @@
           ? `Berjaya menyimpan ${hari} hari rekod ke Google Sheets!`
           : 'Rekod berjaya disimpan ke Google Sheets!';
 
-        document.getElementById('namaStafInput').value = '';
+        document.getElementById('namaKakitanganSelect').value = '';
+        document.getElementById('jenisCutiSelect').value = '';
         document.getElementById('catatanInput').value = '';
         document.getElementById('lebihSatuHariCb').checked = false;
+        kemaskiniMedanKategori();
         kemaskiniPanduanTempoh();
         muatSemulaData();
       } catch (err) {
@@ -1786,6 +1897,7 @@
       }
     }
 
+    kemaskiniMedanKategori();
     kemaskiniPanduanTempoh();
     muatSemulaData();
   </script>
