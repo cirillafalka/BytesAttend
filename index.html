@@ -881,6 +881,44 @@
       margin-bottom: 0;
     }
 
+    /* MONTHLY GRAPH STYLES */
+    .graph-filters-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .graph-filters-grid input,
+    .graph-filters-grid select {
+      margin-bottom: 0;
+    }
+
+    .graph-canvas-box {
+      border: 1px solid var(--border);
+      background: #f8faf5;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      overflow-x: auto;
+    }
+
+    .graph-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .graph-staff-list {
+      margin-top: 10px;
+    }
+
     .report-pre {
       background: var(--bg-dark);
       color: #f3f4f6;
@@ -972,7 +1010,8 @@
       .hero-grid,
       .bottom-grid,
       .split-2,
-      .ck-freq-grid {
+      .ck-freq-grid,
+      .graph-filters-grid {
         grid-template-columns: 1fr;
         gap: 12px;
       }
@@ -1343,8 +1382,40 @@
           </div>
         </section>
 
-        <!-- 5. LAPORAN HARIAN -->
+        <!-- 5. LAPORAN & GRAF BULANAN -->
         <section id="pageLaporan" class="hidden">
+          <!-- GRAF BULANAN: SORT BY KATEGORI & NAMA KAKITANGAN -->
+          <div class="panel-card">
+            <h3 class="panel-title">Graf bulanan mengikut kategori &amp; nama kakitangan</h3>
+            <div class="panel-sub">Pilih bulan, tapis kategori, dan pilih nama kakitangan untuk melihat perbandingan rekod bulanan.</div>
+
+            <div class="graph-filters-grid">
+              <div>
+                <label for="bulanGrafInput">Bulan</label>
+                <input type="month" id="bulanGrafInput" onchange="renderGrafBulanan()" />
+              </div>
+              <div>
+                <label for="kategoriGrafSelect">Kategori</label>
+                <select id="kategoriGrafSelect" onchange="renderGrafBulanan()">
+                  <option value="SEMUA">Semua kategori</option>
+                  <option value="Cuti Rehat / Cuti Kecemasan / Cuti Sakit">Cuti Rehat / Cuti Kecemasan / Cuti Sakit</option>
+                  <option value="Kursus / Bengkel / Mesyuarat / Kerja Luar">Kursus / Bengkel / Mesyuarat / Kerja Luar</option>
+                  <option value="Hari Bekerja Hibrid (HBH)">Hari Bekerja Hibrid (HBH)</option>
+                  <option value="Lain-Lain">Lain-Lain</option>
+                </select>
+              </div>
+              <div>
+                <label for="stafGrafSelect">Nama Kakitangan</label>
+                <select id="stafGrafSelect" onchange="renderGrafBulanan()">
+                  <option value="SEMUA">Semua kakitangan</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="graph-canvas-box" id="kotakGrafBulanan">Memuatkan graf bulanan...</div>
+            <div class="graph-staff-list" id="ringkasanGrafStaf"></div>
+          </div>
+
           <div class="split-2">
             <div class="panel-card">
               <h3 class="panel-title">Laporan harian</h3>
@@ -1486,11 +1557,13 @@
     }
 
     const todayStr = todayYyyyMmDd();
+    const currentYm = todayYyyyMm();
     document.getElementById('tarikhDashboard').value = todayStr;
     document.getElementById('tarikhMulaInput').value = todayStr;
     document.getElementById('tarikhTamatInput').value = todayStr;
     document.getElementById('tarikhLaporanInput').value = todayStr;
-    document.getElementById('bulanCkInput').value = todayYyyyMm();
+    document.getElementById('bulanCkInput').value = currentYm;
+    document.getElementById('bulanGrafInput').value = currentYm;
     updateDateWidget(todayStr);
 
     const pageConfig = {
@@ -1516,7 +1589,11 @@
       if (key === 'dashboard') renderDashboard();
       if (key === 'rekod') renderSemuaRekod();
       if (key === 'ck') renderCkRekod();
-      if (key === 'laporan') muatLaporanHarian();
+      if (key === 'laporan') {
+        populateStaffGraphFilter();
+        renderGrafBulanan();
+        muatLaporanHarian();
+      }
       if (key === 'isytihar') {
         kemaskiniMedanKategori();
         kemaskiniPanduanTempoh();
@@ -1549,6 +1626,31 @@
 
       if (currentVal && cleanNames.includes(currentVal)) {
         sel.value = currentVal;
+      }
+      populateStaffGraphFilter();
+    }
+
+    function populateStaffGraphFilter() {
+      const sel = document.getElementById('stafGrafSelect');
+      if (!sel) return;
+      const prev = sel.value;
+
+      const nameSet = new Map();
+      (senaraiKakitangan || []).forEach(n => {
+        const clean = String(n || '').trim();
+        if (clean) nameSet.set(clean.toLowerCase(), clean);
+      });
+      (semuaRekod || []).forEach(r => {
+        const clean = String(r.namaKakitangan || r.namaStaf || '').trim();
+        if (clean) nameSet.set(clean.toLowerCase(), clean);
+      });
+
+      const sortedNames = Array.from(nameSet.values()).sort((a, b) => a.localeCompare(b, 'ms'));
+      sel.innerHTML = '<option value="SEMUA">Semua kakitangan</option>' +
+        sortedNames.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
+
+      if (prev && (prev === 'SEMUA' || sortedNames.some(n => n.toLowerCase() === prev.toLowerCase()))) {
+        sel.value = prev;
       }
     }
 
@@ -1617,6 +1719,136 @@
           </div>
         `;
       }).join('');
+    }
+
+    function renderGrafBulanan() {
+      const bulanEl = document.getElementById('bulanGrafInput');
+      const katEl = document.getElementById('kategoriGrafSelect');
+      const stafEl = document.getElementById('stafGrafSelect');
+      const boxEl = document.getElementById('kotakGrafBulanan');
+      const staffBoxEl = document.getElementById('ringkasanGrafStaf');
+      if (!bulanEl || !katEl || !stafEl || !boxEl || !staffBoxEl) return;
+
+      const bulan = bulanEl.value || '';
+      const katDipilih = katEl.value || 'SEMUA';
+      const stafDipilih = stafEl.value || 'SEMUA';
+
+      const bulanRecords = semuaRekod.filter(r => {
+        const dNorm = normalizeRecordDate(r.tarikh);
+        if (bulan && !dNorm.startsWith(bulan)) return false;
+        const nama = String(r.namaKakitangan || r.namaStaf || '').trim();
+        if (stafDipilih !== 'SEMUA' && nama.toLowerCase() !== stafDipilih.toLowerCase()) return false;
+        return true;
+      });
+
+      const filteredByKat = katDipilih === 'SEMUA'
+        ? bulanRecords
+        : bulanRecords.filter(r => String(r.kategori || '').trim() === katDipilih);
+
+      const labelBulan = bulan ? formatBulanMelayu(bulan) : 'Semua Bulan';
+
+      // Kira pecahan ikut kategori (sorted menurun)
+      const kategoriList = [
+        { key: 'Cuti Rehat / Cuti Kecemasan / Cuti Sakit', short: 'Cuti (CR/CK/CS)', color: '#8f7ae6' },
+        { key: 'Kursus / Bengkel / Mesyuarat / Kerja Luar', short: 'Kursus / Luar', color: '#38bdf8' },
+        { key: 'Hari Bekerja Hibrid (HBH)', short: 'HBH', color: '#fb7185' },
+        { key: 'Lain-Lain', short: 'Lain-Lain', color: '#84cc16' }
+      ];
+
+      const katSorted = kategoriList
+        .map(k => ({
+          ...k,
+          count: bulanRecords.filter(r => String(r.kategori || '').trim() === k.key).length
+        }))
+        .sort((a, b) => b.count - a.count || a.short.localeCompare(b.short, 'ms'));
+
+      // Kira pecahan ikut nama kakitangan (sorted menurun ikut jumlah)
+      const stafMap = new Map();
+      filteredByKat.forEach(r => {
+        const nama = String(r.namaKakitangan || r.namaStaf || '').trim() || 'Tanpa Nama';
+        const key = nama.toLowerCase();
+        if (!stafMap.has(key)) stafMap.set(key, { nama, count: 0 });
+        stafMap.get(key).count += 1;
+      });
+
+      const stafSorted = Array.from(stafMap.values()).sort((a, b) => {
+        if (b.count !== a.count) return b.count - a.count;
+        return a.nama.localeCompare(b.nama, 'ms');
+      });
+
+      const bars = katDipilih === 'SEMUA'
+        ? katSorted.map(k => ({ label: k.short, fullLabel: k.key, count: k.count, color: k.color }))
+        : stafSorted.slice(0, 8).map(s => ({ label: s.nama, fullLabel: s.nama, count: s.count, color: '#151916' }));
+
+      const maxVal = Math.max(1, ...bars.map(b => b.count));
+      const chartWidth = Math.max(460, bars.length * 86 + 60);
+      const chartHeight = 190;
+      const baseY = 148;
+      const topPad = 24;
+      const usableH = baseY - topPad;
+
+      const svgBars = bars.map((b, idx) => {
+        const slotW = (chartWidth - 60) / Math.max(1, bars.length);
+        const barW = Math.min(46, Math.max(24, slotW * 0.52));
+        const x = 30 + idx * slotW + (slotW - barW) / 2;
+        const h = b.count > 0 ? Math.max(8, Math.round((b.count / maxVal) * usableH)) : 0;
+        const y = baseY - h;
+        const shortLabel = b.label.length > 13 ? b.label.slice(0, 12) + '…' : b.label;
+        const centerX = x + barW / 2;
+
+        return `
+          <g>
+            <text x="${centerX}" y="${y - 6}" text-anchor="middle" font-size="11" font-weight="800" fill="#141815">${b.count}</text>
+            <rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="7" fill="${b.color}"></rect>
+            <text x="${centerX}" y="${baseY + 18}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#374151">${esc(shortLabel)}</text>
+          </g>
+        `;
+      }).join('');
+
+      const tajukGraf = katDipilih === 'SEMUA'
+        ? `Graf Bulanan Mengikut Kategori — ${labelBulan}`
+        : `Graf Bulanan Mengikut Nama Kakitangan (${katDipilih}) — ${labelBulan}`;
+
+      const infoStaf = stafDipilih === 'SEMUA' ? 'Semua kakitangan' : stafDipilih;
+
+      boxEl.innerHTML = `
+        <div class="graph-meta-row">
+          <strong style="color:var(--text);">${esc(tajukGraf)}</strong>
+          <span>Kakitangan: ${esc(infoStaf)} · Jumlah: ${filteredByKat.length} rekod</span>
+        </div>
+        <svg viewBox="0 0 ${chartWidth} ${chartHeight}" width="100%" height="${chartHeight}" style="min-width:${Math.min(chartWidth, 420)}px; display:block;">
+          <line x1="24" y1="${baseY}" x2="${chartWidth - 20}" y2="${baseY}" stroke="#dbe2d5" stroke-width="1.5" />
+          ${svgBars}
+        </svg>
+      `;
+
+      if (stafSorted.length === 0) {
+        staffBoxEl.innerHTML = `<div class="empty-msg" style="padding:12px 6px;">Tiada rekod kakitangan untuk saringan bulan/kategori ini.</div>`;
+      } else {
+        const maxStaf = Math.max(1, stafSorted[0].count);
+        staffBoxEl.innerHTML = `
+          <div class="ck-summary-head" style="margin-bottom:10px;">
+            <h4 class="ck-summary-title">Susunan Nama Kakitangan (Tertinggi ke Terendah)</h4>
+            <span class="ck-summary-meta">${stafSorted.length} kakitangan</span>
+          </div>
+          <div class="ck-freq-grid">
+            ${stafSorted.map(s => {
+              const pct = Math.round((s.count / maxStaf) * 100);
+              return `
+                <div class="ck-freq-card">
+                  <div class="ck-freq-top">
+                    <span class="ck-freq-name">${esc(s.nama)}</span>
+                    <span class="ck-freq-badge">${s.count} rekod</span>
+                  </div>
+                  <div class="bar-track">
+                    <div class="bar-fill" style="width:${pct}%;"></div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
     }
 
     function kemaskiniMedanKategori() {
@@ -1806,9 +2038,11 @@
         } else {
           muatSenaraiKakitangan();
         }
+        populateStaffGraphFilter();
         renderDashboard();
         renderSemuaRekod();
         renderCkRekod();
+        renderGrafBulanan();
       } catch (err) {
         const msg = 'Ralat memuatkan data: ' + (err && err.message ? err.message : err);
         document.getElementById('senaraiHariIniDash').innerHTML = `<div class="empty-msg">${esc(msg)}</div>`;
@@ -1899,6 +2133,8 @@
 
     kemaskiniMedanKategori();
     kemaskiniPanduanTempoh();
+    populateStaffGraphFilter();
+    renderGrafBulanan();
     muatSemulaData();
   </script>
 </body>
