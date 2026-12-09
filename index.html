@@ -975,20 +975,16 @@
       border: 1px solid #d1d5db;
     }
 
-.pdf-a4-sheet {
-  width: 100%;
-  max-width: 794px;
-  min-height: 1040px;
-  margin: 0 auto;
-  background: #ffffff;
-  color: #141815;
-  border: 2px solid #151916;
-  padding: 20px 24px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
-}
+    .pdf-a4-sheet {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      background: #ffffff;
+      color: #141815;
+      border: 2px solid #151916;
+      padding: 16px 18px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+    }
 
     .pdf-a4-head {
       border-bottom: 1.5px solid #151916;
@@ -1042,57 +1038,53 @@
       flex-wrap: wrap;
     }
 
+    @page {
+      size: A4 portrait;
+      margin: 10mm;
+    }
 
-@page {
-  size: A4 portrait;
-  margin: 0;
-}
+    @media print {
+      .app-shell,
+      .drawer-backdrop,
+      .pdf-overlay-bar {
+        display: none !important;
+      }
 
-@media print {
-  .app-shell,
-  .drawer-backdrop,
-  .pdf-overlay-bar {
-    display: none !important;
-  }
+      html, body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
 
-  html, body {
-    background: #ffffff !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    width: 210mm !important;
-    height: 297mm !important;
-    overflow: hidden !important;
-  }
+      .pdf-overlay-backdrop {
+        position: static !important;
+        inset: auto !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
 
-  .pdf-overlay-backdrop {
-    position: static !important;
-    inset: auto !important;
-    background: #ffffff !important;
-    padding: 8mm !important;
-    overflow: hidden !important;
-    width: 210mm !important;
-    max-width: 210mm !important;
-    height: 297mm !important;
-  }
+      .pdf-a4-sheet {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 12px 14px !important;
+        border: 1.5px solid #151916 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
 
-  .pdf-a4-sheet {
-    width: 100% !important;
-    max-width: 100% !important;
-    height: 281mm !important;
-    min-height: 281mm !important;
-    margin: 0 !important;
-    padding: 16px 20px !important;
-    border: 2px solid #151916 !important;
-    box-shadow: none !important;
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-
-  .pdf-a4-body {
-    font-size: 0.8rem !important;
-    line-height: 1.42 !important;
-  }
-}
+      .pdf-a4-body {
+        font-size: 0.76rem !important;
+        line-height: 1.35 !important;
+      }
+    }
 
     .hidden {
       display: none !important;
@@ -1191,7 +1183,7 @@
       <div>
         <div class="brand-box">
           <div class="brand-left">
-            <img src="./logoba.png" alt="Logo BytesAttend" class="brand-logo-img" onerror="this.style.display='none'" />
+            <img src="./logoba.png" alt="Logo BytesAttend" class="brand-logo-img" />
             <div>
               <div class="brand-title">BytesAttend</div>
               <div class="brand-sub">JPPH Melaka</div>
@@ -1258,7 +1250,7 @@
       <header class="mobile-topbar">
         <div class="mobile-header-inner">
           <button class="logo-trigger-btn" onclick="openDrawer()" aria-label="Buka menu">
-            <img src="./logoba.png" alt="Logo BytesAttend" style="width: 32px; height: 32px; border-radius: 9px; object-fit: cover;" onerror="this.style.display='none'" />
+            <img src="./logoba.png" alt="Logo BytesAttend" style="width: 32px; height: 32px; border-radius: 9px; object-fit: cover;" />
             <div>
               <div style="font-weight: 800; font-size: 0.88rem; line-height: 1.1;">BytesAttend</div>
               <div style="font-size: 0.68rem; color: var(--muted);">JPPH Melaka</div>
@@ -1423,6 +1415,7 @@
                   <option value="Cuti Kecemasan">Cuti Kecemasan</option>
                   <option value="Cuti Rehat">Cuti Rehat</option>
                   <option value="Cuti Sakit">Cuti Sakit</option>
+                  <option value="Cuti Tanpa Rekod Kelompok">Cuti Tanpa Rekod Kelompok</option>
                 </select>
               </div>
 
@@ -1670,6 +1663,7 @@
       if (up === 'CK' || up === 'CUTI KECEMASAN') return 'Cuti Kecemasan';
       if (up === 'CR' || up === 'CUTI REHAT') return 'Cuti Rehat';
       if (up === 'CS' || up === 'CUTI SAKIT') return 'Cuti Sakit';
+      if (up === 'CTRK KELOMPOK' || up === 'CUTI TANPA REKOD KELOMPOK') return 'Cuti Tanpa Rekod Kelompok';
       return clean;
     }
 
@@ -2327,24 +2321,29 @@
         const overlay = document.createElement('div');
         overlay.id = OVERLAY_ID;
         overlay.className = 'pdf-overlay-backdrop';
-overlay.innerHTML = `
-  <div class="pdf-overlay-bar">
-    <button type="button" class="btn-outline" onclick="PdfA4Controller.tutup(false)">← Kembali ke App</button>
-    <button type="button" class="btn-dark" style="width:auto; padding:8px 14px;" onclick="PdfA4Controller.cetak()">Cetak / Simpan PDF</button>
-  </div>
+        overlay.innerHTML = `
+          <div class="pdf-overlay-bar">
+            <button type="button" class="btn-outline" onclick="PdfA4Controller.tutup(false)">← Kembali ke App</button>
+            <button type="button" class="btn-dark" style="width:auto; padding:8px 14px;" onclick="PdfA4Controller.cetak()">Cetak / Simpan PDF</button>
+          </div>
 
-  <article class="pdf-a4-sheet">
-    <div>
-      <header class="pdf-a4-head">
-        <div>
-          <div class="pdf-a4-title">BytesAttend — JPPH Melaka</div>
-          <div class="pdf-a4-sub">Laporan Rasmi Keberadaan Kakitangan</div>
-        </div>
-      </header>
-      <pre class="pdf-a4-body">${esc(teksLaporan)}</pre>
-    </div>
-  </article>
-`;
+          <article class="pdf-a4-sheet">
+            <div>
+              <header class="pdf-a4-head">
+                <div>
+                  <div class="pdf-a4-title">BytesAttend — JPPH Melaka</div>
+                  <div class="pdf-a4-sub">Laporan Rasmi Keberadaan Kakitangan</div>
+                </div>
+                <div class="pdf-a4-tag">A4 · ${esc(tarikhPapar)}</div>
+              </header>
+              <pre class="pdf-a4-body">${esc(teksLaporan)}</pre>
+            </div>
+            <footer class="pdf-a4-foot">
+              <span>Dijana melalui BytesAttend</span>
+              <span>Tarikh: ${esc(tarikhPapar)}</span>
+            </footer>
+          </article>
+        `;
 
         document.body.appendChild(overlay);
         window.history.pushState({ bytesAttendPdf: true }, '');
