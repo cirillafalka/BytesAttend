@@ -1268,7 +1268,7 @@
       <main class="main-area">
         <div class="top-bar">
           <div>
-            <div class="date-kicker" id="tarikhHariMelayu">Selasa, 8 Disember 2026</div>
+            <div class="date-kicker" id="tarikhHariMelayu">Rabu, 9 Disember 2026</div>
             <h1 class="page-heading" id="tajukHalaman">Selamat Datang<span class="dot">.</span></h1>
           </div>
           <div class="user-pills">
@@ -1306,12 +1306,12 @@
 
               <div class="date-ring-wrap">
                 <div class="date-ring-inner">
-                  <div class="date-day-num" id="ringHari">08</div>
+                  <div class="date-day-num" id="ringHari">09</div>
                   <div class="date-month-lbl" id="ringBulan">DIS</div>
                 </div>
               </div>
 
-              <div style="text-align:center; font-size:0.78rem; color:var(--muted); font-weight:500;" id="ringPenuh">08-12-2026</div>
+              <div style="text-align:center; font-size:0.78rem; color:var(--muted); font-weight:500;" id="ringPenuh">09-12-2026</div>
             </div>
           </div>
 
@@ -1472,7 +1472,7 @@
                 </div>
               </div>
 
-              <div class="tempoh-pill" id="kotakTempohPanduan">Tempoh: 1 hari · 08-12-2026</div>
+              <div class="tempoh-pill" id="kotakTempohPanduan">Tempoh: 1 hari · 09-12-2026</div>
             </div>
           </div>
         </section>
@@ -1575,6 +1575,8 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbxc9Y_LCjhMUXhCGT-i8Q9ODCTyxUKJqr6Th3RH-Vtou6S4E_cUKOzl4FGKe4Cafha0gg/exec';
+    const CACHE_REKOD_KEY = 'bytesAttend_cache_rekod_v1';
+    const CACHE_STAF_KEY = 'bytesAttend_cache_staf_v1';
 
     let deferredPrompt = null;
     window.addEventListener('beforeinstallprompt', (e) => {
@@ -1612,6 +1614,7 @@
 
     let semuaRekod = [];
     let senaraiKakitangan = [];
+    let tabSemasa = 'dashboard';
 
     function todayYyyyMmDd() {
       const now = new Date();
@@ -1722,6 +1725,24 @@
       laporan: { sec: 'pageLaporan', title: 'Laporan harian', nav: 'navLaporan' }
     };
 
+    function renderTabAktif(key) {
+      tabSemasa = key;
+      if (key === 'dashboard') {
+        renderDashboard();
+      } else if (key === 'rekod') {
+        renderSemuaRekod();
+      } else if (key === 'ck') {
+        renderCkRekod();
+      } else if (key === 'laporan') {
+        populateStaffGraphFilter();
+        renderGrafBulanan();
+        muatLaporanHarian();
+      } else if (key === 'isytihar') {
+        kemaskiniMedanKategori();
+        kemaskiniPanduanTempoh();
+      }
+    }
+
     function selectPage(key) {
       Object.keys(pageConfig).forEach(k => {
         const active = k === key;
@@ -1733,19 +1754,7 @@
       const cfg = pageConfig[key];
       document.getElementById('tajukHalaman').innerHTML = `${esc(cfg.title)}<span class="dot">.</span>`;
       closeDrawer();
-
-      if (key === 'dashboard') renderDashboard();
-      if (key === 'rekod') renderSemuaRekod();
-      if (key === 'ck') renderCkRekod();
-      if (key === 'laporan') {
-        populateStaffGraphFilter();
-        renderGrafBulanan();
-        muatLaporanHarian();
-      }
-      if (key === 'isytihar') {
-        kemaskiniMedanKategori();
-        kemaskiniPanduanTempoh();
-      }
+      renderTabAktif(key);
     }
 
     function esc(s) {
@@ -1775,7 +1784,9 @@
       if (currentVal && cleanNames.includes(currentVal)) {
         sel.value = currentVal;
       }
-      populateStaffGraphFilter();
+      if (tabSemasa === 'laporan') {
+        populateStaffGraphFilter();
+      }
     }
 
     function populateStaffGraphFilter() {
@@ -2082,8 +2093,13 @@
         return matchKat && matchQ;
       });
 
-      document.getElementById('senaraiSemuaRekod').innerHTML = renderStaffList(
-        filtered,
+      const hadPaparan = (!q && kat === 'SEMUA') ? filtered.slice(0, 50) : filtered;
+      const infoHad = (!q && kat === 'SEMUA' && filtered.length > 50)
+        ? `<div class="ck-summary-meta" style="margin-bottom:10px;">Memaparkan 50 rekod teratas daripada ${filtered.length} rekod. Gunakan carian atau tapis kategori untuk melihat rekod lain.</div>`
+        : '';
+
+      document.getElementById('senaraiSemuaRekod').innerHTML = infoHad + renderStaffList(
+        hadPaparan,
         'Tiada rekod ditemui.'
       );
     }
@@ -2182,6 +2198,36 @@
       );
     }
 
+    function bacaCacheAwal() {
+      try {
+        const rawRekod = localStorage.getItem(CACHE_REKOD_KEY);
+        const rawStaf = localStorage.getItem(CACHE_STAF_KEY);
+        if (rawStaf) {
+          const parsedStaf = JSON.parse(rawStaf);
+          if (Array.isArray(parsedStaf) && parsedStaf.length) {
+            senaraiKakitangan = parsedStaf;
+            renderStaffDropdown(senaraiKakitangan);
+          }
+        }
+        if (rawRekod) {
+          const parsedRekod = JSON.parse(rawRekod);
+          if (Array.isArray(parsedRekod) && parsedRekod.length) {
+            semuaRekod = parsedRekod;
+            renderTabAktif(tabSemasa);
+          }
+        }
+      } catch (_) {}
+    }
+
+    function simpanCacheData(rekod, staf) {
+      try {
+        localStorage.setItem(CACHE_REKOD_KEY, JSON.stringify(rekod || []));
+        if (Array.isArray(staf)) {
+          localStorage.setItem(CACHE_STAF_KEY, JSON.stringify(staf));
+        }
+      } catch (_) {}
+    }
+
     async function muatSemulaData() {
       try {
         const res = await fetch(`${API_URL}?action=getRecords`);
@@ -2192,16 +2238,15 @@
           senaraiKakitangan = json.staff;
           renderStaffDropdown(senaraiKakitangan);
         } else {
-          muatSenaraiKakitangan();
+          await muatSenaraiKakitangan();
         }
-        populateStaffGraphFilter();
-        renderDashboard();
-        renderSemuaRekod();
-        renderCkRekod();
-        renderGrafBulanan();
+        simpanCacheData(semuaRekod, senaraiKakitangan);
+        renderTabAktif(tabSemasa);
       } catch (err) {
         const msg = 'Ralat memuatkan data: ' + (err && err.message ? err.message : err);
-        document.getElementById('senaraiHariIniDash').innerHTML = `<div class="empty-msg">${esc(msg)}</div>`;
+        if (!semuaRekod || semuaRekod.length === 0) {
+          document.getElementById('senaraiHariIniDash').innerHTML = `<div class="empty-msg">${esc(msg)}</div>`;
+        }
       }
     }
 
@@ -2212,6 +2257,7 @@
         if (json.ok && Array.isArray(json.data)) {
           senaraiKakitangan = json.data;
           renderStaffDropdown(senaraiKakitangan);
+          simpanCacheData(semuaRekod, senaraiKakitangan);
         }
       } catch (_) {}
     }
@@ -2368,8 +2414,7 @@
 
     kemaskiniMedanKategori();
     kemaskiniPanduanTempoh();
-    populateStaffGraphFilter();
-    renderGrafBulanan();
+    bacaCacheAwal();
     muatSemulaData();
   </script>
 </body>
