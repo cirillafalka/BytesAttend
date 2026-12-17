@@ -6,19 +6,27 @@
   <title>BytesAttend — JPPH Melaka</title>
   <style>
     :root {
-      --bg: #f4f6f9;
-      --card: #ffffff;
-      --ink: #0f172a;
-      --muted: #64748b;
-      --line: #e2e8f0;
-      --primary: #1d4ed8;
-      --primary-hover: #1e40af;
+      --bg: #f3f6ef;
+      --surface: #ffffff;
+      --ink: #111827;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --dark-card: #141714;
+      --lime: #a3e635;
+      --lime-text: #111827;
+      --purple: #9b87f5;
+      --sky: #56ccf2;
+      --coral: #ff9f80;
       --danger: #b91c1c;
       --danger-bg: #fef2f2;
       --ok: #15803d;
       --ok-bg: #f0fdf4;
-      --warn: #b45309;
+      --warn: #92400e;
       --warn-bg: #fffbeb;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 4px 18px rgba(17, 24, 39, 0.04);
     }
 
     * {
@@ -28,295 +36,1010 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      background: linear-gradient(180deg, #f4f7f1 0%, #eef2ea 100%);
       color: var(--ink);
-      line-height: 1.45;
+      min-height: 100vh;
     }
 
-    .topbar {
-      background: var(--card);
-      border-bottom: 1px solid var(--line);
-      padding: 14px 16px;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-
-    .topbar-inner {
-      max-width: 920px;
+    .app-shell {
+      max-width: 560px;
       margin: 0 auto;
+      padding: 14px 16px 48px;
+    }
+
+    /* TOP BAR */
+    .topbar {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      margin-bottom: 18px;
     }
 
-    .brand h1 {
-      margin: 0;
-      font-size: 1.15rem;
-      font-weight: 700;
+    .brand-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 12px 6px 8px;
+      box-shadow: var(--shadow);
     }
 
-    .brand p {
-      margin: 2px 0 0;
-      font-size: 0.82rem;
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #e0f2fe;
+      border: 1px solid #bae6fd;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.72rem;
+      color: #0369a1;
+      line-height: 1.05;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .brand-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
       color: var(--muted);
     }
 
-    .actions {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    button {
-      font: inherit;
-      cursor: pointer;
-      border-radius: 8px;
+    .menu-toggle {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
       border: 1px solid var(--line);
-      padding: 8px 12px;
-      background: var(--card);
+      background: #f9fafb;
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      cursor: pointer;
+      padding: 0;
+      margin-left: 2px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
       color: var(--ink);
-      font-weight: 500;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
     }
 
-    button:hover:not(:disabled) {
-      background: #f8fafc;
+    .pill-btn:hover:not(:disabled) {
+      background: #f9fafb;
     }
 
-    button:disabled {
-      opacity: 0.55;
+    .pill-btn:disabled {
+      opacity: 0.6;
       cursor: not-allowed;
     }
 
-    .btn-primary {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: var(--primary-hover);
-    }
-
-    .container {
-      max-width: 920px;
-      margin: 16px auto 40px;
-      padding: 0 16px;
-    }
-
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-    }
-
-    .tab-btn {
-      white-space: nowrap;
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 0.88rem;
-    }
-
-    .tab-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-
-    .card {
-      background: var(--card);
+    /* DRAWER / NAV MENU */
+    .nav-drawer {
+      background: var(--surface);
       border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 8px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-drawer.open {
+      display: flex;
+    }
+
+    .nav-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
       border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 14px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
-    .card h2 {
-      margin: 0 0 12px;
-      font-size: 1rem;
+    .nav-item:hover {
+      background: #f3f4f6;
     }
 
-    .grid-2 {
+    .nav-item.active {
+      background: var(--dark-card);
+      color: #ffffff;
+    }
+
+    /* PAGE HEADER */
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .page-date {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin: 0 0 2px;
+    }
+
+    .page-heading {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0;
+      line-height: 1.15;
+    }
+
+    .page-heading .dot {
+      color: var(--lime);
+    }
+
+    .circle-refresh {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      place-items: center;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      flex-shrink: 0;
+      font-size: 0.95rem;
+    }
+
+    /* HERO CARD */
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 105% 5%, rgba(163, 230, 53, 0.28), transparent 44%),
+                  linear-gradient(145deg, #161a15 0%, #0f120f 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      right: -36px;
+      top: -36px;
+      width: 145px;
+      height: 145px;
+      border-radius: 999px;
+      background: var(--lime);
+      opacity: 0.92;
+      pointer-events: none;
+    }
+
+    .hero-lines {
+      position: relative;
+      z-index: 1;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #f3f4f6;
+      max-width: 82%;
+      margin-bottom: 18px;
+    }
+
+    .hero-lines p {
+      margin: 0 0 2px;
+      font-weight: 500;
+    }
+
+    .btn-lime {
+      position: relative;
+      z-index: 1;
+      background: var(--lime);
+      color: var(--lime-text);
+      border: none;
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-lime:hover {
+      filter: brightness(0.97);
+    }
+
+    /* CARDS */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 800;
+    }
+
+    .card-sub {
+      margin: 4px 0 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .icon-btn-sq {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: #f9fafb;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    /* RING DATE WIDGET */
+    .ring-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 0 4px;
+    }
+
+    .date-ring {
+      width: 148px;
+      height: 148px;
+      border-radius: 999px;
+      background: conic-gradient(var(--lime) 0deg 265deg, #e5e7eb 265deg 360deg);
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .date-ring-inner {
+      width: 122px;
+      height: 122px;
+      border-radius: 999px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.1;
+    }
+
+    .ring-day {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .ring-month {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 3px;
+      letter-spacing: 0.05em;
+    }
+
+    .ring-full-date {
+      margin-top: 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* 4 METRIC TILES */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
     }
 
-    .field {
-      margin-bottom: 12px;
+    .metric-tile {
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      min-height: 146px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      border: none;
+      text-align: left;
+      transition: transform 0.12s ease;
+    }
+
+    .metric-tile:active {
+      transform: scale(0.99);
+    }
+
+    .tile-lime {
+      background: var(--lime);
+      color: #111827;
+    }
+
+    .tile-purple {
+      background: var(--purple);
+      color: #ffffff;
+    }
+
+    .tile-sky {
+      background: var(--sky);
+      color: #0f172a;
+    }
+
+    .tile-coral {
+      background: var(--coral);
+      color: #111827;
+    }
+
+    .tile-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.35);
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+    }
+
+    .tile-num {
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-top: 16px;
+    }
+
+    .tile-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      line-height: 1.3;
+      margin-top: 4px;
+      opacity: 0.95;
+    }
+
+    /* FORM CONTROLS */
+    .form-group {
+      margin-bottom: 14px;
     }
 
     label {
       display: block;
       font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 5px;
+      font-weight: 700;
+      color: #1f2937;
+      margin-bottom: 6px;
     }
 
-    input, select, textarea {
+    input[type="text"],
+    input[type="date"],
+    input[type="month"],
+    select,
+    textarea {
       width: 100%;
-      font: inherit;
-      padding: 9px 10px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: #fff;
+      border: 1px solid #d1d5db;
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      background: #ffffff;
       color: var(--ink);
     }
 
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid #111827;
+      outline-offset: 1px;
+    }
+
     textarea {
-      min-height: 76px;
+      min-height: 78px;
       resize: vertical;
     }
 
-    .status-box {
-      padding: 10px 12px;
-      border-radius: 8px;
+    .check-box-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 12px 13px;
+      margin-bottom: 14px;
+      background: #fafafa;
       font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .check-box-card input {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .btn-dark {
+      width: 100%;
+      background: var(--dark-card);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-dark:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-outline {
+      width: 100%;
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid #d1d5db;
+      border-radius: 999px;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* DARK GUIDE CARD */
+    .dark-guide {
+      background: var(--dark-card);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 20px 18px;
+      margin-bottom: 16px;
+    }
+
+    .dark-guide h3 {
+      margin: 0 0 4px;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .dark-guide .guide-sub {
+      margin: 0 0 16px;
+      font-size: 0.82rem;
+      color: #9ca3af;
+    }
+
+    .step-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--lime);
+      color: #111827;
+      font-size: 0.76rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .step-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .step-desc {
+      font-size: 0.78rem;
+      color: #9ca3af;
+      margin-top: 2px;
+    }
+
+    .guide-footer-pill {
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-size: 0.78rem;
+      color: #d1d5db;
+      text-align: center;
+    }
+
+    /* RECORD LIST ITEMS */
+    .stack-gap > * + * {
       margin-top: 10px;
+    }
+
+    .record-item-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .avatar-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      display: grid;
+      place-items: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #374151;
+      flex-shrink: 0;
+    }
+
+    .record-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .record-name {
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+
+    .record-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .cat-chip {
+      display: inline-block;
+      margin-top: 8px;
+      background: #eff6ff;
+      color: #2563eb;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .summary-box {
+      background: #f9fafb;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .summary-box-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      margin: 0 0 4px;
+    }
+
+    .summary-box-count {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #374151;
+      margin: 0 0 2px;
+    }
+
+    .summary-box-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* CHART & RANKING */
+    .chart-box {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-top: 12px;
+      background: #ffffff;
+    }
+
+    .chart-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      margin: 0 0 2px;
+    }
+
+    .chart-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+
+    .bars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      align-items: end;
+      min-height: 150px;
+      padding-top: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .bar-val {
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .bar-fill {
+      width: 34px;
+      border-radius: 8px 8px 0 0;
+      min-height: 4px;
+      transition: height 0.2s ease;
+    }
+
+    .bar-labels-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .rank-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .rank-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .rank-name {
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .rank-pill {
+      background: #ecfccb;
+      color: #3f6212;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      height: 5px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: #111827;
+      border-radius: 999px;
+    }
+
+    /* REPORT BOX */
+    .report-dark-box {
+      background: var(--dark-card);
+      color: #f9fafb;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-top: 12px;
+    }
+
+    /* ALERTS & HELPERS */
+    .alert {
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-top: 12px;
       display: none;
     }
 
-    .status-box.show {
+    .alert.show {
       display: block;
     }
 
-    .status-box.ok {
+    .alert.ok {
       background: var(--ok-bg);
       color: var(--ok);
       border: 1px solid #bbf7d0;
     }
 
-    .status-box.err {
+    .alert.err {
       background: var(--danger-bg);
       color: var(--danger);
       border: 1px solid #fecaca;
     }
 
-    .status-box.warn {
+    .alert.warn {
       background: var(--warn-bg);
       color: var(--warn);
       border: 1px solid #fde68a;
     }
 
-    .meta-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.82rem;
+    .empty-text {
+      text-align: center;
       color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 9px 10px;
-      border-bottom: 1px solid var(--line);
-      vertical-align: top;
-    }
-
-    th {
-      background: #f8fafc;
-      font-weight: 600;
-      color: #334155;
-    }
-
-    pre.laporan-pre {
-      background: #0f172a;
-      color: #f8fafc;
-      padding: 14px;
-      border-radius: 10px;
-      white-space: pre-wrap;
-      word-break: break-word;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.86rem;
-      margin: 10px 0 0;
+      padding: 20px 10px;
     }
 
-    .hidden {
+    .view-section {
       display: none;
     }
 
+    .view-section.active {
+      display: block;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
     @media print {
-      .topbar, .tabs, .no-print {
+      .topbar,
+      .nav-drawer,
+      .page-head,
+      .no-print {
         display: none !important;
       }
+
       body {
-        background: #fff;
+        background: #ffffff;
       }
+
+      .app-shell {
+        max-width: 100%;
+        padding: 0;
+      }
+
       .card {
-        border: 1px solid #333;
+        border: 2px solid #111827;
+        box-shadow: none;
       }
-      pre.laporan-pre {
-        background: #fff;
-        color: #000;
-        border: 1px solid #ccc;
+
+      .report-dark-box {
+        background: #ffffff;
+        color: #111827;
+        border: 1px solid #9ca3af;
       }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <h1>BytesAttend — JPPH Melaka</h1>
-        <p id="statusSync">Sedia</p>
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="topbar">
+      <div class="brand-pill">
+        <div class="brand-badge">BA<br/>JPPH</div>
+        <div class="brand-meta">
+          <span class="brand-title">BytesAttend</span>
+          <span class="brand-sub">JPPH Melaka</span>
+        </div>
+        <button id="btnMenuToggle" class="menu-toggle" type="button" aria-label="Menu" onclick="toggleMenu()">≡</button>
       </div>
-      <div class="actions no-print">
-        <button id="btnMuatSemula" type="button" onclick="muatSemulaData()">⟳ Muat</button>
-      </div>
-    </div>
-  </header>
 
-  <main class="container">
-    <nav class="tabs no-print" aria-label="Navigasi Utama">
-      <button type="button" class="tab-btn active" data-tab="tabIsytihar" onclick="pilihTab('tabIsytihar')">Isytihar Rekod</button>
-      <button type="button" class="tab-btn" data-tab="tabRekod" onclick="pilihTab('tabRekod')">Senarai Rekod</button>
-      <button type="button" class="tab-btn" data-tab="tabLaporan" onclick="pilihTab('tabLaporan')">Laporan Harian</button>
+      <div class="top-actions">
+        <button id="btnTopMuat" class="pill-btn" type="button" onclick="muatSemulaData()">⟳ Muat</button>
+        <button id="btnPasang" class="pill-btn" type="button" onclick="pasangAplikasi()">Pasang</button>
+      </div>
+    </header>
+
+    <!-- NAV MENU -->
+    <nav id="navDrawer" class="nav-drawer" aria-label="Menu Navigasi">
+      <button type="button" class="nav-item active" data-view="viewUtama" onclick="bukaHalaman('viewUtama')">
+        <span>Utama (Selamat Datang)</span><span>→</span>
+      </button>
+      <button type="button" class="nav-item" data-view="viewIsytihar" onclick="bukaHalaman('viewIsytihar')">
+        <span>+ Isytihar rekod baharu</span><span>→</span>
+      </button>
+      <button type="button" class="nav-item" data-view="viewRekod" onclick="bukaHalaman('viewRekod')">
+        <span>Semua rekod kakitangan</span><span>→</span>
+      </button>
+      <button type="button" class="nav-item" data-view="viewKecemasan" onclick="bukaHalaman('viewKecemasan')">
+        <span>Rekod Cuti Kecemasan</span><span>→</span>
+      </button>
+      <button type="button" class="nav-item" data-view="viewLaporan" onclick="bukaHalaman('viewLaporan')">
+        <span>Laporan harian &amp; Graf</span><span>→</span>
+      </button>
     </nav>
 
-    <!-- TAB 1: ISYTIHAR REKOD -->
-    <section id="tabIsytihar" class="tab-panel">
-      <div class="card">
-        <h2>Isytihar Keberadaan / Cuti</h2>
-        <form id="formRekod" onsubmit="hantarRekod(event)">
-          <div class="grid-2">
-            <div class="field">
-              <label for="namaKakitangan">Nama Kakitangan *</label>
-              <select id="namaKakitangan" required>
-                <option value="">-- Memuatkan senarai --</option>
-              </select>
-            </div>
+    <!-- 1. LAMAN UTAMA -->
+    <section id="viewUtama" class="view-section active">
+      <div class="page-head">
+        <div>
+          <p id="teksHariTarikh" class="page-date">Khamis, 17 Disember 2026</p>
+          <h1 class="page-heading">Selamat Datang<span class="dot">.</span></h1>
+        </div>
+        <button class="circle-refresh" type="button" title="Muat semula" onclick="muatSemulaData()">↻</button>
+      </div>
 
-            <div class="field">
-              <label for="kategori">Kategori *</label>
-              <select id="kategori" required onchange="kemasKiniBorangKategori()">
-                <option value="">-- Pilih Kategori --</option>
-                <option value="Cuti Rehat / Cuti Kecemasan / Cuti Sakit">Cuti Rehat / Cuti Kecemasan / Cuti Sakit</option>
-                <option value="Kursus / Bengkel / Mesyuarat / Kerja Luar">Kursus / Bengkel / Mesyuarat / Kerja Luar</option>
-                <option value="Hari Bekerja Hibrid (HBH)">Hari Bekerja Hibrid (HBH)</option>
-                <option value="Lain-Lain">Lain-Lain</option>
-              </select>
+      <div class="hero-card">
+        <div class="hero-lines">
+          <p>Smart attendance, smarter workplace</p>
+          <p>One Tap, One Record, Total Control.</p>
+          <p>Digital Presence, Better Performance</p>
+          <p>Your Attendance, Our Innovation.</p>
+        </div>
+        <button type="button" class="btn-lime" onclick="bukaHalaman('viewIsytihar')">+ Isytihar rekod baharu</button>
+      </div>
+
+      <div class="card">
+        <div class="card-header-row">
+          <h2 class="card-title">Tarikh paparan</h2>
+          <button type="button" class="icon-btn-sq" title="Pilih tarikh paparan" onclick="fokusTarikhPaparan()">📅</button>
+          <input id="inputTarikhPaparan" type="date" class="hidden" onchange="kemasKiniPaparanUtama()" />
+        </div>
+
+        <div class="ring-wrap">
+          <div id="dateRing" class="date-ring">
+            <div class="date-ring-inner">
+              <span id="ringDay" class="ring-day">17</span>
+              <span id="ringMonth" class="ring-month">DIS</span>
             </div>
           </div>
+          <div id="ringFullDate" class="ring-full-date">17-12-2026</div>
+        </div>
+      </div>
 
-          <div id="wrapJenisCuti" class="field hidden">
-            <label for="jenisCuti">Jenis Cuti *</label>
-            <select id="jenisCuti">
+      <div class="metrics-grid">
+        <button type="button" class="metric-tile tile-lime" onclick="bukaRekodDenganPenapis('')">
+          <div class="tile-icon">👥</div>
+          <div>
+            <div id="countSemuaHariIni" class="tile-num">0</div>
+            <div class="tile-label">Jumlah rekod hari ini</div>
+          </div>
+        </button>
+
+        <button type="button" class="metric-tile tile-purple" onclick="bukaRekodDenganPenapis('Cuti Rehat / Cuti Kecemasan / Cuti Sakit')">
+          <div class="tile-icon">✉️</div>
+          <div>
+            <div id="countCutiHariIni" class="tile-num">0</div>
+            <div class="tile-label">Cuti Rehat / Cuti Kecemasan / Cuti Sakit</div>
+          </div>
+        </button>
+
+        <button type="button" class="metric-tile tile-sky" onclick="bukaRekodDenganPenapis('Kursus / Bengkel / Mesyuarat / Kerja Luar')">
+          <div class="tile-icon">🎓</div>
+          <div>
+            <div id="countLuarHariIni" class="tile-num">0</div>
+            <div class="tile-label">Kursus / Bengkel / Mesyuarat / Kerja Luar</div>
+          </div>
+        </button>
+
+        <button type="button" class="metric-tile tile-coral" onclick="bukaRekodDenganPenapis('Hari Bekerja Hibrid (HBH)')">
+          <div class="tile-icon">🏠</div>
+          <div>
+            <div id="countHbhHariIni" class="tile-num">0</div>
+            <div class="tile-label">Hari Bekerja Hibrid (HBH)</div>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. ISYTIHAR REKOD BAHARU -->
+    <section id="viewIsytihar" class="view-section">
+      <div class="page-head">
+        <div>
+          <h1 class="page-heading">Isytihar rekod baharu<span class="dot">.</span></h1>
+        </div>
+        <button class="circle-refresh" type="button" title="Muat semula" onclick="muatSemulaData()">↻</button>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Isytihar rekod kakitangan</h2>
+        <p class="card-sub">Lengkapkan maklumat di bawah. Rekod berbilang hari akan disimpan secara automatik.</p>
+
+        <form id="formIsytihar" onsubmit="hantarRekod(event)" style="margin-top: 14px;">
+          <div class="form-group">
+            <label for="selectNama">Nama Kakitangan</label>
+            <select id="selectNama" required onchange="kemasKiniPratontonTempoh()">
+              <option value="">-- Pilih Nama Kakitangan --</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="selectKategori">Kategori</label>
+            <select id="selectKategori" required onchange="kemasKiniMedanKategori()">
+              <option value="Cuti Rehat / Cuti Kecemasan / Cuti Sakit">Cuti Rehat / Cuti Kecemasan / Cuti Sakit</option>
+              <option value="Kursus / Bengkel / Mesyuarat / Kerja Luar">Kursus / Bengkel / Mesyuarat / Kerja Luar</option>
+              <option value="Hari Bekerja Hibrid (HBH)">Hari Bekerja Hibrid (HBH)</option>
+              <option value="Lain-Lain">Lain-Lain</option>
+            </select>
+          </div>
+
+          <div id="groupJenisCuti" class="form-group">
+            <label for="selectJenisCuti">Jenis Cuti</label>
+            <select id="selectJenisCuti">
               <option value="">-- Pilih Jenis Cuti --</option>
               <option value="Cuti Rehat">Cuti Rehat</option>
               <option value="Cuti Kecemasan">Cuti Kecemasan</option>
@@ -325,93 +1048,256 @@
             </select>
           </div>
 
-          <div class="grid-2">
-            <div class="field">
-              <label for="tarikhMula">Tarikh Mula *</label>
-              <input type="date" id="tarikhMula" required onchange="selaraskanTarikhTamat()" />
-            </div>
-
-            <div class="field">
-              <label for="tarikhTamat">Tarikh Tamat</label>
-              <input type="date" id="tarikhTamat" />
-            </div>
+          <div id="groupCatatan" class="form-group">
+            <label id="labelCatatan" for="inputCatatan">Catatan</label>
+            <textarea id="inputCatatan" placeholder="Contoh: 4jam - GH, Siasatan Pengambilan Tanah, atau catatan tambahan..."></textarea>
           </div>
 
-          <div class="field">
-            <label id="labelCatatan" for="catatan">Catatan / Jenis</label>
-            <textarea id="catatan" placeholder="Contoh: 4jam - GH, Mesyuarat di HQ, atau catatan tambahan..."></textarea>
+          <div class="form-group">
+            <label for="inputTarikhMula">Tarikh mula</label>
+            <input id="inputTarikhMula" type="date" required onchange="kemasKiniPratontonTempoh()" />
           </div>
 
-          <button id="btnSimpan" type="submit" class="btn-primary">Simpan Rekod</button>
-          <div id="maklumBalasForm" class="status-box"></div>
+          <label class="check-box-card" for="chkBerbilangHari">
+            <input id="chkBerbilangHari" type="checkbox" onchange="toggleTarikhTamat()" />
+            <span>Rekod ini melibatkan lebih daripada satu hari</span>
+          </label>
+
+          <div id="groupTarikhTamat" class="form-group hidden">
+            <label for="inputTarikhTamat">Tarikh tamat</label>
+            <input id="inputTarikhTamat" type="date" onchange="kemasKiniPratontonTempoh()" />
+          </div>
+
+          <button id="btnSimpanRekod" type="submit" class="btn-dark">Simpan rekod</button>
+          <div id="maklumBalasSimpan" class="alert"></div>
         </form>
       </div>
-    </section>
 
-    <!-- TAB 2: SENARAI REKOD -->
-    <section id="tabRekod" class="tab-panel hidden">
-      <div class="card">
-        <h2>Rekod Terkini</h2>
-        <div class="meta-bar">
-          <span id="infoRekodCount">0 rekod</span>
-          <span id="infoCacheTime">Cache belum dikemas kini</span>
+      <div class="dark-guide">
+        <h3>Semak sebelum simpan</h3>
+        <p class="guide-sub">Tiga langkah ringkas untuk rekod yang tepat.</p>
+
+        <div class="step-row">
+          <div class="step-num">01</div>
+          <div>
+            <div class="step-title">Nama Kakitangan</div>
+            <div class="step-desc">Pilih nama daripada senarai kakitangan JPPH Melaka.</div>
+          </div>
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Tarikh</th>
-                <th>Nama Kakitangan</th>
-                <th>Kategori</th>
-                <th>Jenis / Catatan</th>
-              </tr>
-            </thead>
-            <tbody id="tbodyRekod">
-              <tr><td colspan="4">Tiada rekod dipaparkan.</td></tr>
-            </tbody>
-          </table>
+
+        <div class="step-row">
+          <div class="step-num">02</div>
+          <div>
+            <div class="step-title">Kategori &amp; tarikh</div>
+            <div class="step-desc">Pilih kategori, jenis cuti/catatan dan tempoh yang betul.</div>
+          </div>
         </div>
+
+        <div class="step-row" style="margin-bottom: 0;">
+          <div class="step-num">03</div>
+          <div>
+            <div class="step-title">Simpan rekod</div>
+            <div class="step-desc">Data dihantar terus ke tab Rekod_Cuti.</div>
+          </div>
+        </div>
+
+        <div id="pratontonTempoh" class="guide-footer-pill">Tempoh: 1 hari · 17-12-2026</div>
       </div>
     </section>
 
-    <!-- TAB 3: LAPORAN HARIAN -->
-    <section id="tabLaporan" class="tab-panel hidden">
-      <div class="card">
-        <h2>Laporan Keberadaan Harian</h2>
-        <div class="grid-2 no-print" style="align-items: end;">
-          <div class="field" style="margin-bottom: 0;">
-            <label for="tarikhLaporanInput">Pilih Tarikh Laporan</label>
-            <input type="date" id="tarikhLaporanInput" onchange="muatLaporanHarian()" />
-          </div>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <button type="button" onclick="salinLaporan()">Salin Teks</button>
-            <button type="button" onclick="window.print()">Cetak / PDF</button>
-          </div>
+    <!-- 3. SEMUA REKOD KAKITANGAN -->
+    <section id="viewRekod" class="view-section">
+      <div class="page-head">
+        <div>
+          <h1 class="page-heading">Semua rekod kakitangan<span class="dot">.</span></h1>
         </div>
-        <pre id="teksLaporanPre" class="laporan-pre"></pre>
+        <button class="circle-refresh" type="button" title="Muat semula" onclick="muatSemulaData()">↻</button>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Semua rekod kakitangan</h2>
+        <p class="card-sub">Cari dan tapis rekod berdasarkan kategori.</p>
+
+        <div class="form-group" style="margin-top: 14px;">
+          <input id="cariRekodInput" type="text" placeholder="Cari nama, tarikh atau catatan..." oninput="paparSenaraiRekod()" />
+        </div>
+
+        <div class="form-group">
+          <select id="tapisKategoriRekod" onchange="paparSenaraiRekod()">
+            <option value="">Semua kategori</option>
+            <option value="Cuti Rehat / Cuti Kecemasan / Cuti Sakit">Cuti Rehat / Cuti Kecemasan / Cuti Sakit</option>
+            <option value="Kursus / Bengkel / Mesyuarat / Kerja Luar">Kursus / Bengkel / Mesyuarat / Kerja Luar</option>
+            <option value="Hari Bekerja Hibrid (HBH)">Hari Bekerja Hibrid (HBH)</option>
+            <option value="Lain-Lain">Lain-Lain</option>
+          </select>
+        </div>
+
+        <button type="button" class="btn-outline" onclick="resetPenapisRekod()">Muat semula</button>
+      </div>
+
+      <div id="senaraiKadRekod" class="stack-gap"></div>
+    </section>
+
+    <!-- 4. REKOD CUTI KECEMASAN -->
+    <section id="viewKecemasan" class="view-section">
+      <div class="page-head">
+        <div>
+          <p id="teksHariTarikhKecemasan" class="page-date">Khamis, 17 Disember 2026</p>
+          <h1 class="page-heading">Rekod Cuti Kecemasan<span class="dot">.</span></h1>
+        </div>
+        <button class="circle-refresh" type="button" title="Muat semula" onclick="muatSemulaData()">↻</button>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Rekod Cuti Kecemasan</h2>
+        <p class="card-sub">Senarai rekod Cuti Kecemasan mengikut bulan serta kekerapan kakitangan mengambil Cuti Kecemasan.</p>
+
+        <div class="form-group" style="margin-top: 14px;">
+          <input id="bulanKecemasanInput" type="month" onchange="paparCutiKecemasan()" />
+        </div>
+
+        <div class="form-group">
+          <input id="cariKecemasanInput" type="text" placeholder="Cari nama, tarikh atau catatan..." oninput="paparCutiKecemasan()" />
+        </div>
+
+        <button type="button" class="btn-outline" onclick="resetCutiKecemasan()">Muat semula</button>
+
+        <div id="ringkasanKecemasanBox" class="summary-box" style="margin-top: 14px;">
+          <div id="tajukKekerapanKecemasan" class="summary-box-title">Kekerapan Cuti Kecemasan</div>
+          <div id="jumlahKekerapanKecemasan" class="summary-box-count">0 rekod Cuti Kecemasan</div>
+          <p id="catatanKekerapanKecemasan" class="summary-box-sub">Tiada kakitangan mengambil Cuti Kecemasan pada bulan ini.</p>
+        </div>
+
+        <div id="senaraiKadKecemasan" class="stack-gap"></div>
       </div>
     </section>
-  </main>
+
+    <!-- 5. LAPORAN HARIAN & GRAF -->
+    <section id="viewLaporan" class="view-section">
+      <div class="page-head">
+        <div>
+          <p id="teksHariTarikhLaporan" class="page-date">Khamis, 17 Disember 2026</p>
+          <h1 class="page-heading">Laporan harian<span class="dot">.</span></h1>
+        </div>
+        <button class="circle-refresh" type="button" title="Muat semula" onclick="muatSemulaData()">↻</button>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Graf bulanan mengikut kategori &amp; nama kakitangan</h2>
+        <p class="card-sub">Pilih bulan, tapis kategori, dan pilih nama kakitangan untuk melihat perbandingan rekod bulanan.</p>
+
+        <div class="form-group" style="margin-top: 14px;">
+          <label for="bulanGrafInput">Bulan</label>
+          <input id="bulanGrafInput" type="month" onchange="kemasKiniGrafBulanan()" />
+        </div>
+
+        <div class="form-group">
+          <label for="kategoriGrafSelect">Kategori</label>
+          <select id="kategoriGrafSelect" onchange="kemasKiniGrafBulanan()">
+            <option value="">Semua kategori</option>
+            <option value="Cuti Rehat / Cuti Kecemasan / Cuti Sakit">Cuti Rehat / Cuti Kecemasan / Cuti Sakit</option>
+            <option value="Kursus / Bengkel / Mesyuarat / Kerja Luar">Kursus / Bengkel / Mesyuarat / Kerja Luar</option>
+            <option value="Hari Bekerja Hibrid (HBH)">Hari Bekerja Hibrid (HBH)</option>
+            <option value="Lain-Lain">Lain-Lain</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="namaGrafSelect">Nama Kakitangan</label>
+          <select id="namaGrafSelect" onchange="kemasKiniGrafBulanan()">
+            <option value="">Semua kakitangan</option>
+          </select>
+        </div>
+
+        <div class="chart-box">
+          <div id="tajukGrafBulanan" class="chart-title">Graf Bulanan Mengikut Kategori</div>
+          <div id="subGrafBulanan" class="chart-sub">Kakitangan: Semua kakitangan · Jumlah: 0 rekod</div>
+
+          <div class="bars-grid">
+            <div class="bar-col">
+              <span id="valBarCuti" class="bar-val">0</span>
+              <div id="barCuti" class="bar-fill" style="background: var(--purple); height: 4px;"></div>
+            </div>
+            <div class="bar-col">
+              <span id="valBarLuar" class="bar-val">0</span>
+              <div id="barLuar" class="bar-fill" style="background: var(--sky); height: 4px;"></div>
+            </div>
+            <div class="bar-col">
+              <span id="valBarLain" class="bar-val">0</span>
+              <div id="barLain" class="bar-fill" style="background: var(--lime); height: 4px;"></div>
+            </div>
+            <div class="bar-col">
+              <span id="valBarHbh" class="bar-val">0</span>
+              <div id="barHbh" class="bar-fill" style="background: #fb7185; height: 4px;"></div>
+            </div>
+          </div>
+
+          <div class="bar-labels-row">
+            <span>Cuti (CR/CK/...)</span>
+            <span>Kursus / Luar</span>
+            <span>Lain-Lain</span>
+            <span>HBH</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-header-row" style="padding: 0 4px;">
+        <span id="tajukSusunanNama" style="font-size: 0.9rem; font-weight: 800;">Susunan Nama Kakitangan (Tertinggi ke Terendah)</span>
+        <span id="jumlahSusunanStaf" style="font-size: 0.78rem; color: var(--muted);">0 kakitangan</span>
+      </div>
+      <div id="senaraiRankingStaf" class="stack-gap" style="margin-bottom: 16px;"></div>
+
+      <div class="card">
+        <h2 class="card-title">Laporan harian</h2>
+        <p class="card-sub">Jana teks laporan untuk WhatsApp atau eksport PDF saiz A4 berbingkai formal.</p>
+
+        <div class="form-group no-print" style="margin-top: 14px;">
+          <label for="tarikhLaporanInput">Tarikh laporan</label>
+          <input id="tarikhLaporanInput" type="date" onchange="kemasKiniLaporanHarian()" />
+        </div>
+
+        <div id="kotakLaporanHarian" class="report-dark-box"></div>
+      </div>
+
+      <div class="card no-print">
+        <h2 class="card-title">Sedia untuk dikongsi?</h2>
+        <p class="card-sub">Salin ke WhatsApp atau jana PDF saiz A4 dengan bingkai laporan rasmi.</p>
+
+        <div class="stack-gap" style="margin-top: 14px;">
+          <button type="button" class="btn-dark" onclick="salinLaporan()">Salin laporan</button>
+          <button type="button" class="btn-outline" onclick="janaPdfA4Berbingkai()">Jana PDF (A4 Berbingkai)</button>
+        </div>
+      </div>
+    </section>
+  </div>
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbxc9Y_LCjhMUXhCGT-i8Q9ODCTyxUKJqr6Th3RH-Vtou6S4E_cUKOzl4FGKe4Cafha0gg/exec';
-    const CACHE_KEY_REKOD = 'bytesattend_cache_rekod_v1';
-    const CACHE_KEY_STAF = 'bytesattend_cache_staf_v1';
-    const CACHE_KEY_TIME = 'bytesattend_cache_time_v1';
+    const STORAGE_REKOD = 'bytesattend_rekod_v2';
+    const STORAGE_STAF = 'bytesattend_staf_v2';
+
+    const BULAN_PENDEK = ['JAN', 'FEB', 'MAC', 'APR', 'MEI', 'JUN', 'JUL', 'OGO', 'SEP', 'OKT', 'NOV', 'DIS'];
+    const BULAN_PENUH = [
+      'Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun',
+      'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'
+    ];
+    const HARI_MELAYU = ['Ahad', 'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu'];
 
     let semuaRekod = [];
     let senaraiStaf = [];
     let sedangMenyimpan = false;
+    let deferredInstallPrompt = null;
 
-    function todayYyyyMmDd() {
-      const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, '0');
-      const d = String(now.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
+    function todayIso() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
-    function normalizeRecordDate(val) {
+    function currentMonthStr() {
+      return todayIso().slice(0, 7);
+    }
+
+    function normalizeDateIso(val) {
       if (!val) return '';
       const s = String(val).trim();
       const iso = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
@@ -425,10 +1311,24 @@
       return s;
     }
 
-    function formatDdMmYyyy(isoStr) {
-      const norm = normalizeRecordDate(isoStr);
-      const m = norm.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-      return m ? `${m[3]}-${m[2]}-${m[1]}` : norm;
+    function formatDdMmYyyy(iso) {
+      const n = normalizeDateIso(iso);
+      const m = n.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      return m ? `${m[3]}-${m[2]}-${m[1]}` : n;
+    }
+
+    function formatMalayLongDate(iso) {
+      const n = normalizeDateIso(iso) || todayIso();
+      const dt = new Date(n + 'T00:00:00');
+      if (isNaN(dt.getTime())) return n;
+      return `${HARI_MELAYU[dt.getDay()]}, ${dt.getDate()} ${BULAN_PENUH[dt.getMonth()]} ${dt.getFullYear()}`;
+    }
+
+    function formatMonthLabelMy(ym) {
+      const m = String(ym || '').match(/^(\d{4})-(\d{2})$/);
+      if (!m) return ym || '';
+      const idx = parseInt(m[2], 10) - 1;
+      return `${BULAN_PENUH[idx] || m[2]} ${m[1]}`;
     }
 
     function selaraskanLabelJenisCuti(val) {
@@ -441,110 +1341,6 @@
       return clean;
     }
 
-    function setMaklumBalas(jenis, mesej) {
-      const el = document.getElementById('maklumBalasForm');
-      el.className = 'status-box show ' + jenis;
-      el.textContent = mesej;
-    }
-
-    function pilihTab(tabId) {
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-
-      const panel = document.getElementById(tabId);
-      if (panel) panel.classList.remove('hidden');
-
-      const btn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
-      if (btn) btn.classList.add('active');
-
-      if (tabId === 'tabLaporan') {
-        muatLaporanHarian();
-      } else if (tabId === 'tabRekod') {
-        paparRekod();
-      }
-    }
-
-    function kemasKiniBorangKategori() {
-      const kat = document.getElementById('kategori').value;
-      const wrapJenis = document.getElementById('wrapJenisCuti');
-      const selectJenis = document.getElementById('jenisCuti');
-      const labelCatatan = document.getElementById('labelCatatan');
-      const inputCatatan = document.getElementById('catatan');
-
-      if (kat === 'Cuti Rehat / Cuti Kecemasan / Cuti Sakit') {
-        wrapJenis.classList.remove('hidden');
-        selectJenis.required = true;
-      } else {
-        wrapJenis.classList.add('hidden');
-        selectJenis.required = false;
-        selectJenis.value = '';
-      }
-
-      if (kat === 'Lain-Lain') {
-        labelCatatan.textContent = 'Catatan / Jenis * (Wajib diisi)';
-        inputCatatan.required = true;
-        inputCatatan.placeholder = 'Contoh: 4jam - GH, Urusan rasmi, dll...';
-      } else {
-        labelCatatan.textContent = 'Catatan / Jenis';
-        inputCatatan.required = false;
-        inputCatatan.placeholder = 'Contoh: Mesyuarat di HQ, kerja luar, atau catatan tambahan...';
-      }
-    }
-
-    function selaraskanTarikhTamat() {
-      const mula = document.getElementById('tarikhMula').value;
-      const tamatEl = document.getElementById('tarikhTamat');
-      if (mula && (!tamatEl.value || tamatEl.value < mula)) {
-        tamatEl.value = mula;
-      }
-    }
-
-    function isiDropdownStaf() {
-      const sel = document.getElementById('namaKakitangan');
-      const nilaiSekarang = sel.value;
-      sel.innerHTML = '<option value="">-- Pilih Nama Kakitangan --</option>';
-
-      senaraiStaf.forEach(nama => {
-        const opt = document.createElement('option');
-        opt.value = nama;
-        opt.textContent = nama;
-        sel.appendChild(opt);
-      });
-
-      if (nilaiSekarang && senaraiStaf.includes(nilaiSekarang)) {
-        sel.value = nilaiSekarang;
-      }
-    }
-
-    function paparRekod() {
-      const tbody = document.getElementById('tbodyRekod');
-      const countEl = document.getElementById('infoRekodCount');
-      const timeEl = document.getElementById('infoCacheTime');
-
-      countEl.textContent = `${semuaRekod.length} rekod`;
-      const lastSync = localStorage.getItem(CACHE_KEY_TIME);
-      timeEl.textContent = lastSync ? `Dikemas kini: ${lastSync}` : 'Data semasa';
-
-      if (!semuaRekod.length) {
-        tbody.innerHTML = '<tr><td colspan="4">Tiada rekod ditemui.</td></tr>';
-        return;
-      }
-
-      const terbalik = [...semuaRekod].reverse().slice(0, 100);
-      tbody.innerHTML = terbalik.map(r => {
-        const nama = r.namaKakitangan || r.namaStaf || '-';
-        const cat = selaraskanLabelJenisCuti(r.catatan);
-        return `
-          <tr>
-            <td>${formatDdMmYyyy(r.tarikh)}</td>
-            <td>${escapeHtml(nama)}</td>
-            <td>${escapeHtml(r.kategori || '-')}</td>
-            <td>${escapeHtml(cat || '-')}</td>
-          </tr>
-        `;
-      }).join('');
-    }
-
     function escapeHtml(str) {
       return String(str || '')
         .replace(/&/g, '&amp;')
@@ -553,10 +1349,481 @@
         .replace(/"/g, '&quot;');
     }
 
+    function initialFromName(name) {
+      const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+      if (!parts.length) return 'ST';
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function toggleMenu(forceState) {
+      const drawer = document.getElementById('navDrawer');
+      if (typeof forceState === 'boolean') {
+        drawer.classList.toggle('open', forceState);
+      } else {
+        drawer.classList.toggle('open');
+      }
+    }
+
+    function bukaHalaman(viewId) {
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === viewId);
+      });
+
+      const target = document.getElementById(viewId);
+      if (target) target.classList.add('active');
+      toggleMenu(false);
+
+      if (viewId === 'viewUtama') kemasKiniPaparanUtama();
+      if (viewId === 'viewRekod') paparSenaraiRekod();
+      if (viewId === 'viewKecemasan') paparCutiKecemasan();
+      if (viewId === 'viewLaporan') {
+        kemasKiniGrafBulanan();
+        kemasKiniLaporanHarian();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function bukaRekodDenganPenapis(kategori) {
+      document.getElementById('tapisKategoriRekod').value = kategori || '';
+      bukaHalaman('viewRekod');
+    }
+
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    async function pasangAplikasi() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+      } else {
+        alert('Untuk memasang BytesAttend ke skrin utama: gunakan menu pelayar Chrome ("Add to Home screen" / "Install app") atau Safari ("Share" → "Add to Home Screen").');
+      }
+    }
+
+    function fokusTarikhPaparan() {
+      const inp = document.getElementById('inputTarikhPaparan');
+      inp.classList.remove('hidden');
+      if (inp.showPicker) {
+        inp.showPicker();
+      } else {
+        inp.focus();
+      }
+    }
+
+    function kemasKiniPaparanUtama() {
+      const tarikhIso = normalizeDateIso(document.getElementById('inputTarikhPaparan').value) || todayIso();
+      document.getElementById('inputTarikhPaparan').value = tarikhIso;
+
+      const longStr = formatMalayLongDate(tarikhIso);
+      document.getElementById('teksHariTarikh').textContent = longStr;
+      document.getElementById('teksHariTarikhKecemasan').textContent = longStr;
+      document.getElementById('teksHariTarikhLaporan').textContent = longStr;
+
+      const dt = new Date(tarikhIso + 'T00:00:00');
+      const dayNum = isNaN(dt.getTime()) ? '17' : String(dt.getDate());
+      const monShort = isNaN(dt.getTime()) ? 'DIS' : BULAN_PENDEK[dt.getMonth()];
+      const daysInMonth = isNaN(dt.getTime()) ? 31 : new Date(dt.getFullYear(), dt.getMonth() + 1, 0).getDate();
+      const deg = isNaN(dt.getTime()) ? 220 : Math.min(360, Math.max(24, Math.round((dt.getDate() / daysInMonth) * 360)));
+
+      document.getElementById('ringDay').textContent = dayNum;
+      document.getElementById('ringMonth').textContent = monShort;
+      document.getElementById('ringFullDate').textContent = formatDdMmYyyy(tarikhIso);
+      document.getElementById('dateRing').style.background =
+        `conic-gradient(var(--lime) 0deg ${deg}deg, #e5e7eb ${deg}deg 360deg)`;
+
+      const rekodHariIni = semuaRekod.filter(r => normalizeDateIso(r.tarikh) === tarikhIso);
+      const cutiCount = rekodHariIni.filter(r => r.kategori === 'Cuti Rehat / Cuti Kecemasan / Cuti Sakit').length;
+      const luarCount = rekodHariIni.filter(r => r.kategori === 'Kursus / Bengkel / Mesyuarat / Kerja Luar').length;
+      const hbhCount = rekodHariIni.filter(r => r.kategori === 'Hari Bekerja Hibrid (HBH)').length;
+
+      document.getElementById('countSemuaHariIni').textContent = String(rekodHariIni.length);
+      document.getElementById('countCutiHariIni').textContent = String(cutiCount);
+      document.getElementById('countLuarHariIni').textContent = String(luarCount);
+      document.getElementById('countHbhHariIni').textContent = String(hbhCount);
+    }
+
+    function isiPilihanStaf() {
+      const selForm = document.getElementById('selectNama');
+      const selGraf = document.getElementById('namaGrafSelect');
+      const prevForm = selForm.value;
+      const prevGraf = selGraf.value;
+
+      selForm.innerHTML = '<option value="">-- Pilih Nama Kakitangan --</option>';
+      selGraf.innerHTML = '<option value="">Semua kakitangan</option>';
+
+      senaraiStaf.forEach(nama => {
+        const opt1 = document.createElement('option');
+        opt1.value = nama;
+        opt1.textContent = nama;
+        selForm.appendChild(opt1);
+
+        const opt2 = document.createElement('option');
+        opt2.value = nama;
+        opt2.textContent = nama;
+        selGraf.appendChild(opt2);
+      });
+
+      if (prevForm && senaraiStaf.includes(prevForm)) selForm.value = prevForm;
+      if (prevGraf && senaraiStaf.includes(prevGraf)) selGraf.value = prevGraf;
+    }
+
+    function kemasKiniMedanKategori() {
+      const kat = document.getElementById('selectKategori').value;
+      const groupJenis = document.getElementById('groupJenisCuti');
+      const selectJenis = document.getElementById('selectJenisCuti');
+      const labelCatatan = document.getElementById('labelCatatan');
+      const inputCatatan = document.getElementById('inputCatatan');
+
+      if (kat === 'Cuti Rehat / Cuti Kecemasan / Cuti Sakit') {
+        groupJenis.classList.remove('hidden');
+        selectJenis.required = true;
+      } else {
+        groupJenis.classList.add('hidden');
+        selectJenis.required = false;
+        selectJenis.value = '';
+      }
+
+      if (kat === 'Lain-Lain') {
+        labelCatatan.textContent = 'Catatan * (Wajib diisi)';
+        inputCatatan.required = true;
+        inputCatatan.placeholder = 'Contoh: 4jam - GH, Urusan rasmi, dll...';
+      } else {
+        labelCatatan.textContent = 'Catatan';
+        inputCatatan.required = false;
+        inputCatatan.placeholder = 'Contoh: Siasatan Pengambilan Tanah, atau catatan tambahan...';
+      }
+    }
+
+    function toggleTarikhTamat() {
+      const checked = document.getElementById('chkBerbilangHari').checked;
+      const groupTamat = document.getElementById('groupTarikhTamat');
+      const inputTamat = document.getElementById('inputTarikhTamat');
+      const mula = document.getElementById('inputTarikhMula').value || todayIso();
+
+      groupTamat.classList.toggle('hidden', !checked);
+      if (checked && (!inputTamat.value || inputTamat.value < mula)) {
+        inputTamat.value = mula;
+      }
+      kemasKiniPratontonTempoh();
+    }
+
+    function kemasKiniPratontonTempoh() {
+      const mula = normalizeDateIso(document.getElementById('inputTarikhMula').value) || todayIso();
+      const berbilang = document.getElementById('chkBerbilangHari').checked;
+      const tamatRaw = normalizeDateIso(document.getElementById('inputTarikhTamat').value) || mula;
+      const tamat = berbilang && tamatRaw >= mula ? tamatRaw : mula;
+
+      const d1 = new Date(mula + 'T00:00:00');
+      const d2 = new Date(tamat + 'T00:00:00');
+      const days = (!isNaN(d1.getTime()) && !isNaN(d2.getTime()) && d2 >= d1)
+        ? Math.round((d2 - d1) / 86400000) + 1
+        : 1;
+
+      const labelTarikh = days > 1
+        ? `${formatDdMmYyyy(mula)} hingga ${formatDdMmYyyy(tamat)}`
+        : formatDdMmYyyy(mula);
+
+      document.getElementById('pratontonTempoh').textContent = `Tempoh: ${days} hari · ${labelTarikh}`;
+    }
+
+    function setMaklumBalasSimpan(jenis, mesej) {
+      const box = document.getElementById('maklumBalasSimpan');
+      box.className = 'alert show ' + jenis;
+      box.textContent = mesej;
+    }
+
+    function wujudPenduaTempat(nama, kategori, catatanNormalized, tarikhIso) {
+      const keyTarget = `${tarikhIso}|${nama.toLowerCase()}|${kategori.toLowerCase()}|${catatanNormalized.toLowerCase()}`;
+      return semuaRekod.some(r => {
+        const rNama = String(r.namaKakitangan || r.namaStaf || '').trim().toLowerCase();
+        const rKat = String(r.kategori || '').trim().toLowerCase();
+        const rCat = selaraskanLabelJenisCuti(r.catatan).trim().toLowerCase();
+        const rTar = normalizeDateIso(r.tarikh);
+        return `${rTar}|${rNama}|${rKat}|${rCat}` === keyTarget;
+      });
+    }
+
+    async function hantarRekod(ev) {
+      ev.preventDefault();
+      if (sedangMenyimpan) return;
+
+      const namaKakitangan = document.getElementById('selectNama').value.trim();
+      const kategori = document.getElementById('selectKategori').value.trim();
+      const jenisCuti = selaraskanLabelJenisCuti(document.getElementById('selectJenisCuti').value.trim());
+      const catatanInput = document.getElementById('inputCatatan').value.trim();
+      const tarikhMula = document.getElementById('inputTarikhMula').value;
+      const berbilang = document.getElementById('chkBerbilangHari').checked;
+      const tarikhTamat = berbilang
+        ? (document.getElementById('inputTarikhTamat').value || tarikhMula)
+        : tarikhMula;
+
+      if (!namaKakitangan) {
+        setMaklumBalasSimpan('err', 'Sila pilih nama kakitangan.');
+        return;
+      }
+      if (!kategori) {
+        setMaklumBalasSimpan('err', 'Sila pilih kategori.');
+        return;
+      }
+      if (kategori === 'Cuti Rehat / Cuti Kecemasan / Cuti Sakit' && !jenisCuti) {
+        setMaklumBalasSimpan('err', 'Sila pilih jenis cuti.');
+        return;
+      }
+      if (kategori === 'Lain-Lain' && !catatanInput) {
+        setMaklumBalasSimpan('err', 'Sila isi catatan bagi kategori Lain-Lain.');
+        return;
+      }
+
+      const catatanFinal = kategori === 'Cuti Rehat / Cuti Kecemasan / Cuti Sakit'
+        ? jenisCuti
+        : selaraskanLabelJenisCuti(catatanInput);
+
+      if (!berbilang && wujudPenduaTempat(namaKakitangan, kategori, catatanFinal, tarikhMula)) {
+        setMaklumBalasSimpan(
+          'err',
+          `Rekod pendua dikesan! ${namaKakitangan} sudah mempunyai rekod "${kategori}" (${catatanFinal || '-'}) pada ${formatDdMmYyyy(tarikhMula)}.`
+        );
+        return;
+      }
+
+      sedangMenyimpan = true;
+      const btnSimpan = document.getElementById('btnSimpanRekod');
+      btnSimpan.disabled = true;
+      btnSimpan.textContent = 'Menyimpan...';
+      setMaklumBalasSimpan('warn', 'Sedang menyimpan rekod...');
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'saveRecord',
+            payload: {
+              namaKakitangan,
+              kategori,
+              jenisCuti,
+              tarikhMula,
+              tarikhTamat,
+              catatan: catatanInput
+            }
+          })
+        });
+
+        const json = await res.json();
+        if (!json.ok) {
+          throw new Error(json.error || 'Gagal menyimpan rekod.');
+        }
+
+        const info = json.result || {};
+        const dilangkau = Array.isArray(info.tarikhDilangkau) && info.tarikhDilangkau.length
+          ? ` (Tarikh pendua dilangkau: ${info.tarikhDilangkau.join(', ')})`
+          : '';
+
+        setMaklumBalasSimpan('ok', `Berjaya disimpan (${info.jumlahHari || 1} hari).${dilangkau}`);
+        document.getElementById('inputCatatan').value = '';
+        document.getElementById('selectJenisCuti').value = '';
+        await muatSemulaData();
+      } catch (err) {
+        setMaklumBalasSimpan('err', err && err.message ? err.message : String(err));
+      } finally {
+        sedangMenyimpan = false;
+        btnSimpan.disabled = false;
+        btnSimpan.textContent = 'Simpan rekod';
+      }
+    }
+
+    function paparSenaraiRekod() {
+      const q = (document.getElementById('cariRekodInput').value || '').trim().toLowerCase();
+      const kat = document.getElementById('tapisKategoriRekod').value;
+      const container = document.getElementById('senaraiKadRekod');
+
+      const tapis = [...semuaRekod].reverse().filter(r => {
+        const nama = String(r.namaKakitangan || r.namaStaf || '');
+        const tarIso = normalizeDateIso(r.tarikh);
+        const tarDmy = formatDdMmYyyy(tarIso);
+        const cat = selaraskanLabelJenisCuti(r.catatan);
+        const rKat = String(r.kategori || '');
+
+        if (kat && rKat !== kat) return false;
+        if (q) {
+          const hay = `${nama} ${tarIso} ${tarDmy} ${cat} ${rKat}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (!tapis.length) {
+        container.innerHTML = '<div class="empty-text">Tiada rekod sepadan ditemui.</div>';
+        return;
+      }
+
+      container.innerHTML = tapis.slice(0, 120).map(r => {
+        const nama = r.namaKakitangan || r.namaStaf || '-';
+        const cat = selaraskanLabelJenisCuti(r.catatan);
+        const metaLine = `${formatDdMmYyyy(r.tarikh)}${cat ? ' · ' + cat : ''}`;
+        return `
+          <div class="record-item-card">
+            <div class="avatar-circle">${escapeHtml(initialFromName(nama))}</div>
+            <div class="record-body">
+              <div class="record-name">${escapeHtml(nama)}</div>
+              <div class="record-meta">${escapeHtml(metaLine)}</div>
+              <span class="cat-chip">${escapeHtml(r.kategori || '-')}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function resetPenapisRekod() {
+      document.getElementById('cariRekodInput').value = '';
+      document.getElementById('tapisKategoriRekod').value = '';
+      paparSenaraiRekod();
+    }
+
+    function paparCutiKecemasan() {
+      const ym = document.getElementById('bulanKecemasanInput').value || currentMonthStr();
+      const q = (document.getElementById('cariKecemasanInput').value || '').trim().toLowerCase();
+
+      const senarai = semuaRekod.filter(r => {
+        const tarIso = normalizeDateIso(r.tarikh);
+        const cat = selaraskanLabelJenisCuti(r.catatan);
+        const isKecemasan = cat.toLowerCase() === 'cuti kecemasan';
+        if (!isKecemasan) return false;
+        if (ym && !tarIso.startsWith(ym)) return false;
+
+        const nama = String(r.namaKakitangan || r.namaStaf || '');
+        if (q) {
+          const hay = `${nama} ${tarIso} ${formatDdMmYyyy(tarIso)} ${cat}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const labelBulan = formatMonthLabelMy(ym);
+      document.getElementById('tajukKekerapanKecemasan').textContent = `Kekerapan Cuti Kecemasan — ${labelBulan}`;
+      document.getElementById('jumlahKekerapanKecemasan').textContent = `${senarai.length} rekod Cuti Kecemasan`;
+      document.getElementById('catatanKekerapanKecemasan').textContent = senarai.length
+        ? `Terdapat ${senarai.length} rekod Cuti Kecemasan pada ${labelBulan}.`
+        : `Tiada kakitangan mengambil Cuti Kecemasan pada bulan ini.`;
+
+      const boxList = document.getElementById('senaraiKadKecemasan');
+      if (!senarai.length) {
+        boxList.innerHTML = `<div class="empty-text">Tiada rekod Cuti Kecemasan ditemui untuk ${escapeHtml(labelBulan)}.</div>`;
+        return;
+      }
+
+      boxList.innerHTML = [...senarai].reverse().map(r => {
+        const nama = r.namaKakitangan || r.namaStaf || '-';
+        return `
+          <div class="record-item-card">
+            <div class="avatar-circle">${escapeHtml(initialFromName(nama))}</div>
+            <div class="record-body">
+              <div class="record-name">${escapeHtml(nama)}</div>
+              <div class="record-meta">${escapeHtml(formatDdMmYyyy(r.tarikh))} · Cuti Kecemasan</div>
+              <span class="cat-chip">${escapeHtml(r.kategori || 'Cuti Rehat / Cuti Kecemasan / Cuti Sakit')}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function resetCutiKecemasan() {
+      document.getElementById('bulanKecemasanInput').value = currentMonthStr();
+      document.getElementById('cariKecemasanInput').value = '';
+      paparCutiKecemasan();
+    }
+
+    function kemasKiniGrafBulanan() {
+      const ym = document.getElementById('bulanGrafInput').value || currentMonthStr();
+      const katFilter = document.getElementById('kategoriGrafSelect').value;
+      const namaFilter = document.getElementById('namaGrafSelect').value;
+
+      const rekodBulan = semuaRekod.filter(r => {
+        const tarIso = normalizeDateIso(r.tarikh);
+        if (ym && !tarIso.startsWith(ym)) return false;
+        const nama = String(r.namaKakitangan || r.namaStaf || '');
+        if (namaFilter && nama !== namaFilter) return false;
+        return true;
+      });
+
+      const cutiTotal = rekodBulan.filter(r => r.kategori === 'Cuti Rehat / Cuti Kecemasan / Cuti Sakit').length;
+      const luarTotal = rekodBulan.filter(r => r.kategori === 'Kursus / Bengkel / Mesyuarat / Kerja Luar').length;
+      const lainTotal = rekodBulan.filter(r => r.kategori === 'Lain-Lain').length;
+      const hbhTotal = rekodBulan.filter(r => r.kategori === 'Hari Bekerja Hibrid (HBH)').length;
+
+      const vCuti = (!katFilter || katFilter === 'Cuti Rehat / Cuti Kecemasan / Cuti Sakit') ? cutiTotal : 0;
+      const vLuar = (!katFilter || katFilter === 'Kursus / Bengkel / Mesyuarat / Kerja Luar') ? luarTotal : 0;
+      const vLain = (!katFilter || katFilter === 'Lain-Lain') ? lainTotal : 0;
+      const vHbh = (!katFilter || katFilter === 'Hari Bekerja Hibrid (HBH)') ? hbhTotal : 0;
+
+      const jumlahDipaparkan = vCuti + vLuar + vLain + vHbh;
+      const maxVal = Math.max(1, vCuti, vLuar, vLain, vHbh);
+      const scaleBar = val => val === 0 ? 4 : Math.max(12, Math.round((val / maxVal) * 110));
+
+      document.getElementById('valBarCuti').textContent = String(vCuti);
+      document.getElementById('valBarLuar').textContent = String(vLuar);
+      document.getElementById('valBarLain').textContent = String(vLain);
+      document.getElementById('valBarHbh').textContent = String(vHbh);
+
+      document.getElementById('barCuti').style.height = scaleBar(vCuti) + 'px';
+      document.getElementById('barLuar').style.height = scaleBar(vLuar) + 'px';
+      document.getElementById('barLain').style.height = scaleBar(vLain) + 'px';
+      document.getElementById('barHbh').style.height = scaleBar(vHbh) + 'px';
+
+      const labelBulan = formatMonthLabelMy(ym);
+      document.getElementById('tajukGrafBulanan').textContent = `Graf Bulanan Mengikut Kategori — ${labelBulan}`;
+      document.getElementById('subGrafBulanan').textContent =
+        `Kakitangan: ${namaFilter || 'Semua kakitangan'} · Jumlah: ${jumlahDipaparkan} rekod`;
+
+      // Susunan Nama Kakitangan (Tertinggi ke Terendah)
+      const rekodUntukRanking = katFilter
+        ? rekodBulan.filter(r => r.kategori === katFilter)
+        : rekodBulan;
+
+      const kiraanMap = new Map();
+      rekodUntukRanking.forEach(r => {
+        const nama = String(r.namaKakitangan || r.namaStaf || '').trim();
+        if (!nama) return;
+        kiraanMap.set(nama, (kiraanMap.get(nama) || 0) + 1);
+      });
+
+      const ranking = [...kiraanMap.entries()].sort((a, b) => b[1] - a[1]);
+      const topCount = ranking.length ? ranking[0][1] : 1;
+
+      document.getElementById('jumlahSusunanStaf').textContent = `${ranking.length} kakitangan`;
+      const rankContainer = document.getElementById('senaraiRankingStaf');
+
+      if (!ranking.length) {
+        rankContainer.innerHTML = '<div class="empty-text">Tiada rekod kakitangan untuk pilihan bulan/kategori ini.</div>';
+        return;
+      }
+
+      rankContainer.innerHTML = ranking.map(([nama, kira]) => {
+        const pct = Math.max(8, Math.round((kira / topCount) * 100));
+        return `
+          <div class="rank-card">
+            <div class="rank-top">
+              <span class="rank-name">${escapeHtml(nama)}</span>
+              <span class="rank-pill">${kira} rekod</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-bar" style="width: ${pct}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
     function janaTeksLaporanHarian(tarikhIso) {
-      const targetIso = normalizeRecordDate(tarikhIso) || todayYyyyMmDd();
+      const targetIso = normalizeDateIso(tarikhIso) || todayIso();
       const formattedDate = formatDdMmYyyy(targetIso);
-      const hariIni = semuaRekod.filter(r => normalizeRecordDate(r.tarikh) === targetIso);
+      const hariIni = semuaRekod.filter(r => normalizeDateIso(r.tarikh) === targetIso);
 
       const cutiList = hariIni.filter(r => r.kategori === 'Cuti Rehat / Cuti Kecemasan / Cuti Sakit');
       const luarList = hariIni.filter(r => r.kategori === 'Kursus / Bengkel / Mesyuarat / Kerja Luar');
@@ -587,170 +1854,184 @@
       ].join('\n');
     }
 
-    function muatLaporanHarian() {
-      const tarikh = document.getElementById('tarikhLaporanInput').value || todayYyyyMmDd();
-      const pre = document.getElementById('teksLaporanPre');
-      pre.textContent = janaTeksLaporanHarian(tarikh);
+    function kemasKiniLaporanHarian() {
+      const tarikh = normalizeDateIso(document.getElementById('tarikhLaporanInput').value) || todayIso();
+      document.getElementById('tarikhLaporanInput').value = tarikh;
+      document.getElementById('kotakLaporanHarian').textContent = janaTeksLaporanHarian(tarikh);
     }
 
     function salinLaporan() {
-      const teks = document.getElementById('teksLaporanPre').textContent || '';
+      const teks = document.getElementById('kotakLaporanHarian').textContent || '';
       if (!teks) return;
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(teks).then(() => {
-          alert('Laporan berjaya disalin.');
-        }).catch(() => {
-          fallbackSalin(teks);
-        });
+        navigator.clipboard.writeText(teks)
+          .then(() => alert('Laporan harian berjaya disalin.'))
+          .catch(() => salinFallback(teks));
       } else {
-        fallbackSalin(teks);
+        salinFallback(teks);
       }
     }
 
-    function fallbackSalin(teks) {
+    function salinFallback(teks) {
       const ta = document.createElement('textarea');
       ta.value = teks;
       document.body.appendChild(ta);
       ta.select();
       document.execCommand('copy');
       document.body.removeChild(ta);
-      alert('Laporan berjaya disalin.');
+      alert('Laporan harian berjaya disalin.');
     }
 
-    function muatDariCache() {
+    function janaPdfA4Berbingkai() {
+      const teks = document.getElementById('kotakLaporanHarian').textContent || '';
+      const tarikh = formatDdMmYyyy(document.getElementById('tarikhLaporanInput').value || todayIso());
+      const win = window.open('', '_blank', 'width=820,height=960');
+      if (!win) {
+        window.print();
+        return;
+      }
+
+      win.document.write(`
+        <!DOCTYPE html>
+        <html lang="ms">
+        <head>
+          <meta charset="UTF-8" />
+          <title>Laporan BytesAttend (${escapeHtml(tarikh)})</title>
+          <style>
+            @page { size: A4 portrait; margin: 14mm; }
+            body {
+              margin: 0;
+              font-family: system-ui, -apple-system, sans-serif;
+              color: #111827;
+            }
+            .a4-frame {
+              border: 2.5px solid #111827;
+              border-radius: 10px;
+              padding: 20px 22px;
+              min-height: calc(297mm - 28mm - 50px);
+              box-sizing: border-box;
+            }
+            .doc-header {
+              border-bottom: 1.5px solid #111827;
+              padding-bottom: 10px;
+              margin-bottom: 14px;
+              display: flex;
+              justify-content: space-between;
+              align-items: baseline;
+            }
+            .doc-title {
+              font-size: 1.05rem;
+              font-weight: 800;
+              margin: 0;
+            }
+            .doc-meta {
+              font-size: 0.85rem;
+              color: #4b5563;
+            }
+            pre {
+              margin: 0;
+              white-space: pre-wrap;
+              word-break: break-word;
+              font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+              font-size: 0.88rem;
+              line-height: 1.5;
+            }
+          </style>
+        </head>
+        <body>
+          <div class="a4-frame">
+            <div class="doc-header">
+              <h1 class="doc-title">BytesAttend — JPPH Melaka</h1>
+              <span class="doc-meta">Tarikh: ${escapeHtml(tarikh)}</span>
+            </div>
+            <pre>${escapeHtml(teks)}</pre>
+          </div>
+          <script>
+            window.onload = function() {
+              setTimeout(function() { window.print(); }, 200);
+            };
+          <\/script>
+        </body>
+        </html>
+      `);
+      win.document.close();
+    }
+
+    function muatCacheLokal() {
       try {
-        const rawRekod = localStorage.getItem(CACHE_KEY_REKOD);
-        const rawStaf = localStorage.getItem(CACHE_KEY_STAF);
-        if (rawRekod) semuaRekod = JSON.parse(rawRekod) || [];
-        if (rawStaf) senaraiStaf = JSON.parse(rawStaf) || [];
-        isiDropdownStaf();
-        paparRekod();
-        muatLaporanHarian();
+        const rRaw = localStorage.getItem(STORAGE_REKOD);
+        const sRaw = localStorage.getItem(STORAGE_STAF);
+        if (rRaw) semuaRekod = JSON.parse(rRaw) || [];
+        if (sRaw) senaraiStaf = JSON.parse(sRaw) || [];
+        isiPilihanStaf();
+        kemasKiniPaparanUtama();
+        paparSenaraiRekod();
+        paparCutiKecemasan();
+        kemasKiniGrafBulanan();
+        kemasKiniLaporanHarian();
       } catch (e) {
-        console.warn('Gagal baca cache:', e);
+        console.warn('Gagal muat cache:', e);
       }
     }
 
-    function simpanKeCache() {
+    function simpanCacheLokal() {
       try {
-        localStorage.setItem(CACHE_KEY_REKOD, JSON.stringify(semuaRekod));
-        localStorage.setItem(CACHE_KEY_STAF, JSON.stringify(senaraiStaf));
-        localStorage.setItem(CACHE_KEY_TIME, new Date().toLocaleTimeString('ms-MY'));
+        localStorage.setItem(STORAGE_REKOD, JSON.stringify(semuaRekod));
+        localStorage.setItem(STORAGE_STAF, JSON.stringify(senaraiStaf));
       } catch (e) {
         console.warn('Gagal simpan cache:', e);
       }
     }
 
     async function muatSemulaData() {
-      const btn = document.getElementById('btnMuatSemula');
-      const syncEl = document.getElementById('statusSync');
+      const btn = document.getElementById('btnTopMuat');
       btn.disabled = true;
-      syncEl.textContent = 'Menyegerakkan data...';
+      btn.textContent = '⟳ Memuat...';
 
       try {
         const res = await fetch(`${API_URL}?action=getRecords`, { method: 'GET' });
         const json = await res.json();
         if (!json.ok) {
-          throw new Error(json.error || 'Gagal memuatkan data.');
+          throw new Error(json.error || 'Gagal mengambil data.');
         }
+
         semuaRekod = Array.isArray(json.data) ? json.data : [];
         if (Array.isArray(json.staff) && json.staff.length) {
           senaraiStaf = json.staff;
+        } else if (!senaraiStaf.length && semuaRekod.length) {
+          const uniq = new Set(semuaRekod.map(r => String(r.namaKakitangan || r.namaStaf || '').trim()).filter(Boolean));
+          senaraiStaf = [...uniq];
         }
-        simpanKeCache();
-        isiDropdownStaf();
-        paparRekod();
-        muatLaporanHarian();
-        syncEl.textContent = `Terkini (${new Date().toLocaleTimeString('ms-MY')})`;
+
+        simpanCacheLokal();
+        isiPilihanStaf();
+        kemasKiniPaparanUtama();
+        paparSenaraiRekod();
+        paparCutiKecemasan();
+        kemasKiniGrafBulanan();
+        kemasKiniLaporanHarian();
       } catch (err) {
-        syncEl.textContent = 'Mod cache / gagal segerak';
-        console.error(err);
+        console.warn('Gagal segerak data, guna cache tempatan:', err);
       } finally {
         btn.disabled = false;
+        btn.textContent = '⟳ Muat';
       }
     }
 
-    async function hantarRekod(ev) {
-      ev.preventDefault();
-      if (sedangMenyimpan) return;
+    (function initApp() {
+      const hariIni = todayIso();
+      const bulanIni = currentMonthStr();
 
-      const namaKakitangan = document.getElementById('namaKakitangan').value.trim();
-      const kategori = document.getElementById('kategori').value.trim();
-      const jenisCuti = document.getElementById('jenisCuti').value.trim();
-      const tarikhMula = document.getElementById('tarikhMula').value;
-      const tarikhTamat = document.getElementById('tarikhTamat').value || tarikhMula;
-      const catatan = document.getElementById('catatan').value.trim();
-
-      if (!namaKakitangan) {
-        setMaklumBalas('err', 'Sila pilih nama kakitangan.');
-        return;
-      }
-      if (!kategori) {
-        setMaklumBalas('err', 'Sila pilih kategori.');
-        return;
-      }
-      if (kategori === 'Cuti Rehat / Cuti Kecemasan / Cuti Sakit' && !jenisCuti) {
-        setMaklumBalas('err', 'Sila pilih jenis cuti.');
-        return;
-      }
-      if (kategori === 'Lain-Lain' && !catatan) {
-        setMaklumBalas('err', 'Sila isi catatan bagi kategori Lain-Lain.');
-        return;
-      }
-
-      sedangMenyimpan = true;
-      const btnSimpan = document.getElementById('btnSimpan');
-      btnSimpan.disabled = true;
-      btnSimpan.textContent = 'Menyimpan...';
-      setMaklumBalas('warn', 'Sedang menghantar rekod ke pelayan...');
-
-      try {
-        const res = await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'saveRecord',
-            payload: {
-              namaKakitangan,
-              kategori,
-              jenisCuti,
-              tarikhMula,
-              tarikhTamat,
-              catatan
-            }
-          })
-        });
-
-        const json = await res.json();
-        if (!json.ok) {
-          throw new Error(json.error || 'Gagal menyimpan rekod.');
-        }
-
-        const info = json.result || {};
-        const dilangkau = Array.isArray(info.tarikhDilangkau) && info.tarikhDilangkau.length
-          ? ` (Tarikh pendua dilangkau: ${info.tarikhDilangkau.join(', ')})`
-          : '';
-
-        setMaklumBalas('ok', `Berjaya disimpan (${info.jumlahHari || 1} hari).${dilangkau}`);
-        document.getElementById('catatan').value = '';
-        document.getElementById('jenisCuti').value = '';
-        await muatSemulaData();
-      } catch (err) {
-        setMaklumBalas('err', err && err.message ? err.message : String(err));
-      } finally {
-        sedangMenyimpan = false;
-        btnSimpan.disabled = false;
-        btnSimpan.textContent = 'Simpan Rekod';
-      }
-    }
-
-    (function init() {
-      const hariIni = todayYyyyMmDd();
-      document.getElementById('tarikhMula').value = hariIni;
-      document.getElementById('tarikhTamat').value = hariIni;
+      document.getElementById('inputTarikhPaparan').value = hariIni;
+      document.getElementById('inputTarikhMula').value = hariIni;
+      document.getElementById('inputTarikhTamat').value = hariIni;
       document.getElementById('tarikhLaporanInput').value = hariIni;
-      kemasKiniBorangKategori();
-      muatDariCache();
+      document.getElementById('bulanKecemasanInput').value = bulanIni;
+      document.getElementById('bulanGrafInput').value = bulanIni;
+
+      kemasKiniMedanKategori();
+      kemasKiniPratontonTempoh();
+      muatCacheLokal();
       muatSemulaData();
     })();
   </script>
