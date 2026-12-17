@@ -2031,7 +2031,9 @@
         wrapCatatan.classList.remove('hidden');
         jenisCutiSelect.value = '';
         if (labelCatatan) {
-          labelCatatan.textContent = kat === 'Lain-Lain' ? 'Catatan * (Wajib diisi)' : 'Catatan';
+          labelCatatan.textContent = (kat === 'Lain-Lain' || kat === 'Kursus / Bengkel / Mesyuarat / Kerja Luar')
+            ? 'Catatan * (Wajib diisi)'
+            : 'Catatan';
         }
       } else {
         wrapJenisCuti.classList.add('hidden');
@@ -2307,6 +2309,10 @@
         statusEl.textContent = 'Ralat: Sila pilih jenis cuti.';
         return;
       }
+      if (kategori === 'Kursus / Bengkel / Mesyuarat / Kerja Luar' && !catatan) {
+        statusEl.textContent = 'Ralat: Sila isi catatan bagi kategori Kursus / Bengkel / Mesyuarat / Kerja Luar.';
+        return;
+      }
       if (kategori === 'Lain-Lain' && !catatan) {
         statusEl.textContent = 'Ralat: Sila isi catatan bagi kategori Lain-Lain.';
         return;
@@ -2424,9 +2430,6 @@
       }
     }
 
-    /* =====================================================================
-       MODUL PAPARAN & CETAK PDF A4 BERBINGKAI (TERATUR & KEMAS 1 MUKA SURAT)
-       ===================================================================== */
     const PdfA4Controller = (() => {
       const OVERLAY_ID = 'bytesAttendPdfOverlay';
       let stateAktif = false;
