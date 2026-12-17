@@ -1472,7 +1472,7 @@
                 <div class="step-num">03</div>
                 <div>
                   <div style="font-weight:700; font-size:0.86rem;">Simpan rekod</div>
-                  <div style="font-size:0.78rem; color:#9ca3af;">Data dihantar terus ke tab Rekod_Cuti.</div>
+                  <div style="font-size:0.78rem; color:#9ca3af;">Data dihantar terus ke tab Rekod_Cuti (1 nama = 1 rekod/hari).</div>
                 </div>
               </div>
 
@@ -2273,17 +2273,6 @@
       } catch (_) {}
     }
 
-    function wujudPenduaTempat(nama, kategori, catatanNormalized, tarikhIso) {
-      const keyTarget = `${tarikhIso}|${nama.toLowerCase()}|${kategori.toLowerCase()}|${catatanNormalized.toLowerCase()}`;
-      return semuaRekod.some(r => {
-        const rNama = String(r.namaKakitangan || r.namaStaf || '').trim().toLowerCase();
-        const rKat = String(r.kategori || '').trim().toLowerCase();
-        const rCat = selaraskanLabelJenisCuti(r.catatan).trim().toLowerCase();
-        const rTar = normalizeRecordDate(r.tarikh);
-        return `${rTar}|${rNama}|${rKat}|${rCat}` === keyTarget;
-      });
-    }
-
     async function simpanRekodBaru() {
       if (sedangMenyimpan) return;
 
@@ -2318,15 +2307,6 @@
         return;
       }
 
-      const catatanFinal = kategori === 'Cuti Rehat / Cuti Kecemasan / Cuti Sakit'
-        ? jenisCuti
-        : (kategori === 'Hari Bekerja Hibrid (HBH)' ? selaraskanLabelJenisCuti(catatan || 'HBH') : selaraskanLabelJenisCuti(catatan));
-
-      if (!lebihSatu && wujudPenduaTempat(namaKakitangan, kategori, catatanFinal, mula)) {
-        statusEl.textContent = `Ralat: Rekod pendua dikesan! ${namaKakitangan} sudah mempunyai rekod "${kategori}" (${catatanFinal || '-'}) pada ${formatDdMmYyyy(mula)}.`;
-        return;
-      }
-
       const payload = {
         tarikhMula: mula,
         tarikhTamat: tamat,
@@ -2352,13 +2332,12 @@
         if (!json.ok) throw new Error(json.error || 'Gagal menyimpan rekod');
 
         const hari = json.result && json.result.jumlahHari ? json.result.jumlahHari : 1;
-        const dilangkau = Array.isArray(json.result && json.result.tarikhDilangkau) && json.result.tarikhDilangkau.length
-          ? ` (Tarikh pendua dilangkau: ${json.result.tarikhDilangkau.join(', ')})`
-          : '';
+        const diganti = json.result && json.result.rekodDiganti ? json.result.rekodDiganti : 0;
+        const infoGanti = diganti > 0 ? ` (${diganti} rekod lama pada hari sama digantikan)` : '';
 
         statusEl.textContent = hari > 1
-          ? `Berjaya menyimpan ${hari} hari rekod ke Google Sheets!${dilangkau}`
-          : `Rekod berjaya disimpan ke Google Sheets!${dilangkau}`;
+          ? `Berjaya menyimpan ${hari} hari rekod ke Google Sheets!${infoGanti}`
+          : `Rekod berjaya disimpan ke Google Sheets!${infoGanti}`;
 
         document.getElementById('namaKakitanganSelect').value = '';
         document.getElementById('jenisCutiSelect').value = '';
