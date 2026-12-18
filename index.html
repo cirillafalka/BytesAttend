@@ -1629,6 +1629,17 @@
       return `${y}-${m}-${d}`;
     }
 
+    function formatMasaHantarSemasa() {
+      const now = new Date();
+      const d = String(now.getDate()).padStart(2, '0');
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const y = now.getFullYear();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const ss = String(now.getSeconds()).padStart(2, '0');
+      return `${d}/${m}/${y} ${hh}:${mm}:${ss}`;
+    }
+
     function todayYyyyMm() {
       return todayYyyyMmDd().slice(0, 7);
     }
@@ -2283,6 +2294,7 @@
       const kategori = document.getElementById('kategoriInput').value.trim();
       const jenisCuti = selaraskanLabelJenisCuti(document.getElementById('jenisCutiSelect').value.trim());
       const catatan = document.getElementById('catatanInput').value.trim();
+      const masaHantar = formatMasaHantarSemasa();
       const statusEl = document.getElementById('statusSimpan');
       const btnSimpan = document.getElementById('btnSimpanRekod');
 
@@ -2313,7 +2325,8 @@
         namaKakitangan: namaKakitangan,
         kategori: kategori,
         jenisCuti: jenisCuti,
-        catatan: catatan
+        catatan: catatan,
+        masaHantar: masaHantar
       };
 
       sedangMenyimpan = true;
