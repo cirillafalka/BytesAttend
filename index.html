@@ -813,7 +813,13 @@
     }
 
     .staff-combo-item {
-      padding: 9px 12px;
+      display: block;
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      padding: 10px 12px;
       font-size: 0.88rem;
       cursor: pointer;
       border-bottom: 1px solid #f1f5f9;
@@ -1460,7 +1466,7 @@
                 <input
                   type="text"
                   id="namaKakitanganInput"
-                  placeholder="Taip nama untuk cari, lalu pilih..."
+                  placeholder="Taip nama untuk cari, lalu klik pilih..."
                   autocomplete="off"
                   onfocus="bukaDropdownStaf()"
                   oninput="tapisDropdownStaf()"
@@ -1523,7 +1529,7 @@
                 <div class="step-num">01</div>
                 <div>
                   <div style="font-weight:700; font-size:0.86rem;">Nama Kakitangan</div>
-                  <div style="font-size:0.78rem; color:#9ca3af;">Taip dan pilih nama daripada senarai kakitangan JPPH Melaka.</div>
+                  <div style="font-size:0.78rem; color:#9ca3af;">Taip dan klik nama daripada senarai kakitangan JPPH Melaka.</div>
                 </div>
               </div>
 
@@ -1905,11 +1911,17 @@
     }
 
     function pilihNamaStaf(nama) {
-      namaStafDipilihSah = nama;
+      const clean = String(nama || '').trim();
+      if (!clean) return;
+      namaStafDipilihSah = clean;
       const hiddenEl = document.getElementById('namaKakitanganSelect');
       const inputEl = document.getElementById('namaKakitanganInput');
-      if (hiddenEl) hiddenEl.value = nama;
-      if (inputEl) inputEl.value = nama;
+      if (hiddenEl) hiddenEl.value = clean;
+      if (inputEl) inputEl.value = clean;
+      const statusEl = document.getElementById('statusSimpan');
+      if (statusEl && statusEl.textContent.includes('nama kakitangan')) {
+        statusEl.textContent = '';
+      }
       tutupDropdownStaf();
     }
 
@@ -1920,7 +1932,7 @@
       if (!inputEl || !menu) return;
 
       const q = inputEl.value.trim().toLowerCase();
-      if (namaStafDipilihSah && inputEl.value.trim() !== namaStafDipilihSah) {
+      if (namaStafDipilihSah && inputEl.value.trim().toLowerCase() !== namaStafDipilihSah.toLowerCase()) {
         namaStafDipilihSah = '';
         if (hiddenEl) hiddenEl.value = '';
       }
@@ -1935,11 +1947,13 @@
         menu.innerHTML = '<div class="empty-msg" style="padding:10px;">Tiada nama sepadan.</div>';
       } else {
         menu.innerHTML = senaraiTapisanStaf.map((nama, i) => `
-          <div
+          <button
+            type="button"
             class="staff-combo-item ${i === indeksAktifStaf ? 'active' : ''}"
             role="option"
-            onmousedown="event.preventDefault(); pilihNamaStaf(${JSON.stringify(nama)});"
-          >${esc(nama)}</div>
+            data-nama="${esc(nama)}"
+            onclick="pilihNamaStaf(this.dataset.nama)"
+          >${esc(nama)}</button>
         `).join('');
       }
 
@@ -1982,8 +1996,18 @@
 
     document.addEventListener('click', (e) => {
       const wrap = document.getElementById('staffComboWrap');
-      if (wrap && !wrap.contains(e.target)) {
-        tutupDropdownStaf();
+      if (!wrap || wrap.contains(e.target)) return;
+
+      tutupDropdownStaf();
+      const inputEl = document.getElementById('namaKakitanganInput');
+      const hiddenEl = document.getElementById('namaKakitanganSelect');
+      if (inputEl && hiddenEl) {
+        const sah = (hiddenEl.value || namaStafDipilihSah || '').trim();
+        if (sah) {
+          inputEl.value = sah;
+        } else if (inputEl.value.trim() !== '') {
+          inputEl.value = '';
+        }
       }
     });
 
@@ -2472,7 +2496,11 @@
       const mula = document.getElementById('tarikhMulaInput').value;
       const lebihSatu = document.getElementById('lebihSatuHariCb').checked;
       const tamat = lebihSatu ? (document.getElementById('tarikhTamatInput').value || mula) : mula;
-      const namaKakitangan = document.getElementById('namaKakitanganSelect').value.trim();
+      const inputEl = document.getElementById('namaKakitanganInput');
+      const hiddenEl = document.getElementById('namaKakitanganSelect');
+      const teksInput = (inputEl ? inputEl.value : '').trim();
+      const sahDipilih = (hiddenEl && hiddenEl.value ? hiddenEl.value : namaStafDipilihSah).trim();
+      const namaKakitangan = sahDipilih && teksInput.toLowerCase() === sahDipilih.toLowerCase() ? sahDipilih : '';
       const kategori = document.getElementById('kategoriInput').value.trim();
       const jenisCuti = selaraskanLabelJenisCuti(document.getElementById('jenisCutiSelect').value.trim());
       const catatan = document.getElementById('catatanInput').value.trim();
@@ -2481,7 +2509,11 @@
       const btnSimpan = document.getElementById('btnSimpanRekod');
 
       if (!namaKakitangan) {
-        statusEl.textContent = 'Ralat: Sila taip dan pilih nama kakitangan daripada senarai.';
+        if (inputEl && teksInput) {
+          inputEl.value = '';
+          tapisDropdownStaf(true);
+        }
+        statusEl.textContent = 'Ralat: Sila klik/pilih nama kakitangan daripada senarai dropdown.';
         return;
       }
       if (!kategori) {
