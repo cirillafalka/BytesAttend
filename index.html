@@ -95,6 +95,23 @@
       pointer-events: none;
     }
 
+    #sidebarDrawer {
+      transition: transform 0.28s ease;
+      will-change: transform;
+    }
+
+    #sidebarDrawer.dragging {
+      transition: none !important;
+    }
+
+    #drawerBackdrop {
+      transition: opacity 0.28s ease;
+    }
+
+    #drawerBackdrop.dragging {
+      transition: none !important;
+    }
+
     .brand-box {
       display: flex;
       align-items: center;
@@ -1726,42 +1743,100 @@
       if (backdrop) backdrop.classList.remove('open');
     }
 
-(() => {
+    (() => {
       const OPEN_SWIPE_MIN_PX = 42;
       const CLOSE_SWIPE_MIN_PX = 45;
       const DIRECTION_LOCK_PX = 10;
-      const FLICK_VELOCITY = 0.25;
+      const FLICK_VELOCITY = 0.35;
 
       let tracking = false;
-      let directionLocked = null; // 'x' | 'y' | null
-      let gestureMode = null; // 'open' | 'close' | null
+      let directionLocked = null;
+      let gestureMode = null;
+
       let startX = 0;
       let startY = 0;
       let lastX = 0;
       let lastTime = 0;
+      let startTime = 0;
+
       let drawerWidth = 268;
       let currentOffset = 0;
 
-      function getDrawerMetrics() {
-        const sidebar = document.getElementById('sidebarDrawer');
-        const rect = sidebar ? sidebar.getBoundingClientRect() : null;
-        return Math.max(180, Math.min(window.innerWidth * 0.82, rect && rect.width ? rect.width : 268));
+      function getDrawer() {
+        return document.getElementById('sidebarDrawer');
       }
 
-      function isInteractiveTarget(el) {
-        if (!el || !el.closest) return false;
-        return Boolean(
-          el.closest('input, textarea, select, svg, .graph-canvas-box, .staff-combo-menu, [data-no-drawer-swipe]')
+      function getBackdrop() {
+        return document.getElementById('drawerBackdrop');
+      }
+
+      function getDrawerMetrics() {
+        const sidebar = getDrawer();
+        const rect = sidebar?.getBoundingClientRect();
+
+        return Math.max(
+          180,
+          Math.min(
+            window.innerWidth * 0.82,
+            rect?.width || 268
+          )
         );
       }
 
-      document.addEventListener('touchstart', (e) => {
-        if (!isMobileDrawerViewport()) return;
+      function isInteractiveTarget(el) {
+        if (!el?.closest) return false;
+
+        return Boolean(
+          el.closest(`
+            input,
+            textarea,
+            select,
+            button,
+            a,
+            svg,
+            [contenteditable="true"],
+            .graph-canvas-box,
+            .staff-combo-menu,
+            [data-no-drawer-swipe]
+          `)
+        );
+      }
+
+      function resetTracking() {
+        tracking = false;
+        directionLocked = null;
+        gestureMode = null;
+      }
+
+      function resetDrawerStyles() {
+        const sidebar = getDrawer();
+        const backdrop = getBackdrop();
+
+        if (!sidebar) return;
+
+        sidebar.classList.remove('dragging');
+
+        if (backdrop) {
+          backdrop.classList.remove('dragging');
+          backdrop.style.opacity = '';
+        }
+
+        sidebar.style.transform = '';
+      }
+
+      function startTouch(e) {
+        if (typeof isMobileDrawerViewport === 'function') {
+          if (!isMobileDrawerViewport()) return;
+        } else {
+          if (window.innerWidth > 1024) return;
+        }
+
         if (document.getElementById('bytesAttendPdfOverlay')) return;
+
         if (!e.touches || e.touches.length !== 1) return;
         if (isInteractiveTarget(e.target)) return;
 
-        const sidebar = document.getElementById('sidebarDrawer');
+        const sidebar = getDrawer();
         if (!sidebar) return;
 
         const touch = e.touches[0];
@@ -1770,110 +1845,197 @@
         tracking = true;
         directionLocked = null;
         gestureMode = isOpen ? 'close' : 'open';
+
         startX = touch.clientX;
         startY = touch.clientY;
         lastX = touch.clientX;
-        lastTime = performance.now();
+
+        startTime = performance.now();
+        lastTime = startTime;
+
         drawerWidth = getDrawerMetrics();
         currentOffset = isOpen ? 0 : -drawerWidth;
-      }, { passive: true });
+      }
 
-      document.addEventListener('touchmove', (e) => {
-        if (!tracking || !e.touches || e.touches.length !== 1) return;
+      function moveTouch(e) {
+        if (!tracking || !e.touches || e.touches.length !== 1) {
+          return;
+        }
 
-        const sidebar = document.getElementById('sidebarDrawer');
-        const backdrop = document.getElementById('drawerBackdrop');
-        if (!sidebar) return;
+        const sidebar = getDrawer();
+        const backdrop = getBackdrop();
+
+        if (!sidebar) {
+          resetTracking();
+          return;
+        }
 
         const touch = e.touches[0];
         const dx = touch.clientX - startX;
         const dy = touch.clientY - startY;
 
         if (!directionLocked) {
-          if (Math.abs(dx) < DIRECTION_LOCK_PX && Math.abs(dy) < DIRECTION_LOCK_PX) return;
-          if (gestureMode === 'open' && dx < -4) {
-            tracking = false;
+          if (
+            Math.abs(dx) < DIRECTION_LOCK_PX &&
+            Math.abs(dy) < DIRECTION_LOCK_PX
+          ) {
             return;
           }
-          if (gestureMode === 'close' && dx > 4) {
-            tracking = false;
+
+          if (gestureMode === 'open' && dx < 0) {
+            resetTracking();
             return;
           }
-          directionLocked = Math.abs(dx) >= Math.abs(dy) * 0.9 ? 'x' : 'y';
-          if (directionLocked === 'y') {
-            tracking = false;
+
+          if (gestureMode === 'close' && dx > 0) {
+            resetTracking();
             return;
           }
+
+          if (Math.abs(dx) < Math.abs(dy) * 1.15) {
+            resetTracking();
+            return;
+          }
+
+          directionLocked = 'x';
           sidebar.classList.add('dragging');
-          if (backdrop) backdrop.classList.add('dragging');
+          if (backdrop) {
+            backdrop.classList.add('dragging');
+          }
         }
 
-        if (e.cancelable) e.preventDefault();
+        if (e.cancelable) {
+          e.preventDefault();
+        }
 
-        const nextTranslateX = gestureMode === 'open'
-          ? Math.max(-drawerWidth, Math.min(0, dx - drawerWidth))
-          : Math.max(-drawerWidth, Math.min(0, dx));
+        let nextTranslateX;
+        if (gestureMode === 'open') {
+          nextTranslateX = Math.max(
+            -drawerWidth,
+            Math.min(0, dx - drawerWidth)
+          );
+        } else {
+          nextTranslateX = Math.max(
+            -drawerWidth,
+            Math.min(0, dx)
+          );
+        }
 
         currentOffset = nextTranslateX;
-        sidebar.style.transform = `translateX(${nextTranslateX}px)`;
+        sidebar.style.transform = `translate3d(${nextTranslateX}px, 0, 0)`;
 
         const progress = 1 - Math.abs(nextTranslateX) / drawerWidth;
         if (backdrop) {
-          backdrop.style.opacity = String(Math.max(0, Math.min(1, progress)));
+          backdrop.style.opacity = String(
+            Math.max(0, Math.min(1, progress))
+          );
         }
 
         lastX = touch.clientX;
         lastTime = performance.now();
-      }, { passive: false });
+      }
 
       function finishTouch() {
         if (!tracking) return;
-        const sidebar = document.getElementById('sidebarDrawer');
-        const backdrop = document.getElementById('drawerBackdrop');
+
+        const sidebar = getDrawer();
+        const backdrop = getBackdrop();
+
         tracking = false;
 
-        if (directionLocked !== 'x' || !sidebar) {
-          directionLocked = null;
-          gestureMode = null;
+        if (!sidebar) {
+          resetTracking();
+          return;
+        }
+
+        if (directionLocked !== 'x') {
+          resetTracking();
           return;
         }
 
         const dx = lastX - startX;
-        const now = performance.now();
-        const dt = Math.max(1, now - lastTime);
-        const vx = dx / dt;
+        const elapsed = Math.max(1, lastTime - startTime);
+        const velocity = dx / elapsed;
 
         let shouldOpen = sidebar.classList.contains('open');
+
         if (gestureMode === 'open') {
-          shouldOpen = dx >= OPEN_SWIPE_MIN_PX || vx > FLICK_VELOCITY;
-        } else if (gestureMode === 'close') {
-          shouldOpen = !(dx <= -CLOSE_SWIPE_MIN_PX || vx < -FLICK_VELOCITY);
+          shouldOpen =
+            currentOffset > -drawerWidth / 2 ||
+            dx >= OPEN_SWIPE_MIN_PX ||
+            velocity > FLICK_VELOCITY;
+        }
+
+        if (gestureMode === 'close') {
+          shouldOpen =
+            currentOffset > -drawerWidth / 2 &&
+            !(
+              dx <= -CLOSE_SWIPE_MIN_PX ||
+              velocity < -FLICK_VELOCITY
+            );
         }
 
         sidebar.classList.remove('dragging');
-        if (backdrop) backdrop.classList.remove('dragging');
+        if (backdrop) {
+          backdrop.classList.remove('dragging');
+        }
+
         sidebar.style.transform = '';
-        if (backdrop) backdrop.style.opacity = '';
+        if (backdrop) {
+          backdrop.style.opacity = '';
+        }
 
         if (shouldOpen) {
           sidebar.classList.add('open');
-          if (backdrop) backdrop.classList.add('open');
+          if (backdrop) {
+            backdrop.classList.add('open');
+          }
         } else {
           sidebar.classList.remove('open');
-          if (backdrop) backdrop.classList.remove('open');
+          if (backdrop) {
+            backdrop.classList.remove('open');
+          }
         }
 
         directionLocked = null;
         gestureMode = null;
       }
 
+      function cancelTouch() {
+        if (!tracking) return;
+
+        const sidebar = getDrawer();
+        const backdrop = getBackdrop();
+
+        resetTracking();
+
+        if (sidebar) {
+          sidebar.style.transform = '';
+          sidebar.classList.remove('dragging');
+        }
+
+        if (backdrop) {
+          backdrop.style.opacity = '';
+          backdrop.classList.remove('dragging');
+        }
+      }
+
+      document.addEventListener('touchstart', startTouch, { passive: true });
+      document.addEventListener('touchmove', moveTouch, { passive: false });
       document.addEventListener('touchend', finishTouch, { passive: true });
-      document.addEventListener('touchcancel', finishTouch, { passive: true });
+      document.addEventListener('touchcancel', cancelTouch, { passive: true });
+
       window.addEventListener('resize', () => {
-        if (!isMobileDrawerViewport()) resetDrawerInlineStyles();
+        if (
+          typeof isMobileDrawerViewport === 'function' &&
+          !isMobileDrawerViewport()
+        ) {
+          cancelTouch();
+          resetDrawerStyles();
+        }
       });
     })();
-    
+
     let semuaRekod = [];
     let senaraiKakitangan = [];
     let tabSemasa = 'dashboard';
@@ -2906,3 +3068,4 @@
   </script>
 </body>
 </html>
+```[cite: 7, 8]
