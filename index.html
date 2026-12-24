@@ -58,12 +58,14 @@
       backdrop-filter: blur(2px);
       z-index: 45;
       opacity: 0;
+      pointer-events: none;
       transition: opacity 0.22s ease;
     }
 
     .drawer-backdrop.open {
       display: block;
       opacity: 1;
+      pointer-events: auto;
     }
 
     .sidebar {
@@ -80,6 +82,17 @@
       height: 100vh;
       z-index: 50;
       transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .sidebar.dragging {
+      transition: none !important;
+    }
+
+    .drawer-backdrop.dragging {
+      display: block;
+      transition: none !important;
+      pointer-events: none;
     }
 
     .brand-box {
@@ -1166,6 +1179,7 @@
         max-width: 82vw;
         transform: translateX(-100%);
         box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+        overflow-y: auto;
       }
 
       .sidebar.open {
@@ -1679,15 +1693,171 @@
       });
     }
 
+    function isMobileDrawerViewport() {
+      return window.matchMedia && window.matchMedia('(max-width: 920px)').matches;
+    }
+
+    function resetDrawerInlineStyles() {
+      const sidebar = document.getElementById('sidebarDrawer');
+      const backdrop = document.getElementById('drawerBackdrop');
+      if (sidebar) {
+        sidebar.classList.remove('dragging');
+        sidebar.style.transform = '';
+      }
+      if (backdrop) {
+        backdrop.classList.remove('dragging');
+        backdrop.style.opacity = '';
+      }
+    }
+
     function openDrawer() {
-      document.getElementById('sidebarDrawer').classList.add('open');
-      document.getElementById('drawerBackdrop').classList.add('open');
+      const sidebar = document.getElementById('sidebarDrawer');
+      const backdrop = document.getElementById('drawerBackdrop');
+      resetDrawerInlineStyles();
+      if (sidebar) sidebar.classList.add('open');
+      if (backdrop) backdrop.classList.add('open');
     }
 
     function closeDrawer() {
-      document.getElementById('sidebarDrawer').classList.remove('open');
-      document.getElementById('drawerBackdrop').classList.remove('open');
+      const sidebar = document.getElementById('sidebarDrawer');
+      const backdrop = document.getElementById('drawerBackdrop');
+      resetDrawerInlineStyles();
+      if (sidebar) sidebar.classList.remove('open');
+      if (backdrop) backdrop.classList.remove('open');
     }
+
+    (() => {
+      const EDGE_ZONE_PX = 28;
+      const DIRECTION_LOCK_PX = 10;
+      const CLOSE_VELOCITY = 0.45;
+
+      let tracking = false;
+      let directionLocked = null; // 'x' | 'y' | null
+      let gestureMode = null; // 'open' | 'close' | null
+      let startX = 0;
+      let startY = 0;
+      let lastX = 0;
+      let lastTime = 0;
+      let drawerWidth = 268;
+      let currentOffset = 0;
+
+      function getDrawerMetrics() {
+        const sidebar = document.getElementById('sidebarDrawer');
+        const rect = sidebar ? sidebar.getBoundingClientRect() : null;
+        return Math.max(180, Math.min(window.innerWidth * 0.82, rect && rect.width ? rect.width : 268));
+      }
+
+      document.addEventListener('touchstart', (e) => {
+        if (!isMobileDrawerViewport()) return;
+        if (document.getElementById('bytesAttendPdfOverlay')) return;
+        if (!e.touches || e.touches.length !== 1) return;
+
+        const sidebar = document.getElementById('sidebarDrawer');
+        if (!sidebar) return;
+
+        const touch = e.touches[0];
+        const isOpen = sidebar.classList.contains('open');
+
+        if (!isOpen && touch.clientX > EDGE_ZONE_PX) return;
+
+        tracking = true;
+        directionLocked = null;
+        gestureMode = isOpen ? 'close' : 'open';
+        startX = touch.clientX;
+        startY = touch.clientY;
+        lastX = touch.clientX;
+        lastTime = performance.now();
+        drawerWidth = getDrawerMetrics();
+        currentOffset = isOpen ? 0 : -drawerWidth;
+      }, { passive: true });
+
+      document.addEventListener('touchmove', (e) => {
+        if (!tracking || !e.touches || e.touches.length !== 1) return;
+
+        const sidebar = document.getElementById('sidebarDrawer');
+        const backdrop = document.getElementById('drawerBackdrop');
+        if (!sidebar) return;
+
+        const touch = e.touches[0];
+        const dx = touch.clientX - startX;
+        const dy = touch.clientY - startY;
+
+        if (!directionLocked) {
+          if (Math.abs(dx) < DIRECTION_LOCK_PX && Math.abs(dy) < DIRECTION_LOCK_PX) return;
+          directionLocked = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+          if (directionLocked === 'y') {
+            tracking = false;
+            return;
+          }
+          sidebar.classList.add('dragging');
+          if (backdrop) backdrop.classList.add('dragging');
+        }
+
+        if (e.cancelable) e.preventDefault();
+
+        let nextTranslateX;
+        if (gestureMode === 'open') {
+          nextTranslateX = Math.max(-drawerWidth, Math.min(0, -drawerWidth + dx));
+        } else {
+          nextTranslateX = Math.max(-drawerWidth, Math.min(0, dx));
+        }
+
+        currentOffset = nextTranslateX;
+        sidebar.style.transform = `translateX(${nextTranslateX}px)`;
+
+        const progress = 1 - Math.abs(nextTranslateX) / drawerWidth;
+        if (backdrop) {
+          backdrop.style.opacity = String(Math.max(0, Math.min(1, progress)));
+        }
+
+        lastX = touch.clientX;
+        lastTime = performance.now();
+      }, { passive: false });
+
+      function finishTouch() {
+        if (!tracking) return;
+        const sidebar = document.getElementById('sidebarDrawer');
+        const backdrop = document.getElementById('drawerBackdrop');
+        tracking = false;
+
+        if (directionLocked !== 'x' || !sidebar) {
+          directionLocked = null;
+          gestureMode = null;
+          return;
+        }
+
+        const now = performance.now();
+        const dt = Math.max(1, now - lastTime);
+        const vx = (lastX - startX) / dt; // px/ms
+        const progress = 1 - Math.abs(currentOffset) / drawerWidth;
+
+        let shouldOpen = progress >= 0.4;
+        if (gestureMode === 'open' && vx > CLOSE_VELOCITY) shouldOpen = true;
+        if (gestureMode === 'close' && vx < -CLOSE_VELOCITY) shouldOpen = false;
+
+        sidebar.classList.remove('dragging');
+        if (backdrop) backdrop.classList.remove('dragging');
+        sidebar.style.transform = '';
+        if (backdrop) backdrop.style.opacity = '';
+
+        if (shouldOpen) {
+          sidebar.classList.add('open');
+          if (backdrop) backdrop.classList.add('open');
+        } else {
+          sidebar.classList.remove('open');
+          if (backdrop) backdrop.classList.remove('open');
+        }
+
+        directionLocked = null;
+        gestureMode = null;
+      }
+
+      document.addEventListener('touchend', finishTouch, { passive: true });
+      document.addEventListener('touchcancel', finishTouch, { passive: true });
+      window.addEventListener('resize', () => {
+        if (!isMobileDrawerViewport()) resetDrawerInlineStyles();
+      });
+    })();
 
     let semuaRekod = [];
     let senaraiKakitangan = [];
