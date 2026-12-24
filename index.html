@@ -1726,10 +1726,12 @@
       if (backdrop) backdrop.classList.remove('open');
     }
 
-    (() => {
-      const EDGE_ZONE_PX = 28;
+(() => {
+      const EDGE_ZONE_PX = 70;
+      const OPEN_SWIPE_MIN_PX = 55;
+      const CLOSE_SWIPE_MIN_PX = 50;
       const DIRECTION_LOCK_PX = 10;
-      const CLOSE_VELOCITY = 0.45;
+      const FLICK_VELOCITY = 0.35;
 
       let tracking = false;
       let directionLocked = null; // 'x' | 'y' | null
@@ -1747,10 +1749,16 @@
         return Math.max(180, Math.min(window.innerWidth * 0.82, rect && rect.width ? rect.width : 268));
       }
 
+      function isInteractiveTarget(el) {
+        if (!el || !el.closest) return false;
+        return Boolean(el.closest('input, textarea, select, [data-no-drawer-swipe]'));
+      }
+
       document.addEventListener('touchstart', (e) => {
         if (!isMobileDrawerViewport()) return;
         if (document.getElementById('bytesAttendPdfOverlay')) return;
         if (!e.touches || e.touches.length !== 1) return;
+        if (isInteractiveTarget(e.target)) return;
 
         const sidebar = document.getElementById('sidebarDrawer');
         if (!sidebar) return;
@@ -1784,6 +1792,10 @@
 
         if (!directionLocked) {
           if (Math.abs(dx) < DIRECTION_LOCK_PX && Math.abs(dy) < DIRECTION_LOCK_PX) return;
+          if (gestureMode === 'open' && dx < 0) {
+            tracking = false;
+            return;
+          }
           directionLocked = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
           if (directionLocked === 'y') {
             tracking = false;
@@ -1795,12 +1807,9 @@
 
         if (e.cancelable) e.preventDefault();
 
-        let nextTranslateX;
-        if (gestureMode === 'open') {
-          nextTranslateX = Math.max(-drawerWidth, Math.min(0, -drawerWidth + dx));
-        } else {
-          nextTranslateX = Math.max(-drawerWidth, Math.min(0, dx));
-        }
+        const nextTranslateX = gestureMode === 'open'
+          ? Math.max(-drawerWidth, Math.min(0, -drawerWidth + dx))
+          : Math.max(-drawerWidth, Math.min(0, dx));
 
         currentOffset = nextTranslateX;
         sidebar.style.transform = `translateX(${nextTranslateX}px)`;
@@ -1826,14 +1835,17 @@
           return;
         }
 
+        const dx = lastX - startX;
         const now = performance.now();
         const dt = Math.max(1, now - lastTime);
-        const vx = (lastX - startX) / dt; // px/ms
-        const progress = 1 - Math.abs(currentOffset) / drawerWidth;
+        const vx = dx / dt;
 
-        let shouldOpen = progress >= 0.4;
-        if (gestureMode === 'open' && vx > CLOSE_VELOCITY) shouldOpen = true;
-        if (gestureMode === 'close' && vx < -CLOSE_VELOCITY) shouldOpen = false;
+        let shouldOpen = sidebar.classList.contains('open');
+        if (gestureMode === 'open') {
+          shouldOpen = dx >= OPEN_SWIPE_MIN_PX || vx > FLICK_VELOCITY;
+        } else if (gestureMode === 'close') {
+          shouldOpen = !(dx <= -CLOSE_SWIPE_MIN_PX || vx < -FLICK_VELOCITY);
+        }
 
         sidebar.classList.remove('dragging');
         if (backdrop) backdrop.classList.remove('dragging');
