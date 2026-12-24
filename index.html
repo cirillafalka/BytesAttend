@@ -1727,10 +1727,10 @@
     }
 
 (() => {
-      const OPEN_SWIPE_MIN_PX = 65;
-      const CLOSE_SWIPE_MIN_PX = 55;
-      const DIRECTION_LOCK_PX = 12;
-      const FLICK_VELOCITY = 0.35;
+      const OPEN_SWIPE_MIN_PX = 42;
+      const CLOSE_SWIPE_MIN_PX = 45;
+      const DIRECTION_LOCK_PX = 10;
+      const FLICK_VELOCITY = 0.25;
 
       let tracking = false;
       let directionLocked = null; // 'x' | 'y' | null
@@ -1751,7 +1751,7 @@
       function isInteractiveTarget(el) {
         if (!el || !el.closest) return false;
         return Boolean(
-          el.closest('input, textarea, select, button, a, svg, .graph-canvas-box, .staff-combo-menu, [data-no-drawer-swipe]')
+          el.closest('input, textarea, select, svg, .graph-canvas-box, .staff-combo-menu, [data-no-drawer-swipe]')
         );
       }
 
@@ -1791,15 +1791,15 @@
 
         if (!directionLocked) {
           if (Math.abs(dx) < DIRECTION_LOCK_PX && Math.abs(dy) < DIRECTION_LOCK_PX) return;
-          if (gestureMode === 'open' && dx < 0) {
+          if (gestureMode === 'open' && dx < -4) {
             tracking = false;
             return;
           }
-          if (gestureMode === 'close' && dx > 0) {
+          if (gestureMode === 'close' && dx > 4) {
             tracking = false;
             return;
           }
-          directionLocked = Math.abs(dx) > Math.abs(dy) * 1.25 ? 'x' : 'y';
+          directionLocked = Math.abs(dx) >= Math.abs(dy) * 0.9 ? 'x' : 'y';
           if (directionLocked === 'y') {
             tracking = false;
             return;
