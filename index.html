@@ -1727,10 +1727,9 @@
     }
 
 (() => {
-      const EDGE_ZONE_PX = 70;
-      const OPEN_SWIPE_MIN_PX = 55;
-      const CLOSE_SWIPE_MIN_PX = 50;
-      const DIRECTION_LOCK_PX = 10;
+      const OPEN_SWIPE_MIN_PX = 65;
+      const CLOSE_SWIPE_MIN_PX = 55;
+      const DIRECTION_LOCK_PX = 12;
       const FLICK_VELOCITY = 0.35;
 
       let tracking = false;
@@ -1751,7 +1750,9 @@
 
       function isInteractiveTarget(el) {
         if (!el || !el.closest) return false;
-        return Boolean(el.closest('input, textarea, select, [data-no-drawer-swipe]'));
+        return Boolean(
+          el.closest('input, textarea, select, button, a, svg, .graph-canvas-box, .staff-combo-menu, [data-no-drawer-swipe]')
+        );
       }
 
       document.addEventListener('touchstart', (e) => {
@@ -1765,8 +1766,6 @@
 
         const touch = e.touches[0];
         const isOpen = sidebar.classList.contains('open');
-
-        if (!isOpen && touch.clientX > EDGE_ZONE_PX) return;
 
         tracking = true;
         directionLocked = null;
@@ -1796,7 +1795,11 @@
             tracking = false;
             return;
           }
-          directionLocked = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+          if (gestureMode === 'close' && dx > 0) {
+            tracking = false;
+            return;
+          }
+          directionLocked = Math.abs(dx) > Math.abs(dy) * 1.25 ? 'x' : 'y';
           if (directionLocked === 'y') {
             tracking = false;
             return;
@@ -1808,7 +1811,7 @@
         if (e.cancelable) e.preventDefault();
 
         const nextTranslateX = gestureMode === 'open'
-          ? Math.max(-drawerWidth, Math.min(0, -drawerWidth + dx))
+          ? Math.max(-drawerWidth, Math.min(0, dx - drawerWidth))
           : Math.max(-drawerWidth, Math.min(0, dx));
 
         currentOffset = nextTranslateX;
@@ -1870,7 +1873,7 @@
         if (!isMobileDrawerViewport()) resetDrawerInlineStyles();
       });
     })();
-
+    
     let semuaRekod = [];
     let senaraiKakitangan = [];
     let tabSemasa = 'dashboard';
