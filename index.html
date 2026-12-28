@@ -1560,10 +1560,6 @@
                 </select>
               </div>
 
-              <div id="notaCutiPanjang" class="long-note-banner hidden">
-                Cuti Bersalin / Cuti Tanpa Gaji disimpan sebagai <strong>1 rekod tempoh</strong> di tab <strong>Cuti_Panjang</strong>, tetapi tetap keluar dalam Dashboard &amp; Laporan Harian sepanjang tempoh aktif.
-              </div>
-
               <div id="wrapCatatan" class="hidden">
                 <label id="labelCatatanInput" for="catatanInput">Catatan</label>
                 <textarea id="catatanInput" placeholder="Masukkan catatan ringkas..."></textarea>
@@ -2738,7 +2734,6 @@
       const nota = document.getElementById('notaCutiPanjang');
       const cb = document.getElementById('lebihSatuHariCb');
       const isLong = isCutiPanjangJenis(jenis);
-      if (nota) nota.classList.toggle('hidden', !isLong);
       if (isLong && cb) cb.checked = true;
       kemaskiniPanduanTempoh();
     }
