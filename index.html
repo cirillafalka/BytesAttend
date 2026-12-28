@@ -9,6 +9,7 @@
   <title>BytesAttend</title>
   <meta name="application-name" content="BytesAttend" />
   <meta name="apple-mobile-web-app-title" content="BytesAttend" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     :root {
       --bg-page: #f6f8f4;
@@ -116,7 +117,7 @@
       max-width: 100%;
     }
 
-    .drawer-backdrop {
+    #drawerBackdrop {
       display: none;
       position: fixed;
       inset: 0;
@@ -125,13 +126,19 @@
       z-index: 45;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.22s ease;
+      transition: opacity 0.28s ease;
     }
 
-    .drawer-backdrop.open {
+    #drawerBackdrop.open {
       display: block;
       opacity: 1;
       pointer-events: auto;
+    }
+
+    #drawerBackdrop.dragging {
+      display: block;
+      transition: none !important;
+      pointer-events: none;
     }
 
     .sidebar {
@@ -147,15 +154,15 @@
       top: 0;
       height: 100vh;
       z-index: 50;
-      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #sidebarDrawer {
+      transition: transform 0.28s ease;
       will-change: transform;
     }
 
-    .sidebar.dragging { transition: none !important; }
-    .drawer-backdrop.dragging {
-      display: block;
+    #sidebarDrawer.dragging {
       transition: none !important;
-      pointer-events: none;
     }
 
     .brand-box {
@@ -541,6 +548,7 @@
 
     input[type="text"],
     input[type="email"],
+    input[type="password"],
     input[type="date"],
     input[type="month"],
     select,
@@ -605,7 +613,7 @@
 
     .hidden { display: none !important; }
 
-    @media (max-width: 920px) {
+    @media (max-width: 1024px) {
       .sidebar { position: fixed; left: 0; top: 0; bottom: 0; width: 268px; max-width: 82vw; transform: translateX(-100%); z-index: 60; }
       .sidebar.open { transform: translateX(0); }
       .close-drawer-btn { display: inline-flex; align-items: center; justify-content: center; }
@@ -634,9 +642,19 @@
       </div>
 
       <div id="authLoginPanel">
-        <label for="loginIdentifierInput">E-mel @jpph.gov.my atau ID Berdaftar</label>
-        <input type="text" id="loginIdentifierInput" placeholder="contoh: nama@jpph.gov.my atau mystep.ali" />
-        <button type="button" id="btnLogin" class="btn-dark" onclick="submitLogin()">Masuk ke BytesAttend</button>
+        <div style="margin-bottom: 14px;">
+          <div style="font-size:0.8rem; font-weight:700; color:#374151; margin-bottom:8px;">Staf Tetap (@jpph.gov.my)</div>
+          <div id="googleSignInDiv"></div>
+        </div>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;" />
+
+        <div style="font-size:0.8rem; font-weight:700; color:#374151; margin-bottom:6px;">MySTEP / Intern (ID &amp; Kata Laluan)</div>
+        <label for="loginIdentifierInput">E-mel Peribadi / ID Berdaftar</label>
+        <input type="text" id="loginIdentifierInput" placeholder="contoh: mystep.ali" />
+        <label for="loginPasswordInput">Kata Laluan</label>
+        <input type="password" id="loginPasswordInput" placeholder="Masukkan kata laluan" />
+        <button type="button" id="btnLogin" class="btn-dark" onclick="submitPasswordLogin()">Log Masuk (MySTEP / Intern)</button>
         <div class="status-msg" id="loginStatusMsg"></div>
       </div>
 
@@ -653,6 +671,9 @@
         <label for="regNamaInput">Nama Penuh</label>
         <input type="text" id="regNamaInput" placeholder="Nama penuh seperti di senarai" />
 
+        <label for="regPasswordInput">Kata Laluan (min. 8 aksara)</label>
+        <input type="password" id="regPasswordInput" placeholder="Cipta kata laluan" />
+
         <label for="regTamatInput">Tarikh Tamat Kontrak / Latihan (Opsyenal)</label>
         <input type="date" id="regTamatInput" />
 
@@ -664,7 +685,7 @@
 
   <!-- APLIKASI UTAMA -->
   <div id="appShell" class="app-shell hidden">
-    <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+    <div id="drawerBackdrop" onclick="closeDrawer()"></div>
 
     <aside class="sidebar" id="sidebarDrawer">
       <div>
@@ -1006,12 +1027,15 @@
   </div>
 
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbwz_bJkfS6wfzLJ36_1D2YTGMNCqbm6yu099A-twHPWgRWJImqkkcoRVyvSi7U8bbXc5g/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwcRkuaEtstwJRWZuAiLT_FwQTPgOLkx0vYQqzIQpHISlURi6cacdrmo6gLsmiadVcLlg/exec';
+    const GOOGLE_CLIENT_ID = '610585720331-vs1f9md4hnhfp44sqadondcbrfk5ml2k.apps.googleusercontent.com';
+    const SESSION_TOKEN_KEY = 'bytesAttend_session_token_v1';
     const SESSION_AUTH_KEY = 'bytesAttend_auth_session_v1';
     const CACHE_REKOD_KEY = 'bytesAttend_cache_rekod_v2';
     const CACHE_STAF_KEY = 'bytesAttend_cache_staf_v2';
     const CACHE_PANJANG_KEY = 'bytesAttend_cache_panjang_v2';
 
+    let sessionToken = sessionStorage.getItem(SESSION_TOKEN_KEY) || '';
     let authSession = null;
     let semuaRekod = [];
     let senaraiCutiPanjang = [];
@@ -1038,6 +1062,10 @@
       }
     }
 
+    function isMobileDrawerViewport() {
+      return window.innerWidth <= 1024;
+    }
+
     function openDrawer() {
       document.getElementById('sidebarDrawer').classList.add('open');
       document.getElementById('drawerBackdrop').classList.add('open');
@@ -1054,6 +1082,7 @@
       document.getElementById('tabAuthRegister').classList.toggle('active', !isLogin);
       document.getElementById('authLoginPanel').classList.toggle('hidden', !isLogin);
       document.getElementById('authRegisterPanel').classList.toggle('hidden', isLogin);
+      if (isLogin) initGoogleSignIn();
     }
 
     function setAuthStatus(elId, msg, isError = false) {
@@ -1090,7 +1119,9 @@
     }
 
     function logoutSession() {
+      sessionToken = '';
       authSession = null;
+      sessionStorage.removeItem(SESSION_TOKEN_KEY);
       sessionStorage.removeItem(SESSION_AUTH_KEY);
       localStorage.removeItem(CACHE_REKOD_KEY);
       localStorage.removeItem(CACHE_PANJANG_KEY);
@@ -1098,28 +1129,86 @@
       document.getElementById('appShell').classList.add('hidden');
       document.getElementById('authScreen').classList.remove('hidden');
       setAuthStatus('loginStatusMsg', '');
+      initGoogleSignIn();
     }
 
-    async function submitLogin() {
-      const idVal = String(document.getElementById('loginIdentifierInput').value || '').trim();
-      if (!idVal) {
-        setAuthStatus('loginStatusMsg', 'Sila isi e-mel @jpph.gov.my atau ID berdaftar.', true);
+    function initGoogleSignIn() {
+      const target = document.getElementById('googleSignInDiv');
+      if (!target) return;
+      if (!window.google || !window.google.accounts || !window.google.accounts.id) {
+        setTimeout(initGoogleSignIn, 250);
+        return;
+      }
+      window.google.accounts.id.initialize({
+        client_id: GOOGLE_CLIENT_ID,
+        callback: handleGoogleCredentialResponse
+      });
+      target.innerHTML = '';
+      const w = Math.min(380, Math.max(220, (target.parentElement?.clientWidth || 380) - 8));
+      window.google.accounts.id.renderButton(target, {
+        theme: 'outline',
+        size: 'large',
+        width: w,
+        text: 'signin_with'
+      });
+    }
+
+    async function handleGoogleCredentialResponse(response) {
+      setAuthStatus('loginStatusMsg', 'Mengesahkan akaun Google...');
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'googleLogin',
+            payload: { credential: response && response.credential ? response.credential : '' }
+          })
+        });
+        const json = await res.json();
+        if (!json.ok || !json.token) {
+          throw new Error((json && json.error) || 'Log masuk Google gagal.');
+        }
+
+        sessionToken = json.token;
+        authSession = json.auth;
+        sessionStorage.setItem(SESSION_TOKEN_KEY, sessionToken);
+        sessionStorage.setItem(SESSION_AUTH_KEY, JSON.stringify(authSession));
+        showAppShell();
+        await muatSemulaData();
+      } catch (err) {
+        setAuthStatus('loginStatusMsg', err && err.message ? err.message : String(err), true);
+      }
+    }
+
+    async function submitPasswordLogin() {
+      const emailOrId = String(document.getElementById('loginIdentifierInput').value || '').trim();
+      const password = String(document.getElementById('loginPasswordInput').value || '');
+      if (!emailOrId || !password) {
+        setAuthStatus('loginStatusMsg', 'Sila isi ID/e-mel dan kata laluan.', true);
         return;
       }
 
       const btn = document.getElementById('btnLogin');
       btn.disabled = true;
-      setAuthStatus('loginStatusMsg', 'Menyemak akses...');
+      setAuthStatus('loginStatusMsg', 'Menyemak kata laluan...');
 
       try {
-        const res = await fetch(`${API_URL}?action=checkAccess&user=${encodeURIComponent(idVal)}`);
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'passwordLogin',
+            payload: { emailOrId, password }
+          })
+        });
         const json = await res.json();
-        if (!json.ok || !json.auth || !json.auth.allowed) {
-          throw new Error((json && json.error) || (json.auth && json.auth.reason) || 'Akses ditolak.');
+        if (!json.ok || !json.token) {
+          throw new Error((json && json.error) || 'Log masuk gagal.');
         }
 
+        sessionToken = json.token;
         authSession = json.auth;
+        sessionStorage.setItem(SESSION_TOKEN_KEY, sessionToken);
         sessionStorage.setItem(SESSION_AUTH_KEY, JSON.stringify(authSession));
+        document.getElementById('loginPasswordInput').value = '';
         showAppShell();
         await muatSemulaData();
       } catch (err) {
@@ -1133,10 +1222,15 @@
       const kategoriStaf = document.getElementById('regKategoriSelect').value;
       const emailOrId = String(document.getElementById('regIdInput').value || '').trim();
       const nama = String(document.getElementById('regNamaInput').value || '').trim();
+      const password = String(document.getElementById('regPasswordInput').value || '');
       const tamatPada = document.getElementById('regTamatInput').value;
 
       if (!emailOrId || !nama) {
         setAuthStatus('registerStatusMsg', 'Sila isi ID/e-mel dan nama penuh.', true);
+        return;
+      }
+      if (password.length < 8) {
+        setAuthStatus('registerStatusMsg', 'Kata laluan sekurang-kurangnya 8 aksara.', true);
         return;
       }
 
@@ -1149,7 +1243,7 @@
           method: 'POST',
           body: JSON.stringify({
             action: 'registerUser',
-            payload: { emailOrId, nama, kategoriStaf, tamatPada }
+            payload: { emailOrId, nama, kategoriStaf, password, tamatPada }
           })
         });
         const json = await res.json();
@@ -1158,6 +1252,7 @@
         setAuthStatus('registerStatusMsg', 'Permohonan dihantar (Status: Pending). Sila tunggu kelulusan Admin di tab Pengguna.');
         document.getElementById('regIdInput').value = '';
         document.getElementById('regNamaInput').value = '';
+        document.getElementById('regPasswordInput').value = '';
         document.getElementById('regTamatInput').value = '';
       } catch (err) {
         setAuthStatus('registerStatusMsg', err && err.message ? err.message : String(err), true);
@@ -1437,12 +1532,15 @@
           method: 'POST',
           body: JSON.stringify({
             action: 'updateLongLeaveStatus',
-            actor: authSession && authSession.emailOrId,
+            token: sessionToken,
             payload: { rowIndex, status: statusBaru }
           })
         });
         const json = await res.json();
-        if (!json.ok) throw new Error(json.error || 'Gagal kemaskini status');
+        if (!json.ok) {
+          if (json.code === 'UNAUTHENTICATED') { logoutSession(); return; }
+          throw new Error(json.error || 'Gagal kemaskini status');
+        }
         await muatSemulaData();
       } catch (err) {
         alert('Ralat: ' + (err && err.message ? err.message : err));
@@ -1615,12 +1713,12 @@
     }
 
     async function muatSemulaData() {
-      if (!authSession || !authSession.emailOrId) return;
+      if (!sessionToken) return;
       try {
-        const res = await fetch(`${API_URL}?action=getRecords&user=${encodeURIComponent(authSession.emailOrId)}`);
+        const res = await fetch(`${API_URL}?action=getRecords&token=${encodeURIComponent(sessionToken)}`);
         const json = await res.json();
         if (!json.ok) {
-          if (json.code === 'FORBIDDEN') { logoutSession(); return; }
+          if (json.code === 'UNAUTHENTICATED' || json.code === 'FORBIDDEN') { logoutSession(); return; }
           throw new Error(json.error || 'Gagal memuatkan data');
         }
         if (json.auth) {
@@ -1665,12 +1763,15 @@
           method: 'POST',
           body: JSON.stringify({
             action: 'saveRecord',
-            actor: authSession && authSession.emailOrId,
+            token: sessionToken,
             payload: { tarikhMula: mula, tarikhTamat: tamat, namaKakitangan, kategori, jenisCuti, catatan, masaHantar: formatMasaHantarSemasa() }
           })
         });
         const json = await res.json();
-        if (!json.ok) throw new Error(json.error || 'Gagal menyimpan rekod.');
+        if (!json.ok) {
+          if (json.code === 'UNAUTHENTICATED') { logoutSession(); return; }
+          throw new Error(json.error || 'Gagal menyimpan rekod.');
+        }
 
         statusEl.textContent = json.result && json.result.cutiPanjang
           ? `Berjaya menyimpan ${jenisCuti} ke tab Cuti_Panjang!`
@@ -1734,12 +1835,207 @@
       document.body.appendChild(overlay);
     }
 
+    // --- SWIPE / SLIDE DRAWER ---
+    (() => {
+      const OPEN_SWIPE_MIN_PX = 42;
+      const CLOSE_SWIPE_MIN_PX = 45;
+      const DIRECTION_LOCK_PX = 10;
+      const FLICK_VELOCITY = 0.35;
+
+      let tracking = false;
+      let directionLocked = null;
+      let gestureMode = null;
+
+      let startX = 0;
+      let startY = 0;
+      let lastX = 0;
+      let lastTime = 0;
+      let startTime = 0;
+
+      let drawerWidth = 268;
+      let currentOffset = 0;
+
+      function getDrawer() { return document.getElementById('sidebarDrawer'); }
+      function getBackdrop() { return document.getElementById('drawerBackdrop'); }
+
+      function getDrawerMetrics() {
+        const sidebar = getDrawer();
+        const rect = sidebar?.getBoundingClientRect();
+        return Math.max(180, Math.min(window.innerWidth * 0.82, rect?.width || 268));
+      }
+
+      function isInteractiveTarget(el) {
+        if (!el?.closest) return false;
+        return Boolean(
+          el.closest(`
+            input,
+            textarea,
+            select,
+            button,
+            a,
+            svg,
+            [contenteditable="true"],
+            .graph-canvas-box,
+            .staff-combo-menu,
+            [data-no-drawer-swipe]
+          `)
+        );
+      }
+
+      function resetTracking() {
+        tracking = false;
+        directionLocked = null;
+        gestureMode = null;
+      }
+
+      function resetDrawerStyles() {
+        const sidebar = getDrawer();
+        const backdrop = getBackdrop();
+        if (!sidebar) return;
+        sidebar.classList.remove('dragging');
+        if (backdrop) {
+          backdrop.classList.remove('dragging');
+          backdrop.style.opacity = '';
+        }
+        sidebar.style.transform = '';
+      }
+
+      function startTouch(e) {
+        if (typeof isMobileDrawerViewport === 'function') {
+          if (!isMobileDrawerViewport()) return;
+        } else if (window.innerWidth > 1024) {
+          return;
+        }
+        if (document.getElementById('bytesAttendPdfOverlay')) return;
+        if (document.getElementById('appShell')?.classList.contains('hidden')) return;
+        if (!e.touches || e.touches.length !== 1) return;
+        if (isInteractiveTarget(e.target)) return;
+
+        const sidebar = getDrawer();
+        if (!sidebar) return;
+
+        const touch = e.touches[0];
+        const isOpen = sidebar.classList.contains('open');
+
+        tracking = true;
+        directionLocked = null;
+        gestureMode = isOpen ? 'close' : 'open';
+
+        startX = touch.clientX;
+        startY = touch.clientY;
+        lastX = touch.clientX;
+        startTime = performance.now();
+        lastTime = startTime;
+
+        drawerWidth = getDrawerMetrics();
+        currentOffset = isOpen ? 0 : -drawerWidth;
+      }
+
+      function moveTouch(e) {
+        if (!tracking || !e.touches || e.touches.length !== 1) return;
+
+        const sidebar = getDrawer();
+        const backdrop = getBackdrop();
+        if (!sidebar) { resetTracking(); return; }
+
+        const touch = e.touches[0];
+        const dx = touch.clientX - startX;
+        const dy = touch.clientY - startY;
+
+        if (!directionLocked) {
+          if (Math.abs(dx) < DIRECTION_LOCK_PX && Math.abs(dy) < DIRECTION_LOCK_PX) return;
+          if (gestureMode === 'open' && dx < 0) { resetTracking(); return; }
+          if (gestureMode === 'close' && dx > 0) { resetTracking(); return; }
+          if (Math.abs(dx) < Math.abs(dy) * 1.15) { resetTracking(); return; }
+
+          directionLocked = 'x';
+          sidebar.classList.add('dragging');
+          if (backdrop) backdrop.classList.add('dragging');
+        }
+
+        if (e.cancelable) e.preventDefault();
+
+        const nextTranslateX = gestureMode === 'open'
+          ? Math.max(-drawerWidth, Math.min(0, dx - drawerWidth))
+          : Math.max(-drawerWidth, Math.min(0, dx));
+
+        currentOffset = nextTranslateX;
+        sidebar.style.transform = `translate3d(${nextTranslateX}px, 0, 0)`;
+
+        const progress = 1 - Math.abs(nextTranslateX) / drawerWidth;
+        if (backdrop) backdrop.style.opacity = String(Math.max(0, Math.min(1, progress)));
+
+        lastX = touch.clientX;
+        lastTime = performance.now();
+      }
+
+      function finishTouch() {
+        if (!tracking) return;
+        const sidebar = getDrawer();
+        const backdrop = getBackdrop();
+        tracking = false;
+
+        if (!sidebar) { resetTracking(); return; }
+        if (directionLocked !== 'x') { resetTracking(); return; }
+
+        const dx = lastX - startX;
+        const elapsed = Math.max(1, lastTime - startTime);
+        const velocity = dx / elapsed;
+
+        let shouldOpen = sidebar.classList.contains('open');
+        if (gestureMode === 'open') {
+          shouldOpen = currentOffset > -drawerWidth / 2 || dx >= OPEN_SWIPE_MIN_PX || velocity > FLICK_VELOCITY;
+        }
+        if (gestureMode === 'close') {
+          shouldOpen = currentOffset > -drawerWidth / 2 && !(dx <= -CLOSE_SWIPE_MIN_PX || velocity < -FLICK_VELOCITY);
+        }
+
+        sidebar.classList.remove('dragging');
+        if (backdrop) backdrop.classList.remove('dragging');
+        sidebar.style.transform = '';
+        if (backdrop) backdrop.style.opacity = '';
+
+        if (shouldOpen) {
+          sidebar.classList.add('open');
+          if (backdrop) backdrop.classList.add('open');
+        } else {
+          sidebar.classList.remove('open');
+          if (backdrop) backdrop.classList.remove('open');
+        }
+
+        directionLocked = null;
+        gestureMode = null;
+      }
+
+      function cancelTouch() {
+        if (!tracking) return;
+        const sidebar = getDrawer();
+        const backdrop = getBackdrop();
+        resetTracking();
+        if (sidebar) { sidebar.style.transform = ''; sidebar.classList.remove('dragging'); }
+        if (backdrop) { backdrop.style.opacity = ''; backdrop.classList.remove('dragging'); }
+      }
+
+      document.addEventListener('touchstart', startTouch, { passive: true });
+      document.addEventListener('touchmove', moveTouch, { passive: false });
+      document.addEventListener('touchend', finishTouch, { passive: true });
+      document.addEventListener('touchcancel', cancelTouch, { passive: true });
+
+      window.addEventListener('resize', () => {
+        if (typeof isMobileDrawerViewport === 'function' && !isMobileDrawerViewport()) {
+          cancelTouch();
+          resetDrawerStyles();
+        }
+      });
+    })();
+
     kemaskiniMedanKategori();
     kemaskiniPanduanTempoh();
+    initGoogleSignIn();
 
     try {
       const savedSession = sessionStorage.getItem(SESSION_AUTH_KEY);
-      if (savedSession) {
+      if (sessionToken && savedSession) {
         authSession = JSON.parse(savedSession);
         if (authSession && authSession.emailOrId) {
           showAppShell();
