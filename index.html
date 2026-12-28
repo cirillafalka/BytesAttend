@@ -44,6 +44,72 @@
       min-height: 100vh;
     }
 
+    .auth-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 26px;
+      box-shadow: 0 18px 36px rgba(20, 24, 21, 0.08);
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #eef2e9;
+      padding: 4px;
+      border-radius: 12px;
+      margin: 16px 0;
+    }
+
+    .auth-tab-btn {
+      border: none;
+      background: transparent;
+      color: #4b5563;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 9px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .auth-tab-btn.active {
+      background: var(--bg-dark);
+      color: #ffffff;
+    }
+
+    .session-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .role-badge {
+      background: var(--accent-green);
+      color: var(--accent-green-dark);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
     .app-shell {
       display: flex;
       min-height: 100vh;
@@ -85,31 +151,11 @@
       will-change: transform;
     }
 
-    .sidebar.dragging {
-      transition: none !important;
-    }
-
+    .sidebar.dragging { transition: none !important; }
     .drawer-backdrop.dragging {
       display: block;
       transition: none !important;
       pointer-events: none;
-    }
-
-    #sidebarDrawer {
-      transition: transform 0.28s ease;
-      will-change: transform;
-    }
-
-    #sidebarDrawer.dragging {
-      transition: none !important;
-    }
-
-    #drawerBackdrop {
-      transition: opacity 0.28s ease;
-    }
-
-    #drawerBackdrop.dragging {
-      transition: none !important;
     }
 
     .brand-box {
@@ -203,16 +249,8 @@
       box-shadow: 0 8px 18px rgba(20, 24, 21, 0.14);
     }
 
-    .nav-btn.active .nav-icon-svg {
-      color: var(--accent-green);
-    }
-
-    .nav-icon-svg {
-      width: 17px;
-      height: 17px;
-      flex-shrink: 0;
-      color: currentColor;
-    }
+    .nav-btn.active .nav-icon-svg { color: var(--accent-green); }
+    .nav-icon-svg { width: 17px; height: 17px; flex-shrink: 0; color: currentColor; }
 
     .install-card {
       background: var(--bg-dark);
@@ -222,19 +260,8 @@
       margin-top: 16px;
     }
 
-    .install-card-tag {
-      font-size: 0.72rem;
-      color: #9ca3af;
-      margin-bottom: 4px;
-    }
-
-    .install-card-title {
-      font-size: 0.85rem;
-      font-weight: 700;
-      line-height: 1.35;
-      margin-bottom: 10px;
-    }
-
+    .install-card-tag { font-size: 0.72rem; color: #9ca3af; margin-bottom: 4px; }
+    .install-card-title { font-size: 0.85rem; font-weight: 700; line-height: 1.35; margin-bottom: 10px; }
     .install-card-btn {
       width: 100%;
       border: none;
@@ -301,30 +328,18 @@
       align-items: flex-start;
       gap: 16px;
       margin-bottom: 20px;
+      flex-wrap: wrap;
     }
 
-    .date-kicker {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .page-heading {
-      font-size: 2rem;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      margin: 0;
-    }
-
-    .page-heading span.dot {
-      color: #84cc16;
-    }
+    .date-kicker { font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+    .page-heading { font-size: 2rem; font-weight: 800; letter-spacing: -0.025em; margin: 0; }
+    .page-heading span.dot { color: #84cc16; }
 
     .user-pills {
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-shrink: 0;
+      flex-wrap: wrap;
     }
 
     .pill-circle {
@@ -371,41 +386,9 @@
       z-index: 0;
     }
 
-    .hero-dark-card::after {
-      content: "";
-      position: absolute;
-      width: 190px;
-      height: 190px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      bottom: -115px;
-      right: 46px;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    .hero-content-layer {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-    }
-
-    .hero-lines {
-      margin: 0 0 20px;
-      max-width: 470px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .hero-line-item {
-      margin: 0;
-      font-size: 1.05rem;
-      font-weight: 700;
-      line-height: 1.35;
-      letter-spacing: -0.015em;
-      color: #f9fafb;
-    }
+    .hero-content-layer { position: relative; z-index: 1; width: 100%; }
+    .hero-lines { margin: 0 0 20px; max-width: 470px; display: flex; flex-direction: column; gap: 5px; }
+    .hero-line-item { margin: 0; font-size: 1.05rem; font-weight: 700; line-height: 1.35; color: #f9fafb; }
 
     .hero-cta {
       border: none;
@@ -416,13 +399,6 @@
       font-size: 0.88rem;
       padding: 11px 18px;
       cursor: pointer;
-      box-shadow: 0 8px 18px rgba(189, 241, 87, 0.24);
-      transition: transform 0.14s ease, filter 0.14s ease;
-    }
-
-    .hero-cta:hover {
-      filter: brightness(1.03);
-      transform: translateY(-1px);
     }
 
     .date-widget-card {
@@ -433,22 +409,10 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 10px 24px rgba(20, 24, 21, 0.03);
     }
 
-    .date-widget-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .date-widget-heading {
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: var(--text);
-      margin: 0;
-    }
+    .date-widget-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .date-widget-heading { font-size: 0.92rem; font-weight: 800; color: var(--text); margin: 0; }
 
     .calendar-icon-btn {
       position: relative;
@@ -462,14 +426,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      flex-shrink: 0;
       overflow: hidden;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .calendar-icon-btn:hover {
-      background: #f4f7f1;
-      border-color: #cbd5c2;
     }
 
     .calendar-icon-btn input[type="date"] {
@@ -480,7 +437,6 @@
       opacity: 0;
       cursor: pointer;
       margin: 0;
-      padding: 0;
       border: none;
     }
 
@@ -505,29 +461,9 @@
       background: var(--bg-card);
     }
 
-    .date-ring-inner {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .date-day-num {
-      font-size: 2.15rem;
-      font-weight: 800;
-      line-height: 1;
-      letter-spacing: -0.03em;
-    }
-
-    .date-month-lbl {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--muted);
-      letter-spacing: 0.06em;
-      margin-top: 4px;
-    }
+    .date-ring-inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; }
+    .date-day-num { font-size: 2.15rem; font-weight: 800; line-height: 1; }
+    .date-month-lbl { font-size: 0.74rem; font-weight: 700; color: var(--muted); margin-top: 4px; }
 
     .stats-grid {
       display: grid;
@@ -536,88 +472,21 @@
       margin-bottom: 18px;
     }
 
-    .stat-card {
-      border-radius: 20px;
-      padding: 18px;
-      min-height: 122px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
+    .stat-card { border-radius: 20px; padding: 18px; min-height: 122px; display: flex; flex-direction: column; justify-content: space-between; }
     .stat-lime { background: var(--stat-lime); color: #1a2e05; }
     .stat-purple { background: var(--stat-purple); color: #ffffff; }
     .stat-sky { background: var(--stat-sky); color: #0c2d48; }
     .stat-coral { background: var(--stat-coral); color: #3b1208; }
+    .stat-icon-box { width: 34px; height: 34px; border-radius: 10px; background: rgba(255, 255, 255, 0.35); display: flex; align-items: center; justify-content: center; }
+    .stat-num { font-size: 1.75rem; font-weight: 800; line-height: 1.1; margin-top: 10px; }
+    .stat-lbl { font-size: 0.8rem; font-weight: 600; opacity: 0.9; margin-top: 3px; }
 
-    .stat-icon-box {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .stat-num {
-      font-size: 1.75rem;
-      font-weight: 800;
-      line-height: 1.1;
-      margin-top: 10px;
-    }
-
-    .stat-lbl {
-      font-size: 0.8rem;
-      font-weight: 600;
-      opacity: 0.9;
-      margin-top: 3px;
-    }
-
-    .bottom-grid {
-      display: grid;
-      grid-template-columns: 1.65fr 1fr;
-      gap: 16px;
-    }
-
-    .panel-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 20px;
-      margin-bottom: 16px;
-      box-shadow: 0 8px 20px rgba(20, 24, 21, 0.025);
-      max-width: 100%;
-    }
-
-    .panel-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 4px;
-    }
-
-    .panel-title {
-      font-size: 1.02rem;
-      font-weight: 800;
-      margin: 0;
-    }
-
-    .panel-sub {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    .link-btn {
-      border: none;
-      background: transparent;
-      color: var(--text);
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .bottom-grid { display: grid; grid-template-columns: 1.65fr 1fr; gap: 16px; }
+    .panel-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 22px; padding: 20px; margin-bottom: 16px; }
+    .panel-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 4px; }
+    .panel-title { font-size: 1.02rem; font-weight: 800; margin: 0; }
+    .panel-sub { font-size: 0.8rem; color: var(--muted); margin-bottom: 14px; }
+    .link-btn { border: none; background: transparent; color: var(--text); font-size: 0.8rem; font-weight: 700; cursor: pointer; }
 
     .staff-row {
       display: flex;
@@ -631,64 +500,12 @@
       background: #ffffff;
     }
 
-    .staff-left {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      min-width: 0;
-    }
-
-    .avatar-circle {
-      width: 34px;
-      height: 34px;
-      border-radius: 999px;
-      background: #f1f5f9;
-      color: #334155;
-      font-weight: 700;
-      font-size: 0.8rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .staff-name-txt {
-      font-weight: 700;
-      font-size: 0.9rem;
-    }
-
-    .staff-sub-txt {
-      font-size: 0.77rem;
-      color: var(--muted);
-      word-break: break-word;
-    }
-
-    .cat-pill {
-      font-size: 0.69rem;
-      font-weight: 700;
-      padding: 5px 9px;
-      border-radius: 999px;
-      background: #eef2ff;
-      color: #4338ca;
-      white-space: nowrap;
-    }
-
-    .long-pill {
-      background: #fef3c7;
-      color: #92400e;
-    }
-
-    .long-note-banner {
-      background: #fef9c3;
-      border: 1px solid #fde047;
-      color: #713f12;
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      margin-bottom: 12px;
-      line-height: 1.4;
-    }
+    .staff-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .avatar-circle { width: 34px; height: 34px; border-radius: 999px; background: #f1f5f9; color: #334155; font-weight: 700; font-size: 0.8rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .staff-name-txt { font-weight: 700; font-size: 0.9rem; }
+    .staff-sub-txt { font-size: 0.77rem; color: var(--muted); word-break: break-word; }
+    .cat-pill { font-size: 0.69rem; font-weight: 700; padding: 5px 9px; border-radius: 999px; background: #eef2ff; color: #4338ca; white-space: nowrap; }
+    .long-pill { background: #fef3c7; color: #92400e; }
 
     .long-leave-card {
       border: 1px solid #e7ebe5;
@@ -703,117 +520,27 @@
       flex-wrap: wrap;
     }
 
-    .bar-item {
-      margin-bottom: 14px;
-    }
+    .bar-item { margin-bottom: 14px; }
+    .bar-top { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 5px; }
+    .bar-track { height: 6px; border-radius: 999px; background: #eef0ed; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--bg-dark); }
 
-    .bar-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.8rem;
-      margin-bottom: 5px;
-    }
+    .ck-summary-box { border: 1px solid var(--border); background: #f8faf5; border-radius: 16px; padding: 16px; margin-bottom: 16px; }
+    .ck-summary-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .ck-summary-title { font-size: 0.9rem; font-weight: 800; margin: 0; }
+    .ck-summary-meta { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
+    .ck-freq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .ck-freq-card { background: #ffffff; border: 1px solid #e7ebe5; border-radius: 12px; padding: 11px 13px; }
+    .ck-freq-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .ck-freq-name { font-size: 0.84rem; font-weight: 700; }
+    .ck-freq-badge { font-size: 0.72rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: var(--stat-lime); color: #1a2e05; }
 
-    .bar-track {
-      height: 6px;
-      border-radius: 999px;
-      background: #eef0ed;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: var(--bg-dark);
-    }
-
-    .ck-summary-box {
-      border: 1px solid var(--border);
-      background: #f8faf5;
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-
-    .ck-summary-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 10px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-
-    .ck-summary-title {
-      font-size: 0.9rem;
-      font-weight: 800;
-      margin: 0;
-    }
-
-    .ck-summary-meta {
-      font-size: 0.76rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .ck-freq-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .ck-freq-card {
-      background: #ffffff;
-      border: 1px solid #e7ebe5;
-      border-radius: 12px;
-      padding: 11px 13px;
-    }
-
-    .ck-freq-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .ck-freq-name {
-      font-size: 0.84rem;
-      font-weight: 700;
-    }
-
-    .ck-freq-badge {
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--stat-lime);
-      color: #1a2e05;
-      white-space: nowrap;
-    }
-
-    .split-2 {
-      display: grid;
-      grid-template-columns: 1.5fr 1fr;
-      gap: 16px;
-      align-items: start;
-    }
-
-    .form-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: #374151;
-      margin-bottom: 5px;
-    }
+    .split-2 { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; align-items: start; }
+    .form-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    label { display: block; font-size: 0.82rem; font-weight: 600; color: #374151; margin-bottom: 5px; }
 
     input[type="text"],
+    input[type="email"],
     input[type="date"],
     input[type="month"],
     select,
@@ -829,483 +556,116 @@
       margin-bottom: 12px;
     }
 
-    textarea {
-      min-height: 86px;
-      resize: vertical;
-    }
+    textarea { min-height: 86px; resize: vertical; }
 
-    .staff-combo-wrap {
-      position: relative;
-      margin-bottom: 12px;
-    }
+    .staff-combo-wrap { position: relative; margin-bottom: 12px; }
+    .staff-combo-wrap input[type="text"] { margin-bottom: 0; padding-right: 36px; }
+    .staff-combo-clear { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); border: none; background: transparent; color: var(--muted); font-size: 0.9rem; font-weight: 700; cursor: pointer; padding: 4px 6px; }
+    .staff-combo-menu { position: absolute; left: 0; right: 0; top: calc(100% + 4px); max-height: 230px; overflow-y: auto; background: #ffffff; border: 1px solid #d1d5db; border-radius: 12px; box-shadow: 0 12px 24px rgba(20, 24, 21, 0.12); z-index: 40; }
+    .staff-combo-item { display: block; width: 100%; text-align: left; border: none; background: transparent; color: var(--text); padding: 10px 12px; font-size: 0.88rem; cursor: pointer; border-bottom: 1px solid #f1f5f9; }
+    .staff-combo-item:hover, .staff-combo-item.active { background: #eef6e0; color: var(--accent-green-dark); font-weight: 700; }
 
-    .staff-combo-wrap input[type="text"] {
-      margin-bottom: 0;
-      padding-right: 36px;
-    }
+    .check-box-row { display: flex; align-items: center; gap: 8px; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; background: #fafafa; font-size: 0.84rem; }
+    .check-box-row input { margin: 0; width: 16px; height: 16px; }
 
-    .staff-combo-clear {
-      position: absolute;
-      right: 8px;
-      top: 50%;
-      transform: translateY(-50%);
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      padding: 4px 6px;
-    }
+    .btn-dark { width: 100%; border: none; border-radius: 10px; background: var(--bg-dark); color: #ffffff; padding: 12px 14px; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+    .btn-dark:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-outline { border: 1px solid #d1d5db; border-radius: 10px; background: #ffffff; color: var(--text); padding: 8px 12px; font-size: 0.82rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
 
-    .staff-combo-menu {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: calc(100% + 4px);
-      max-height: 230px;
-      overflow-y: auto;
-      background: #ffffff;
-      border: 1px solid #d1d5db;
-      border-radius: 12px;
-      box-shadow: 0 12px 24px rgba(20, 24, 21, 0.12);
-      z-index: 40;
-    }
+    .guide-dark-card { background: var(--bg-dark); color: #ffffff; border-radius: 22px; padding: 20px; }
+    .guide-step { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 14px; }
+    .step-num { width: 22px; height: 22px; border-radius: 999px; background: var(--accent-green); color: var(--accent-green-dark); font-size: 0.75rem; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+    .tempoh-pill { background: var(--bg-dark-2); color: var(--accent-green); border-radius: 10px; padding: 10px 12px; font-size: 0.8rem; font-weight: 600; margin-top: 10px; }
 
-    .staff-combo-item {
-      display: block;
-      width: 100%;
-      text-align: left;
-      border: none;
-      background: transparent;
-      color: var(--text);
-      padding: 10px 12px;
-      font-size: 0.88rem;
-      cursor: pointer;
-      border-bottom: 1px solid #f1f5f9;
-    }
+    .filter-toolbar { display: grid; grid-template-columns: 1.6fr 1fr auto; gap: 10px; align-items: start; margin-bottom: 14px; }
+    .ck-toolbar { display: grid; grid-template-columns: 180px 1.5fr auto; gap: 10px; align-items: start; margin-bottom: 14px; }
+    .filter-toolbar input, .filter-toolbar select, .ck-toolbar input { margin-bottom: 0; }
 
-    .staff-combo-item:last-child {
-      border-bottom: none;
-    }
+    .graph-filters-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .graph-filters-grid input, .graph-filters-grid select { margin-bottom: 0; }
+    .graph-canvas-box { border: 1px solid var(--border); background: #f8faf5; border-radius: 16px; padding: 14px; margin-bottom: 12px; overflow-x: auto; }
+    .graph-meta-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    .graph-staff-list { margin-top: 10px; }
 
-    .staff-combo-item:hover,
-    .staff-combo-item.active {
-      background: #eef6e0;
-      color: var(--accent-green-dark);
-      font-weight: 700;
-    }
+    .report-pre { background: var(--bg-dark); color: #f3f4f6; border-radius: 14px; padding: 16px; font-size: 0.84rem; line-height: 1.55; white-space: pre-wrap; word-break: break-word; margin: 0; }
+    .report-actions-stack { display: flex; flex-direction: column; gap: 10px; }
+    .status-msg { margin-top: 10px; font-size: 0.84rem; font-weight: 600; color: #15803d; min-height: 18px; }
+    .error-msg { color: #b91c1c; }
+    .empty-msg { text-align: center; color: var(--muted); padding: 24px 10px; font-size: 0.86rem; }
 
-    .check-box-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
-      background: #fafafa;
-      font-size: 0.84rem;
-    }
+    .pdf-overlay-backdrop { position: fixed; inset: 0; z-index: 9999; background: rgba(15, 23, 42, 0.55); overflow-y: auto; padding: 12px; }
+    .pdf-overlay-bar { width: 100%; max-width: 760px; margin: 0 auto 10px; display: flex; gap: 8px; justify-content: space-between; flex-wrap: wrap; background: #ffffff; padding: 10px 12px; border-radius: 12px; border: 1px solid #d1d5db; }
+    .pdf-a4-sheet { width: 100%; max-width: 760px; margin: 0 auto; background: #ffffff; color: #141815; border: 2px solid #151916; padding: 16px 18px; }
+    .pdf-a4-head { border-bottom: 1.5px solid #151916; padding-bottom: 8px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .pdf-a4-title { font-size: 1.05rem; font-weight: 800; }
+    .pdf-a4-sub { font-size: 0.76rem; color: #4b5563; }
+    .pdf-a4-tag { border: 1px solid #151916; padding: 4px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: 800; }
+    .pdf-a4-body { white-space: pre-wrap; font-size: 0.8rem; line-height: 1.42; margin: 0; }
+    .pdf-a4-foot { border-top: 1px solid #cbd5e1; padding-top: 6px; margin-top: 10px; font-size: 0.7rem; color: #4b5563; display: flex; justify-content: space-between; }
 
-    .check-box-row input {
-      margin: 0;
-      width: 16px;
-      height: 16px;
-    }
-
-    .btn-dark {
-      width: 100%;
-      border: none;
-      border-radius: 10px;
-      background: var(--bg-dark);
-      color: #ffffff;
-      padding: 12px 14px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-dark:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .btn-outline {
-      border: 1px solid #d1d5db;
-      border-radius: 10px;
-      background: #ffffff;
-      color: var(--text);
-      padding: 8px 12px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .guide-dark-card {
-      background: var(--bg-dark);
-      color: #ffffff;
-      border-radius: 22px;
-      padding: 20px;
-    }
-
-    .guide-step {
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      margin-bottom: 14px;
-    }
-
-    .step-num {
-      width: 22px;
-      height: 22px;
-      border-radius: 999px;
-      background: var(--accent-green);
-      color: var(--accent-green-dark);
-      font-size: 0.75rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    .tempoh-pill {
-      background: var(--bg-dark-2);
-      color: var(--accent-green);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      margin-top: 10px;
-    }
-
-    .filter-toolbar {
-      display: grid;
-      grid-template-columns: 1.6fr 1fr auto;
-      gap: 10px;
-      align-items: start;
-      margin-bottom: 14px;
-    }
-
-    .ck-toolbar {
-      display: grid;
-      grid-template-columns: 180px 1.5fr auto;
-      gap: 10px;
-      align-items: start;
-      margin-bottom: 14px;
-    }
-
-    .filter-toolbar input,
-    .filter-toolbar select,
-    .ck-toolbar input {
-      margin-bottom: 0;
-    }
-
-    .graph-filters-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .graph-filters-grid input,
-    .graph-filters-grid select {
-      margin-bottom: 0;
-    }
-
-    .graph-canvas-box {
-      border: 1px solid var(--border);
-      background: #f8faf5;
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 12px;
-      overflow-x: auto;
-    }
-
-    .graph-meta-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .graph-staff-list {
-      margin-top: 10px;
-    }
-
-    .report-pre {
-      background: var(--bg-dark);
-      color: #f3f4f6;
-      border-radius: 14px;
-      padding: 16px;
-      font-size: 0.84rem;
-      line-height: 1.55;
-      white-space: pre-wrap;
-      word-break: break-word;
-      margin: 0;
-    }
-
-    .report-actions-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .status-msg {
-      margin-top: 10px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: #15803d;
-      min-height: 18px;
-    }
-
-    .empty-msg {
-      text-align: center;
-      color: var(--muted);
-      padding: 24px 10px;
-      font-size: 0.86rem;
-    }
-
-    .pdf-overlay-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: rgba(15, 23, 42, 0.55);
-      overflow-y: auto;
-      overflow-x: hidden;
-      padding: 12px;
-      width: 100%;
-      max-width: 100vw;
-    }
-
-    .pdf-overlay-bar {
-      width: 100%;
-      max-width: 760px;
-      margin: 0 auto 10px;
-      display: flex;
-      gap: 8px;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      background: #ffffff;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid #d1d5db;
-    }
-
-    .pdf-a4-sheet {
-      width: 100%;
-      max-width: 760px;
-      margin: 0 auto;
-      background: #ffffff;
-      color: #141815;
-      border: 2px solid #151916;
-      padding: 16px 18px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
-    }
-
-    .pdf-a4-head {
-      border-bottom: 1.5px solid #151916;
-      padding-bottom: 8px;
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .pdf-a4-title {
-      font-size: 1.05rem;
-      font-weight: 800;
-      line-height: 1.2;
-    }
-
-    .pdf-a4-sub {
-      font-size: 0.76rem;
-      color: #4b5563;
-      margin-top: 2px;
-    }
-
-    .pdf-a4-tag {
-      border: 1px solid #151916;
-      padding: 4px 8px;
-      border-radius: 6px;
-      font-size: 0.7rem;
-      font-weight: 800;
-      text-align: right;
-      white-space: nowrap;
-    }
-
-    .pdf-a4-body {
-      white-space: pre-wrap;
-      word-break: break-word;
-      font-size: 0.8rem;
-      line-height: 1.42;
-      margin: 0;
-    }
-
-    .pdf-a4-foot {
-      border-top: 1px solid #cbd5e1;
-      padding-top: 6px;
-      margin-top: 10px;
-      font-size: 0.7rem;
-      color: #4b5563;
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    @page {
-      size: A4 portrait;
-      margin: 10mm;
-    }
-
-    @media print {
-      .app-shell,
-      .drawer-backdrop,
-      .pdf-overlay-bar {
-        display: none !important;
-      }
-
-      html, body {
-        background: #ffffff !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        width: 100% !important;
-        height: auto !important;
-        overflow: visible !important;
-      }
-
-      .pdf-overlay-backdrop {
-        position: static !important;
-        inset: auto !important;
-        background: #ffffff !important;
-        padding: 0 !important;
-        overflow: visible !important;
-        width: 100% !important;
-        max-width: 100% !important;
-      }
-
-      .pdf-a4-sheet {
-        width: 100% !important;
-        max-width: 100% !important;
-        margin: 0 !important;
-        padding: 12px 14px !important;
-        border: 1.5px solid #151916 !important;
-        box-shadow: none !important;
-        break-inside: avoid;
-        page-break-inside: avoid;
-      }
-
-      .pdf-a4-body {
-        font-size: 0.76rem !important;
-        line-height: 1.35 !important;
-      }
-    }
-
-    .hidden {
-      display: none !important;
-    }
+    .hidden { display: none !important; }
 
     @media (max-width: 920px) {
-      .sidebar {
-        position: fixed;
-        left: 0;
-        top: 0;
-        bottom: 0;
-        width: 268px;
-        max-width: 82vw;
-        transform: translateX(-100%);
-        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
-        overflow-y: auto;
-      }
-
-      .sidebar.open {
-        transform: translateX(0);
-      }
-
-      .close-drawer-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      .mobile-topbar {
-        display: block;
-      }
-
-      .main-area {
-        padding: 16px 14px 44px;
-        max-width: 100%;
-      }
-
-      .page-heading {
-        font-size: 1.45rem;
-      }
-
-      .hero-dark-card {
-        padding: 22px 18px;
-        border-radius: 20px;
-      }
-
-      .hero-dark-card::before {
-        width: 165px;
-        height: 165px;
-        top: -65px;
-        right: -45px;
-      }
-
-      .hero-line-item {
-        font-size: 0.92rem;
-      }
-
-      .panel-card,
-      .date-widget-card,
-      .guide-dark-card {
-        padding: 16px;
-        border-radius: 18px;
-      }
-
-      .hero-grid,
-      .bottom-grid,
-      .split-2,
-      .ck-freq-grid,
-      .graph-filters-grid {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
-
-      .stats-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-      }
-
-      .staff-row {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .filter-toolbar,
-      .ck-toolbar,
-      .form-grid-2 {
-        grid-template-columns: 1fr;
-      }
+      .sidebar { position: fixed; left: 0; top: 0; bottom: 0; width: 268px; max-width: 82vw; transform: translateX(-100%); z-index: 60; }
+      .sidebar.open { transform: translateX(0); }
+      .close-drawer-btn { display: inline-flex; align-items: center; justify-content: center; }
+      .mobile-topbar { display: block; }
+      .main-area { padding: 16px 14px 44px; }
+      .hero-grid, .bottom-grid, .split-2, .ck-freq-grid, .graph-filters-grid, .form-grid-2, .filter-toolbar, .ck-toolbar { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   </style>
 </head>
 <body>
-  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+  <!-- SKRIN LOG MASUK & DAFTAR MYSTEP/INTERN -->
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="brand-left" style="margin-bottom: 10px;">
+        <img src="./logoba.png" alt="Logo BytesAttend" class="brand-logo-img" />
+        <div>
+          <div class="brand-title">BytesAttend</div>
+          <div class="brand-sub">JPPH Melaka · Kawalan Akses</div>
+        </div>
+      </div>
 
-  <div class="app-shell">
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab-btn active" id="tabAuthLogin" onclick="switchAuthTab('login')">Log Masuk</button>
+        <button type="button" class="auth-tab-btn" id="tabAuthRegister" onclick="switchAuthTab('register')">Daftar MySTEP / Intern</button>
+      </div>
+
+      <div id="authLoginPanel">
+        <label for="loginIdentifierInput">E-mel @jpph.gov.my atau ID Berdaftar</label>
+        <input type="text" id="loginIdentifierInput" placeholder="contoh: nama@jpph.gov.my atau mystep.ali" />
+        <button type="button" id="btnLogin" class="btn-dark" onclick="submitLogin()">Masuk ke BytesAttend</button>
+        <div class="status-msg" id="loginStatusMsg"></div>
+      </div>
+
+      <div id="authRegisterPanel" class="hidden">
+        <label for="regKategoriSelect">Kategori</label>
+        <select id="regKategoriSelect">
+          <option value="MySTEP">MySTEP</option>
+          <option value="Intern">Intern</option>
+        </select>
+
+        <label for="regIdInput">E-mel Peribadi / ID Pengguna</label>
+        <input type="text" id="regIdInput" placeholder="contoh: ali.intern@gmail.com atau intern.ali" />
+
+        <label for="regNamaInput">Nama Penuh</label>
+        <input type="text" id="regNamaInput" placeholder="Nama penuh seperti di senarai" />
+
+        <label for="regTamatInput">Tarikh Tamat Kontrak / Latihan (Opsyenal)</label>
+        <input type="date" id="regTamatInput" />
+
+        <button type="button" id="btnRegister" class="btn-dark" onclick="submitRegister()">Hantar Permohonan Akses</button>
+        <div class="status-msg" id="registerStatusMsg"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APLIKASI UTAMA -->
+  <div id="appShell" class="app-shell hidden">
+    <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+
     <aside class="sidebar" id="sidebarDrawer">
       <div>
         <div class="brand-box">
@@ -1322,45 +682,27 @@
         <div class="workspace-label">Workspace</div>
         <nav class="nav-list">
           <button class="nav-btn active" id="navDashboard" onclick="selectPage('dashboard')">
-            <svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
-              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
-              <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
-              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
-            </svg>
+            <svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
             <span>Dashboard</span>
           </button>
 
           <button class="nav-btn" id="navIsytihar" onclick="selectPage('isytihar')">
-            <svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="12" y1="5" x2="12" y2="19"></line>
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-            </svg>
+            <svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
             <span>Isytihar Cuti</span>
           </button>
 
           <button class="nav-btn" id="navRekod" onclick="selectPage('rekod')">
-            <svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="4" y1="7" x2="20" y2="7"></line>
-              <line x1="4" y1="12" x2="16" y2="12"></line>
-              <line x1="4" y1="17" x2="18" y2="17"></line>
-            </svg>
+            <svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="16" y2="12"></line><line x1="4" y1="17" x2="18" y2="17"></line></svg>
             <span>Semua Rekod</span>
           </button>
 
           <button class="nav-btn" id="navCk" onclick="selectPage('ck')">
-            <svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="20 6 9 17 4 12"></polyline>
-            </svg>
+            <svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
             <span>Rekod Cuti Kecemasan</span>
           </button>
 
           <button class="nav-btn" id="navLaporan" onclick="selectPage('laporan')">
-            <svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="7" y1="20" x2="7" y2="13"></line>
-              <line x1="12" y1="20" x2="12" y2="6"></line>
-              <line x1="17" y1="20" x2="17" y2="10"></line>
-            </svg>
+            <svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="20" x2="7" y2="13"></line><line x1="12" y1="20" x2="12" y2="6"></line><line x1="17" y1="20" x2="17" y2="10"></line></svg>
             <span>Laporan</span>
           </button>
         </nav>
@@ -1387,7 +729,7 @@
 
           <div style="display: flex; gap: 6px; align-items: center;">
             <button class="btn-outline" style="padding: 6px 10px; font-size: 0.76rem;" onclick="muatSemulaData()">⟳ Muat</button>
-            <button class="btn-outline" style="padding: 6px 10px; font-size: 0.76rem;" onclick="pasangAplikasi()">Pasang</button>
+            <button class="btn-outline" style="padding: 6px 10px; font-size: 0.76rem;" onclick="logoutSession()">Keluar</button>
           </div>
         </div>
       </header>
@@ -1395,10 +737,15 @@
       <main class="main-area">
         <div class="top-bar">
           <div>
-            <div class="date-kicker" id="tarikhHariMelayu">Khamis, 17 Disember 2026</div>
+            <div class="date-kicker" id="tarikhHariMelayu">Isnin, 28 Disember 2026</div>
             <h1 class="page-heading" id="tajukHalaman">Selamat Datang<span class="dot">.</span></h1>
           </div>
           <div class="user-pills">
+            <div class="session-chip" id="sessionChip">
+              <span id="sessionUserLabel">-</span>
+              <span class="role-badge" id="sessionRoleLabel">-</span>
+            </div>
+            <button class="btn-outline" onclick="logoutSession()">Keluar</button>
             <div class="pill-circle" title="Muat semula data" onclick="muatSemulaData()" style="cursor:pointer;">⟳</div>
           </div>
         </div>
@@ -1413,45 +760,33 @@
                   <p class="hero-line-item">Digital Presence, Better Performance</p>
                   <p class="hero-line-item">Your Attendance, Our Innovation.</p>
                 </div>
-                <button class="hero-cta" onclick="selectPage('isytihar')">+ Isytihar rekod baharu</button>
+                <button class="hero-cta" id="btnHeroIsytihar" onclick="selectPage('isytihar')">+ Isytihar rekod baharu</button>
               </div>
             </div>
 
             <div class="date-widget-card">
               <div class="date-widget-top">
                 <h3 class="date-widget-heading">Tarikh paparan</h3>
-                <label class="calendar-icon-btn" title="Pilih tarikh paparan" aria-label="Pilih tarikh paparan">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                    <line x1="16" y1="2" x2="16" y2="6"></line>
-                    <line x1="8" y1="2" x2="8" y2="6"></line>
-                    <line x1="3" y1="10" x2="21" y2="10"></line>
-                  </svg>
+                <label class="calendar-icon-btn" title="Pilih tarikh paparan">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
                   <input type="date" id="tarikhDashboard" onchange="renderDashboard()" />
                 </label>
               </div>
 
               <div class="date-ring-wrap">
                 <div class="date-ring-inner">
-                  <div class="date-day-num" id="ringHari">17</div>
+                  <div class="date-day-num" id="ringHari">28</div>
                   <div class="date-month-lbl" id="ringBulan">DIS</div>
                 </div>
               </div>
 
-              <div style="text-align:center; font-size:0.78rem; color:var(--muted); font-weight:500;" id="ringPenuh">17-12-2026</div>
+              <div style="text-align:center; font-size:0.78rem; color:var(--muted); font-weight:500;" id="ringPenuh">28-12-2026</div>
             </div>
           </div>
 
           <div class="stats-grid">
             <div class="stat-card stat-lime">
-              <div class="stat-icon-box">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                  <circle cx="9" cy="7" r="4"></circle>
-                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                </svg>
-              </div>
+              <div class="stat-icon-box">👥</div>
               <div>
                 <div class="stat-num" id="statJumlahHariIni">0</div>
                 <div class="stat-lbl">Jumlah rekod hari ini</div>
@@ -1459,12 +794,7 @@
             </div>
 
             <div class="stat-card stat-purple">
-              <div class="stat-icon-box">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-                </svg>
-              </div>
+              <div class="stat-icon-box">✉️</div>
               <div>
                 <div class="stat-num" id="statCuti">0</div>
                 <div class="stat-lbl">Cuti Rehat / Cuti Kecemasan / Cuti Sakit</div>
@@ -1472,12 +802,7 @@
             </div>
 
             <div class="stat-card stat-sky">
-              <div class="stat-icon-box">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-                  <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
-                </svg>
-              </div>
+              <div class="stat-icon-box">🎓</div>
               <div>
                 <div class="stat-num" id="statKursus">0</div>
                 <div class="stat-lbl">Kursus / Bengkel / Mesyuarat / Kerja Luar</div>
@@ -1485,12 +810,7 @@
             </div>
 
             <div class="stat-card stat-coral">
-              <div class="stat-icon-box">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-                  <polyline points="9 22 9 12 15 12 15 22"></polyline>
-                </svg>
-              </div>
+              <div class="stat-icon-box">🏠</div>
               <div>
                 <div class="stat-num" id="statHbh">0</div>
                 <div class="stat-lbl">Hari Bekerja Hibrid (HBH)</div>
@@ -1524,15 +844,7 @@
 
               <label for="namaKakitanganInput">Nama Kakitangan</label>
               <div class="staff-combo-wrap" id="staffComboWrap">
-                <input
-                  type="text"
-                  id="namaKakitanganInput"
-                  placeholder="Taip nama untuk cari, lalu klik pilih..."
-                  autocomplete="off"
-                  onfocus="bukaDropdownStaf()"
-                  oninput="tapisDropdownStaf()"
-                  onkeydown="navigasiDropdownStaf(event)"
-                />
+                <input type="text" id="namaKakitanganInput" placeholder="Taip nama untuk cari, lalu klik pilih..." autocomplete="off" onfocus="bukaDropdownStaf()" oninput="tapisDropdownStaf()" onkeydown="navigasiDropdownStaf(event)" />
                 <button type="button" class="staff-combo-clear" onclick="bersihkanPilihanStaf()" aria-label="Kosongkan nama">✕</button>
                 <input type="hidden" id="namaKakitanganSelect" value="" />
                 <div class="staff-combo-menu hidden" id="namaKakitanganMenu" role="listbox"></div>
@@ -1588,32 +900,10 @@
             <div class="guide-dark-card">
               <h3 class="panel-title" style="color:#ffffff; margin-bottom:4px;">Semak sebelum simpan</h3>
               <div class="panel-sub" style="color:#9ca3af;">Tiga langkah ringkas untuk rekod yang tepat.</div>
-
-              <div class="guide-step">
-                <div class="step-num">01</div>
-                <div>
-                  <div style="font-weight:700; font-size:0.86rem;">Nama Kakitangan</div>
-                  <div style="font-size:0.78rem; color:#9ca3af;">Taip dan klik nama daripada senarai kakitangan JPPH Melaka.</div>
-                </div>
-              </div>
-
-              <div class="guide-step">
-                <div class="step-num">02</div>
-                <div>
-                  <div style="font-weight:700; font-size:0.86rem;">Kategori &amp; tarikh</div>
-                  <div style="font-size:0.78rem; color:#9ca3af;">Pilih kategori, jenis cuti/catatan dan tempoh yang betul.</div>
-                </div>
-              </div>
-
-              <div class="guide-step">
-                <div class="step-num">03</div>
-                <div>
-                  <div style="font-weight:700; font-size:0.86rem;">Simpan rekod</div>
-                  <div style="font-size:0.78rem; color:#9ca3af;">Rekod harian ke Rekod_Cuti; Bersalin &amp; CTG ke Cuti_Panjang.</div>
-                </div>
-              </div>
-
-              <div class="tempoh-pill" id="kotakTempohPanduan">Tempoh: 1 hari · 17-12-2026</div>
+              <div class="guide-step"><div class="step-num">01</div><div><div style="font-weight:700; font-size:0.86rem;">Nama Kakitangan</div><div style="font-size:0.78rem; color:#9ca3af;">Taip dan klik nama daripada senarai kakitangan JPPH Melaka.</div></div></div>
+              <div class="guide-step"><div class="step-num">02</div><div><div style="font-weight:700; font-size:0.86rem;">Kategori &amp; tarikh</div><div style="font-size:0.78rem; color:#9ca3af;">Pilih kategori, jenis cuti/catatan dan tempoh yang betul.</div></div></div>
+              <div class="guide-step"><div class="step-num">03</div><div><div style="font-weight:700; font-size:0.86rem;">Simpan rekod</div><div style="font-size:0.78rem; color:#9ca3af;">Rekod harian ke Rekod_Cuti; Bersalin &amp; CTG ke Cuti_Panjang.</div></div></div>
+              <div class="tempoh-pill" id="kotakTempohPanduan">Tempoh: 1 hari · 28-12-2026</div>
             </div>
           </div>
         </section>
@@ -1660,7 +950,6 @@
             </div>
 
             <div id="ringkasanCkBulanan" class="ck-summary-box">Memuatkan ringkasan bulanan...</div>
-
             <div id="senaraiCkRekod">Memuatkan rekod Cuti Kecemasan...</div>
           </div>
         </section>
@@ -1671,10 +960,7 @@
             <div class="panel-sub">Pilih bulan, tapis kategori, dan pilih nama kakitangan untuk melihat perbandingan rekod bulanan.</div>
 
             <div class="graph-filters-grid">
-              <div>
-                <label for="bulanGrafInput">Bulan</label>
-                <input type="month" id="bulanGrafInput" onchange="renderGrafBulanan()" />
-              </div>
+              <div><label for="bulanGrafInput">Bulan</label><input type="month" id="bulanGrafInput" onchange="renderGrafBulanan()" /></div>
               <div>
                 <label for="kategoriGrafSelect">Kategori</label>
                 <select id="kategoriGrafSelect" onchange="renderGrafBulanan()">
@@ -1687,9 +973,7 @@
               </div>
               <div>
                 <label for="stafGrafSelect">Nama Kakitangan</label>
-                <select id="stafGrafSelect" onchange="renderGrafBulanan()">
-                  <option value="SEMUA">Semua kakitangan</option>
-                </select>
+                <select id="stafGrafSelect" onchange="renderGrafBulanan()"><option value="SEMUA">Semua kakitangan</option></select>
               </div>
             </div>
 
@@ -1701,10 +985,8 @@
             <div class="panel-card">
               <h3 class="panel-title">Laporan harian</h3>
               <div class="panel-sub">Jana teks laporan untuk WhatsApp atau eksport PDF saiz A4 berbingkai formal.</div>
-
               <label for="tarikhLaporanInput">Tarikh laporan</label>
               <input type="date" id="tarikhLaporanInput" onchange="muatLaporanHarian()" />
-
               <pre class="report-pre" id="teksLaporanPre">Memuatkan laporan...</pre>
               <div class="status-msg" id="statusSalin"></div>
             </div>
@@ -1724,12 +1006,23 @@
   </div>
 
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbw_U8jeP_Rci2--5WOOiHQ1y8d65kKlWUtZxplJNGys6jBKBuXPYsjIlzB4KUOt7u-CDw/exec';
-    const CACHE_REKOD_KEY = 'bytesAttend_cache_rekod_v1';
-    const CACHE_STAF_KEY = 'bytesAttend_cache_staf_v1';
-    const CACHE_PANJANG_KEY = 'bytesAttend_cache_panjang_v1';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwz_bJkfS6wfzLJ36_1D2YTGMNCqbm6yu099A-twHPWgRWJImqkkcoRVyvSi7U8bbXc5g/exec';
+    const SESSION_AUTH_KEY = 'bytesAttend_auth_session_v1';
+    const CACHE_REKOD_KEY = 'bytesAttend_cache_rekod_v2';
+    const CACHE_STAF_KEY = 'bytesAttend_cache_staf_v2';
+    const CACHE_PANJANG_KEY = 'bytesAttend_cache_panjang_v2';
 
+    let authSession = null;
+    let semuaRekod = [];
+    let senaraiCutiPanjang = [];
+    let senaraiKakitangan = [];
+    let tabSemasa = 'dashboard';
+    let sedangMenyimpan = false;
+    let namaStafDipilihSah = '';
+    let senaraiTapisanStaf = [];
+    let indeksAktifStaf = -1;
     let deferredPrompt = null;
+
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredPrompt = e;
@@ -1739,362 +1032,143 @@
       closeDrawer();
       if (deferredPrompt) {
         deferredPrompt.prompt();
-        deferredPrompt.userChoice.then(() => {
-          deferredPrompt = null;
-        });
+        deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
       } else {
-        alert('Untuk memasang BytesAttend:\n• Android (Chrome): ketik menu ⋮ > Install app / Add to Home screen.\n• iPhone (Safari): ketik Share > Add to Home Screen.');
-      }
-    }
-
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      });
-    }
-
-    function isMobileDrawerViewport() {
-      return window.matchMedia && window.matchMedia('(max-width: 920px)').matches;
-    }
-
-    function resetDrawerInlineStyles() {
-      const sidebar = document.getElementById('sidebarDrawer');
-      const backdrop = document.getElementById('drawerBackdrop');
-      if (sidebar) {
-        sidebar.classList.remove('dragging');
-        sidebar.style.transform = '';
-      }
-      if (backdrop) {
-        backdrop.classList.remove('dragging');
-        backdrop.style.opacity = '';
+        alert('Untuk memasang BytesAttend:\n• Android (Chrome): menu ⋮ > Install app.\n• iPhone (Safari): Share > Add to Home Screen.');
       }
     }
 
     function openDrawer() {
-      const sidebar = document.getElementById('sidebarDrawer');
-      const backdrop = document.getElementById('drawerBackdrop');
-      resetDrawerInlineStyles();
-      if (sidebar) sidebar.classList.add('open');
-      if (backdrop) backdrop.classList.add('open');
+      document.getElementById('sidebarDrawer').classList.add('open');
+      document.getElementById('drawerBackdrop').classList.add('open');
     }
 
     function closeDrawer() {
-      const sidebar = document.getElementById('sidebarDrawer');
-      const backdrop = document.getElementById('drawerBackdrop');
-      resetDrawerInlineStyles();
-      if (sidebar) sidebar.classList.remove('open');
-      if (backdrop) backdrop.classList.remove('open');
+      document.getElementById('sidebarDrawer').classList.remove('open');
+      document.getElementById('drawerBackdrop').classList.remove('open');
     }
 
-    (() => {
-      const OPEN_SWIPE_MIN_PX = 42;
-      const CLOSE_SWIPE_MIN_PX = 45;
-      const DIRECTION_LOCK_PX = 10;
-      const FLICK_VELOCITY = 0.35;
+    function switchAuthTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('tabAuthLogin').classList.toggle('active', isLogin);
+      document.getElementById('tabAuthRegister').classList.toggle('active', !isLogin);
+      document.getElementById('authLoginPanel').classList.toggle('hidden', !isLogin);
+      document.getElementById('authRegisterPanel').classList.toggle('hidden', isLogin);
+    }
 
-      let tracking = false;
-      let directionLocked = null;
-      let gestureMode = null;
+    function setAuthStatus(elId, msg, isError = false) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.toggle('error-msg', isError);
+    }
 
-      let startX = 0;
-      let startY = 0;
-      let lastX = 0;
-      let lastTime = 0;
-      let startTime = 0;
+    function applyRolePermissions() {
+      const role = String((authSession && authSession.peranan) || 'Viewer').toLowerCase();
+      const canWrite = role === 'admin' || role === 'kerani';
+      const isAdmin = role === 'admin';
 
-      let drawerWidth = 268;
-      let currentOffset = 0;
+      const navIsytihar = document.getElementById('navIsytihar');
+      const heroBtn = document.getElementById('btnHeroIsytihar');
+      if (navIsytihar) navIsytihar.classList.toggle('hidden', !canWrite);
+      if (heroBtn) heroBtn.classList.toggle('hidden', !canWrite);
 
-      function getDrawer() {
-        return document.getElementById('sidebarDrawer');
+      document.getElementById('sessionUserLabel').textContent = (authSession && (authSession.nama || authSession.emailOrId)) || '-';
+      document.getElementById('sessionRoleLabel').textContent = (authSession && authSession.peranan) || 'Viewer';
+
+      if (!canWrite && tabSemasa === 'isytihar') {
+        selectPage('dashboard');
+      }
+      window.__bytesAttendIsAdmin = isAdmin;
+      window.__bytesAttendCanWrite = canWrite;
+    }
+
+    function showAppShell() {
+      document.getElementById('authScreen').classList.add('hidden');
+      document.getElementById('appShell').classList.remove('hidden');
+      applyRolePermissions();
+    }
+
+    function logoutSession() {
+      authSession = null;
+      sessionStorage.removeItem(SESSION_AUTH_KEY);
+      localStorage.removeItem(CACHE_REKOD_KEY);
+      localStorage.removeItem(CACHE_PANJANG_KEY);
+      closeDrawer();
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('authScreen').classList.remove('hidden');
+      setAuthStatus('loginStatusMsg', '');
+    }
+
+    async function submitLogin() {
+      const idVal = String(document.getElementById('loginIdentifierInput').value || '').trim();
+      if (!idVal) {
+        setAuthStatus('loginStatusMsg', 'Sila isi e-mel @jpph.gov.my atau ID berdaftar.', true);
+        return;
       }
 
-      function getBackdrop() {
-        return document.getElementById('drawerBackdrop');
+      const btn = document.getElementById('btnLogin');
+      btn.disabled = true;
+      setAuthStatus('loginStatusMsg', 'Menyemak akses...');
+
+      try {
+        const res = await fetch(`${API_URL}?action=checkAccess&user=${encodeURIComponent(idVal)}`);
+        const json = await res.json();
+        if (!json.ok || !json.auth || !json.auth.allowed) {
+          throw new Error((json && json.error) || (json.auth && json.auth.reason) || 'Akses ditolak.');
+        }
+
+        authSession = json.auth;
+        sessionStorage.setItem(SESSION_AUTH_KEY, JSON.stringify(authSession));
+        showAppShell();
+        await muatSemulaData();
+      } catch (err) {
+        setAuthStatus('loginStatusMsg', err && err.message ? err.message : String(err), true);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function submitRegister() {
+      const kategoriStaf = document.getElementById('regKategoriSelect').value;
+      const emailOrId = String(document.getElementById('regIdInput').value || '').trim();
+      const nama = String(document.getElementById('regNamaInput').value || '').trim();
+      const tamatPada = document.getElementById('regTamatInput').value;
+
+      if (!emailOrId || !nama) {
+        setAuthStatus('registerStatusMsg', 'Sila isi ID/e-mel dan nama penuh.', true);
+        return;
       }
 
-      function getDrawerMetrics() {
-        const sidebar = getDrawer();
-        const rect = sidebar?.getBoundingClientRect();
+      const btn = document.getElementById('btnRegister');
+      btn.disabled = true;
+      setAuthStatus('registerStatusMsg', 'Menghantar permohonan...');
 
-        return Math.max(
-          180,
-          Math.min(
-            window.innerWidth * 0.82,
-            rect?.width || 268
-          )
-        );
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'registerUser',
+            payload: { emailOrId, nama, kategoriStaf, tamatPada }
+          })
+        });
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.error || 'Gagal menghantar permohonan.');
+
+        setAuthStatus('registerStatusMsg', 'Permohonan dihantar (Status: Pending). Sila tunggu kelulusan Admin di tab Pengguna.');
+        document.getElementById('regIdInput').value = '';
+        document.getElementById('regNamaInput').value = '';
+        document.getElementById('regTamatInput').value = '';
+      } catch (err) {
+        setAuthStatus('registerStatusMsg', err && err.message ? err.message : String(err), true);
+      } finally {
+        btn.disabled = false;
       }
-
-      function isInteractiveTarget(el) {
-        if (!el?.closest) return false;
-
-        return Boolean(
-          el.closest(`
-            input,
-            textarea,
-            select,
-            button,
-            a,
-            svg,
-            [contenteditable="true"],
-            .graph-canvas-box,
-            .staff-combo-menu,
-            [data-no-drawer-swipe]
-          `)
-        );
-      }
-
-      function resetTracking() {
-        tracking = false;
-        directionLocked = null;
-        gestureMode = null;
-      }
-
-      function resetDrawerStyles() {
-        const sidebar = getDrawer();
-        const backdrop = getBackdrop();
-
-        if (!sidebar) return;
-
-        sidebar.classList.remove('dragging');
-
-        if (backdrop) {
-          backdrop.classList.remove('dragging');
-          backdrop.style.opacity = '';
-        }
-
-        sidebar.style.transform = '';
-      }
-
-      function startTouch(e) {
-        if (typeof isMobileDrawerViewport === 'function') {
-          if (!isMobileDrawerViewport()) return;
-        } else {
-          if (window.innerWidth > 1024) return;
-        }
-
-        if (document.getElementById('bytesAttendPdfOverlay')) return;
-
-        if (!e.touches || e.touches.length !== 1) return;
-        if (isInteractiveTarget(e.target)) return;
-
-        const sidebar = getDrawer();
-        if (!sidebar) return;
-
-        const touch = e.touches[0];
-        const isOpen = sidebar.classList.contains('open');
-
-        tracking = true;
-        directionLocked = null;
-        gestureMode = isOpen ? 'close' : 'open';
-
-        startX = touch.clientX;
-        startY = touch.clientY;
-        lastX = touch.clientX;
-
-        startTime = performance.now();
-        lastTime = startTime;
-
-        drawerWidth = getDrawerMetrics();
-        currentOffset = isOpen ? 0 : -drawerWidth;
-      }
-
-      function moveTouch(e) {
-        if (!tracking || !e.touches || e.touches.length !== 1) {
-          return;
-        }
-
-        const sidebar = getDrawer();
-        const backdrop = getBackdrop();
-
-        if (!sidebar) {
-          resetTracking();
-          return;
-        }
-
-        const touch = e.touches[0];
-        const dx = touch.clientX - startX;
-        const dy = touch.clientY - startY;
-
-        if (!directionLocked) {
-          if (
-            Math.abs(dx) < DIRECTION_LOCK_PX &&
-            Math.abs(dy) < DIRECTION_LOCK_PX
-          ) {
-            return;
-          }
-
-          if (gestureMode === 'open' && dx < 0) {
-            resetTracking();
-            return;
-          }
-
-          if (gestureMode === 'close' && dx > 0) {
-            resetTracking();
-            return;
-          }
-
-          if (Math.abs(dx) < Math.abs(dy) * 1.15) {
-            resetTracking();
-            return;
-          }
-
-          directionLocked = 'x';
-          sidebar.classList.add('dragging');
-          if (backdrop) {
-            backdrop.classList.add('dragging');
-          }
-        }
-
-        if (e.cancelable) {
-          e.preventDefault();
-        }
-
-        let nextTranslateX;
-        if (gestureMode === 'open') {
-          nextTranslateX = Math.max(
-            -drawerWidth,
-            Math.min(0, dx - drawerWidth)
-          );
-        } else {
-          nextTranslateX = Math.max(
-            -drawerWidth,
-            Math.min(0, dx)
-          );
-        }
-
-        currentOffset = nextTranslateX;
-        sidebar.style.transform = `translate3d(${nextTranslateX}px, 0, 0)`;
-
-        const progress = 1 - Math.abs(nextTranslateX) / drawerWidth;
-        if (backdrop) {
-          backdrop.style.opacity = String(
-            Math.max(0, Math.min(1, progress))
-          );
-        }
-
-        lastX = touch.clientX;
-        lastTime = performance.now();
-      }
-
-      function finishTouch() {
-        if (!tracking) return;
-
-        const sidebar = getDrawer();
-        const backdrop = getBackdrop();
-
-        tracking = false;
-
-        if (!sidebar) {
-          resetTracking();
-          return;
-        }
-
-        if (directionLocked !== 'x') {
-          resetTracking();
-          return;
-        }
-
-        const dx = lastX - startX;
-        const elapsed = Math.max(1, lastTime - startTime);
-        const velocity = dx / elapsed;
-
-        let shouldOpen = sidebar.classList.contains('open');
-
-        if (gestureMode === 'open') {
-          shouldOpen =
-            currentOffset > -drawerWidth / 2 ||
-            dx >= OPEN_SWIPE_MIN_PX ||
-            velocity > FLICK_VELOCITY;
-        }
-
-        if (gestureMode === 'close') {
-          shouldOpen =
-            currentOffset > -drawerWidth / 2 &&
-            !(
-              dx <= -CLOSE_SWIPE_MIN_PX ||
-              velocity < -FLICK_VELOCITY
-            );
-        }
-
-        sidebar.classList.remove('dragging');
-        if (backdrop) {
-          backdrop.classList.remove('dragging');
-        }
-
-        sidebar.style.transform = '';
-        if (backdrop) {
-          backdrop.style.opacity = '';
-        }
-
-        if (shouldOpen) {
-          sidebar.classList.add('open');
-          if (backdrop) {
-            backdrop.classList.add('open');
-          }
-        } else {
-          sidebar.classList.remove('open');
-          if (backdrop) {
-            backdrop.classList.remove('open');
-          }
-        }
-
-        directionLocked = null;
-        gestureMode = null;
-      }
-
-      function cancelTouch() {
-        if (!tracking) return;
-
-        const sidebar = getDrawer();
-        const backdrop = getBackdrop();
-
-        resetTracking();
-
-        if (sidebar) {
-          sidebar.style.transform = '';
-          sidebar.classList.remove('dragging');
-        }
-
-        if (backdrop) {
-          backdrop.style.opacity = '';
-          backdrop.classList.remove('dragging');
-        }
-      }
-
-      document.addEventListener('touchstart', startTouch, { passive: true });
-      document.addEventListener('touchmove', moveTouch, { passive: false });
-      document.addEventListener('touchend', finishTouch, { passive: true });
-      document.addEventListener('touchcancel', cancelTouch, { passive: true });
-
-      window.addEventListener('resize', () => {
-        if (
-          typeof isMobileDrawerViewport === 'function' &&
-          !isMobileDrawerViewport()
-        ) {
-          cancelTouch();
-          resetDrawerStyles();
-        }
-      });
-    })();
-
-    let semuaRekod = [];
-    let senaraiCutiPanjang = [];
-    let senaraiKakitangan = [];
-    let tabSemasa = 'dashboard';
-    let sedangMenyimpan = false;
-
-    let namaStafDipilihSah = '';
-    let senaraiTapisanStaf = [];
-    let indeksAktifStaf = -1;
+    }
 
     function todayYyyyMmDd() {
       const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, '0');
-      const d = String(now.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     }
 
     function formatMasaHantarSemasa() {
@@ -2108,51 +1182,35 @@
       return `${d}/${m}/${y} ${hh}:${mm}:${ss}`;
     }
 
-    function todayYyyyMm() {
-      return todayYyyyMmDd().slice(0, 7);
-    }
+    function todayYyyyMm() { return todayYyyyMmDd().slice(0, 7); }
 
     function formatDdMmYyyy(val) {
       if (!val) return '';
       const s = String(val).trim();
-      const isoMatch = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
-      if (isoMatch) {
-        return `${isoMatch[3]}-${isoMatch[2]}-${isoMatch[1]}`;
-      }
-      const slashMatch = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
-      if (slashMatch) {
-        return `${String(slashMatch[1]).padStart(2, '0')}-${String(slashMatch[2]).padStart(2, '0')}-${slashMatch[3]}`;
-      }
+      const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (iso) return `${iso[3]}-${iso[2]}-${iso[1]}`;
+      const sl = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+      if (sl) return `${String(sl[1]).padStart(2, '0')}-${String(sl[2]).padStart(2, '0')}-${sl[3]}`;
       return s;
     }
 
     function normalizeRecordDate(val) {
       if (!val) return '';
       const s = String(val).trim();
-      const isoMatch = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
-      if (isoMatch) {
-        return `${isoMatch[1]}-${String(isoMatch[2]).padStart(2, '0')}-${String(isoMatch[3]).padStart(2, '0')}`;
-      }
-      const slashMatch = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
-      if (slashMatch) {
-        return `${slashMatch[3]}-${String(slashMatch[2]).padStart(2, '0')}-${String(slashMatch[1]).padStart(2, '0')}`;
-      }
-      const dashMatch = s.match(/^(\d{1,2})-(\d{1,2})-(\d{4})$/);
-      if (dashMatch) {
-        return `${dashMatch[3]}-${String(dashMatch[2]).padStart(2, '0')}-${String(dashMatch[1]).padStart(2, '0')}`;
-      }
+      const iso = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+      if (iso) return `${iso[1]}-${String(iso[2]).padStart(2, '0')}-${String(iso[3]).padStart(2, '0')}`;
+      const sl = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+      if (sl) return `${sl[3]}-${String(sl[2]).padStart(2, '0')}-${String(sl[1]).padStart(2, '0')}`;
+      const ds = s.match(/^(\d{1,2})-(\d{1,2})-(\d{4})$/);
+      if (ds) return `${ds[3]}-${String(ds[2]).padStart(2, '0')}-${String(ds[1]).padStart(2, '0')}`;
       return s;
     }
 
     function compareRecordDate(a, b, desc = true) {
       const da = normalizeRecordDate(a && a.tarikh) || '';
       const db = normalizeRecordDate(b && b.tarikh) || '';
-      if (da !== db) {
-        return desc ? db.localeCompare(da) : da.localeCompare(db);
-      }
-      const na = String((a && (a.namaKakitangan || a.namaStaf)) || '');
-      const nb = String((b && (b.namaKakitangan || b.namaStaf)) || '');
-      return na.localeCompare(nb, 'ms');
+      if (da !== db) return desc ? db.localeCompare(da) : da.localeCompare(db);
+      return String((a && (a.namaKakitangan || a.namaStaf)) || '').localeCompare(String((b && (b.namaKakitangan || b.namaStaf)) || ''), 'ms');
     }
 
     function selaraskanLabelJenisCuti(val) {
@@ -2185,8 +1243,7 @@
       const parts = String(yyyyMm || '').split('-');
       if (parts.length !== 2) return yyyyMm || 'Semua bulan';
       const bulan = ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'];
-      const idx = Math.max(0, Math.min(11, Number(parts[1]) - 1));
-      return `${bulan[idx]} ${parts[0]}`;
+      return `${bulan[Math.max(0, Math.min(11, Number(parts[1]) - 1))]} ${parts[0]}`;
     }
 
     function formatTarikhHeaderMelayu(yyyyMmDd) {
@@ -2203,8 +1260,7 @@
       const bulanRingkas = ['JAN', 'FEB', 'MAC', 'APR', 'MEI', 'JUN', 'JUL', 'OGO', 'SEP', 'OKT', 'NOV', 'DIS'];
       if (parts.length === 3) {
         document.getElementById('ringHari').textContent = parts[2];
-        const mIdx = Math.max(0, Math.min(11, Number(parts[1]) - 1));
-        document.getElementById('ringBulan').textContent = bulanRingkas[mIdx];
+        document.getElementById('ringBulan').textContent = bulanRingkas[Math.max(0, Math.min(11, Number(parts[1]) - 1))];
         document.getElementById('ringPenuh').textContent = `${parts[2]}-${parts[1]}-${parts[0]}`;
         document.getElementById('tarikhHariMelayu').textContent = formatTarikhHeaderMelayu(yyyyMmDd);
       }
@@ -2230,51 +1286,33 @@
 
     function renderTabAktif(key) {
       tabSemasa = key;
-      if (key === 'dashboard') {
-        renderDashboard();
-      } else if (key === 'rekod') {
-        renderCutiPanjang();
-        renderSemuaRekod();
-      } else if (key === 'ck') {
-        renderCkRekod();
-      } else if (key === 'laporan') {
-        populateStaffGraphFilter();
-        renderGrafBulanan();
-        muatLaporanHarian();
-      } else if (key === 'isytihar') {
-        kemaskiniMedanKategori();
-        kemaskiniPanduanTempoh();
-      }
+      if (key === 'dashboard') renderDashboard();
+      else if (key === 'rekod') { renderCutiPanjang(); renderSemuaRekod(); }
+      else if (key === 'ck') renderCkRekod();
+      else if (key === 'laporan') { populateStaffGraphFilter(); renderGrafBulanan(); muatLaporanHarian(); }
+      else if (key === 'isytihar') { kemaskiniMedanKategori(); kemaskiniPanduanTempoh(); }
     }
 
     function selectPage(key) {
+      if (key === 'isytihar' && !window.__bytesAttendCanWrite) key = 'dashboard';
       Object.keys(pageConfig).forEach(k => {
-        const active = k === key;
-        document.getElementById(pageConfig[k].sec).classList.toggle('hidden', !active);
-        const dBtn = document.getElementById(pageConfig[k].nav);
-        if (dBtn) dBtn.classList.toggle('active', active);
+        document.getElementById(pageConfig[k].sec).classList.toggle('hidden', k !== key);
+        const btn = document.getElementById(pageConfig[k].nav);
+        if (btn) btn.classList.toggle('active', k === key);
       });
-
-      const cfg = pageConfig[key];
-      document.getElementById('tajukHalaman').innerHTML = `${esc(cfg.title)}<span class="dot">.</span>`;
+      document.getElementById('tajukHalaman').innerHTML = `${esc(pageConfig[key].title)}<span class="dot">.</span>`;
       closeDrawer();
       renderTabAktif(key);
     }
 
     function esc(s) {
-      return String(s || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
     function getInitials(nama) {
-      const clean = String(nama || '').trim();
-      if (!clean) return 'S';
-      const parts = clean.split(/\s+/);
-      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+      const parts = String(nama || '').trim().split(/\s+/).filter(Boolean);
+      if (!parts.length) return 'S';
+      return parts.length === 1 ? parts[0].slice(0, 2).toUpperCase() : (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
     }
 
     function getRecordsForDateMerged(yyyyMmDd) {
@@ -2299,6 +1337,7 @@
           kategori: 'Cuti Rehat / Cuti Kecemasan / Cuti Sakit',
           catatan: item.catatan ? `${item.jenisCuti} (${item.catatan})` : item.jenisCuti,
           masaHantar: item.masaHantar || '',
+          pengguna: item.pengguna || '',
           cutiPanjang: true
         }));
 
@@ -2306,237 +1345,89 @@
     }
 
     function renderStaffDropdown(names) {
-      const cleanNames = Array.isArray(names)
-        ? names.map(n => String(n || '').trim()).filter(Boolean)
-        : [];
-      senaraiKakitangan = cleanNames;
-
-      const hiddenEl = document.getElementById('namaKakitanganSelect');
-      const inputEl = document.getElementById('namaKakitanganInput');
-      const currentVal = (hiddenEl && hiddenEl.value) || namaStafDipilihSah;
-
-      if (currentVal && !cleanNames.some(n => n.toLowerCase() === currentVal.toLowerCase())) {
-        namaStafDipilihSah = '';
-        if (hiddenEl) hiddenEl.value = '';
-        if (inputEl) inputEl.value = '';
-      }
-
+      senaraiKakitangan = Array.isArray(names) ? names.map(n => String(n || '').trim()).filter(Boolean) : [];
       tapisDropdownStaf(false);
-      if (tabSemasa === 'laporan') {
-        populateStaffGraphFilter();
-      }
+      if (tabSemasa === 'laporan') populateStaffGraphFilter();
     }
 
-    function bukaDropdownStaf() {
-      tapisDropdownStaf(true);
-    }
-
-    function tutupDropdownStaf() {
-      const menu = document.getElementById('namaKakitanganMenu');
-      if (menu) menu.classList.add('hidden');
-      indeksAktifStaf = -1;
-    }
-
+    function bukaDropdownStaf() { tapisDropdownStaf(true); }
+    function tutupDropdownStaf() { document.getElementById('namaKakitanganMenu').classList.add('hidden'); indeksAktifStaf = -1; }
     function bersihkanPilihanStaf() {
       namaStafDipilihSah = '';
-      const hiddenEl = document.getElementById('namaKakitanganSelect');
+      document.getElementById('namaKakitanganSelect').value = '';
       const inputEl = document.getElementById('namaKakitanganInput');
-      if (hiddenEl) hiddenEl.value = '';
-      if (inputEl) {
-        inputEl.value = '';
-        inputEl.focus();
-      }
+      inputEl.value = '';
+      inputEl.focus();
       tapisDropdownStaf(true);
     }
 
     function pilihNamaStaf(nama) {
-      const clean = String(nama || '').trim();
-      if (!clean) return;
-      namaStafDipilihSah = clean;
-      const hiddenEl = document.getElementById('namaKakitanganSelect');
-      const inputEl = document.getElementById('namaKakitanganInput');
-      if (hiddenEl) hiddenEl.value = clean;
-      if (inputEl) inputEl.value = clean;
-      const statusEl = document.getElementById('statusSimpan');
-      if (statusEl && statusEl.textContent.includes('nama kakitangan')) {
-        statusEl.textContent = '';
-      }
+      namaStafDipilihSah = String(nama || '').trim();
+      document.getElementById('namaKakitanganSelect').value = namaStafDipilihSah;
+      document.getElementById('namaKakitanganInput').value = namaStafDipilihSah;
       tutupDropdownStaf();
     }
 
     function tapisDropdownStaf(perluBuka = true) {
       const inputEl = document.getElementById('namaKakitanganInput');
-      const hiddenEl = document.getElementById('namaKakitanganSelect');
       const menu = document.getElementById('namaKakitanganMenu');
-      if (!inputEl || !menu) return;
-
       const q = inputEl.value.trim().toLowerCase();
-      if (namaStafDipilihSah && inputEl.value.trim().toLowerCase() !== namaStafDipilihSah.toLowerCase()) {
-        namaStafDipilihSah = '';
-        if (hiddenEl) hiddenEl.value = '';
-      }
-
-      senaraiTapisanStaf = !q
-        ? senaraiKakitangan.slice()
-        : senaraiKakitangan.filter(n => n.toLowerCase().includes(q));
-
+      senaraiTapisanStaf = !q ? senaraiKakitangan.slice() : senaraiKakitangan.filter(n => n.toLowerCase().includes(q));
       indeksAktifStaf = senaraiTapisanStaf.length ? 0 : -1;
-
-      if (senaraiTapisanStaf.length === 0) {
-        menu.innerHTML = '<div class="empty-msg" style="padding:10px;">Tiada nama sepadan.</div>';
-      } else {
-        menu.innerHTML = senaraiTapisanStaf.map((nama, i) => `
-          <button
-            type="button"
-            class="staff-combo-item ${i === indeksAktifStaf ? 'active' : ''}"
-            role="option"
-            data-nama="${esc(nama)}"
-            onclick="pilihNamaStaf(this.dataset.nama)"
-          >${esc(nama)}</button>
-        `).join('');
-      }
-
-      if (perluBuka) {
-        menu.classList.remove('hidden');
-      }
+      menu.innerHTML = senaraiTapisanStaf.length
+        ? senaraiTapisanStaf.map((nama, i) => `<button type="button" class="staff-combo-item ${i === indeksAktifStaf ? 'active' : ''}" data-nama="${esc(nama)}" onclick="pilihNamaStaf(this.dataset.nama)">${esc(nama)}</button>`).join('')
+        : '<div class="empty-msg" style="padding:10px;">Tiada nama sepadan.</div>';
+      if (perluBuka) menu.classList.remove('hidden');
     }
 
     function navigasiDropdownStaf(e) {
       const menu = document.getElementById('namaKakitanganMenu');
-      if (!menu || menu.classList.contains('hidden')) {
-        if (e.key === 'ArrowDown') tapisDropdownStaf(true);
-        return;
-      }
-      if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        indeksAktifStaf = Math.min(senaraiTapisanStaf.length - 1, indeksAktifStaf + 1);
-        kemaskiniSerlahanStaf();
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        indeksAktifStaf = Math.max(0, indeksAktifStaf - 1);
-        kemaskiniSerlahanStaf();
-      } else if (e.key === 'Enter' && indeksAktifStaf >= 0 && senaraiTapisanStaf[indeksAktifStaf]) {
-        e.preventDefault();
-        pilihNamaStaf(senaraiTapisanStaf[indeksAktifStaf]);
-      } else if (e.key === 'Escape') {
-        tutupDropdownStaf();
-      }
+      if (menu.classList.contains('hidden')) { if (e.key === 'ArrowDown') tapisDropdownStaf(true); return; }
+      if (e.key === 'ArrowDown') { e.preventDefault(); indeksAktifStaf = Math.min(senaraiTapisanStaf.length - 1, indeksAktifStaf + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); indeksAktifStaf = Math.max(0, indeksAktifStaf - 1); }
+      else if (e.key === 'Enter' && indeksAktifStaf >= 0) { e.preventDefault(); pilihNamaStaf(senaraiTapisanStaf[indeksAktifStaf]); }
+      else if (e.key === 'Escape') tutupDropdownStaf();
     }
-
-    function kemaskiniSerlahanStaf() {
-      const menu = document.getElementById('namaKakitanganMenu');
-      if (!menu) return;
-      const items = menu.querySelectorAll('.staff-combo-item');
-      items.forEach((el, i) => el.classList.toggle('active', i === indeksAktifStaf));
-      if (items[indeksAktifStaf]) {
-        items[indeksAktifStaf].scrollIntoView({ block: 'nearest' });
-      }
-    }
-
-    document.addEventListener('click', (e) => {
-      const wrap = document.getElementById('staffComboWrap');
-      if (!wrap || wrap.contains(e.target)) return;
-
-      tutupDropdownStaf();
-      const inputEl = document.getElementById('namaKakitanganInput');
-      const hiddenEl = document.getElementById('namaKakitanganSelect');
-      if (inputEl && hiddenEl) {
-        const sah = (hiddenEl.value || namaStafDipilihSah || '').trim();
-        if (sah) {
-          inputEl.value = sah;
-        } else if (inputEl.value.trim() !== '') {
-          inputEl.value = '';
-        }
-      }
-    });
 
     function populateStaffGraphFilter() {
       const sel = document.getElementById('stafGrafSelect');
-      if (!sel) return;
       const prev = sel.value;
-
-      const nameSet = new Map();
-      (senaraiKakitangan || []).forEach(n => {
-        const clean = String(n || '').trim();
-        if (clean) nameSet.set(clean.toLowerCase(), clean);
-      });
-      (semuaRekod || []).forEach(r => {
-        const clean = String(r.namaKakitangan || r.namaStaf || '').trim();
-        if (clean) nameSet.set(clean.toLowerCase(), clean);
-      });
-
-      const sortedNames = Array.from(nameSet.values()).sort((a, b) => a.localeCompare(b, 'ms'));
-      sel.innerHTML = '<option value="SEMUA">Semua kakitangan</option>' +
-        sortedNames.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
-
-      if (prev && (prev === 'SEMUA' || sortedNames.some(n => n.toLowerCase() === prev.toLowerCase()))) {
-        sel.value = prev;
-      }
+      const map = new Map();
+      senaraiKakitangan.forEach(n => { if (n) map.set(n.toLowerCase(), n); });
+      semuaRekod.forEach(r => { const n = String(r.namaKakitangan || r.namaStaf || '').trim(); if (n) map.set(n.toLowerCase(), n); });
+      const sorted = Array.from(map.values()).sort((a, b) => a.localeCompare(b, 'ms'));
+      sel.innerHTML = '<option value="SEMUA">Semua kakitangan</option>' + sorted.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
+      if (prev) sel.value = prev;
     }
 
     function renderStaffList(list, emptyText) {
-      if (!list || list.length === 0) {
-        return `<div class="empty-msg">${esc(emptyText)}</div>`;
-      }
+      if (!list || !list.length) return `<div class="empty-msg">${esc(emptyText)}</div>`;
       return list.map(item => {
         const nama = item.namaKakitangan || item.namaStaf || '-';
         const tarikhPapar = formatDdMmYyyy(item.tarikh);
         const catatanPapar = selaraskanLabelJenisCuti(item.catatan);
-        const sub = catatanPapar ? `${tarikhPapar} · ${catatanPapar}` : tarikhPapar;
+        const audit = item.pengguna ? ` · Oleh: ${item.pengguna}` : '';
+        const sub = `${tarikhPapar}${catatanPapar ? ' · ' + catatanPapar : ''}${audit}`;
         const badgeClass = item.cutiPanjang ? 'cat-pill long-pill' : 'cat-pill';
         const badgeLabel = item.cutiPanjang ? 'Cuti Panjang' : (item.kategori || 'Lain-Lain');
-        return `
-          <div class="staff-row">
-            <div class="staff-left">
-              <div class="avatar-circle">${esc(getInitials(nama))}</div>
-              <div>
-                <div class="staff-name-txt">${esc(nama)}</div>
-                <div class="staff-sub-txt">${esc(sub || '-')}</div>
-              </div>
-            </div>
-            <span class="${badgeClass}">${esc(badgeLabel)}</span>
-          </div>
-        `;
+        return `<div class="staff-row"><div class="staff-left"><div class="avatar-circle">${esc(getInitials(nama))}</div><div><div class="staff-name-txt">${esc(nama)}</div><div class="staff-sub-txt">${esc(sub)}</div></div></div><span class="${badgeClass}">${esc(badgeLabel)}</span></div>`;
       }).join('');
     }
 
     function renderCutiPanjang() {
       const box = document.getElementById('senaraiCutiPanjang');
       const badge = document.getElementById('badgeJumlahCutiPanjang');
-      if (!box) return;
-
-      const list = (Array.isArray(senaraiCutiPanjang) ? senaraiCutiPanjang : [])
-        .slice()
-        .sort((a, b) => {
-          const da = normalizeRecordDate(a && a.tarikhMula) || '';
-          const db = normalizeRecordDate(b && b.tarikhMula) || '';
-          if (da !== db) return db.localeCompare(da);
-          return String((a && a.namaKakitangan) || '').localeCompare(String((b && b.namaKakitangan) || ''), 'ms');
-        });
-      if (badge) badge.textContent = `${list.length} rekod`;
-
-      if (list.length === 0) {
+      const list = (Array.isArray(senaraiCutiPanjang) ? senaraiCutiPanjang : []).slice().sort((a, b) => (normalizeRecordDate(b.tarikhMula) || '').localeCompare(normalizeRecordDate(a.tarikhMula) || ''));
+      badge.textContent = `${list.length} rekod`;
+      if (!list.length) {
         box.innerHTML = '<div class="empty-msg" style="padding:12px 6px;">Tiada rekod Cuti Bersalin atau Cuti Tanpa Gaji.</div>';
         return;
       }
-
       box.innerHTML = list.map(item => {
         const isAktif = String(item.status || 'Aktif').toLowerCase() !== 'tamat';
         const nextStatus = isAktif ? 'Tamat' : 'Aktif';
-        const mula = formatDdMmYyyy(item.tarikhMula);
-        const tamat = formatDdMmYyyy(item.tarikhTamat || item.tarikhMula);
-        return `
-          <div class="long-leave-card">
-            <div>
-              <div class="staff-name-txt">${esc(item.namaKakitangan)} · <span class="cat-pill long-pill">${esc(item.jenisCuti)}</span></div>
-              <div class="staff-sub-txt">${esc(mula)} hingga ${esc(tamat)}${item.catatan ? ' · ' + esc(item.catatan) : ''}</div>
-            </div>
-            <div style="display:flex; gap:8px; align-items:center;">
-              <span class="cat-pill">${isAktif ? 'Aktif' : 'Tamat'}</span>
-              ${item.rowIndex ? `<button type="button" class="btn-outline" onclick="tukarStatusCutiPanjang(${item.rowIndex}, '${nextStatus}')">Tanda ${nextStatus}</button>` : ''}
-            </div>
-          </div>
-        `;
+        const canToggle = Boolean(window.__bytesAttendIsAdmin && item.rowIndex);
+        return `<div class="long-leave-card"><div><div class="staff-name-txt">${esc(item.namaKakitangan)} · <span class="cat-pill long-pill">${esc(item.jenisCuti)}</span></div><div class="staff-sub-txt">${esc(formatDdMmYyyy(item.tarikhMula))} hingga ${esc(formatDdMmYyyy(item.tarikhTamat || item.tarikhMula))}${item.catatan ? ' · ' + esc(item.catatan) : ''}${item.pengguna ? ' · Oleh: ' + esc(item.pengguna) : ''}</div></div><div style="display:flex; gap:8px; align-items:center;"><span class="cat-pill">${isAktif ? 'Aktif' : 'Tamat'}</span>${canToggle ? `<button type="button" class="btn-outline" onclick="tukarStatusCutiPanjang(${item.rowIndex}, '${nextStatus}')">Tanda ${nextStatus}</button>` : ''}</div></div>`;
       }).join('');
     }
 
@@ -2546,195 +1437,101 @@
           method: 'POST',
           body: JSON.stringify({
             action: 'updateLongLeaveStatus',
-            payload: { rowIndex: rowIndex, status: statusBaru }
+            actor: authSession && authSession.emailOrId,
+            payload: { rowIndex, status: statusBaru }
           })
         });
         const json = await res.json();
         if (!json.ok) throw new Error(json.error || 'Gagal kemaskini status');
         await muatSemulaData();
       } catch (err) {
-        alert('Ralat kemaskini status: ' + (err && err.message ? err.message : err));
+        alert('Ralat: ' + (err && err.message ? err.message : err));
       }
     }
 
     function renderDashboard() {
       const tarikh = document.getElementById('tarikhDashboard').value || todayYyyyMmDd();
       updateDateWidget(tarikh);
-
       const hariIniList = getRecordsForDateMerged(tarikh);
       document.getElementById('statJumlahHariIni').textContent = hariIniList.length;
       document.getElementById('statCuti').textContent = hariIniList.filter(r => r.kategori === 'Cuti Rehat / Cuti Kecemasan / Cuti Sakit').length;
       document.getElementById('statKursus').textContent = hariIniList.filter(r => r.kategori === 'Kursus / Bengkel / Mesyuarat / Kerja Luar').length;
       document.getElementById('statHbh').textContent = hariIniList.filter(r => r.kategori === 'Hari Bekerja Hibrid (HBH)').length;
-
-      document.getElementById('senaraiHariIniDash').innerHTML = renderStaffList(
-        hariIniList,
-        `Tiada rekod kakitangan pada tarikh ${formatDdMmYyyy(tarikh)}.`
-      );
+      document.getElementById('senaraiHariIniDash').innerHTML = renderStaffList(hariIniList, `Tiada rekod kakitangan pada tarikh ${formatDdMmYyyy(tarikh)}.`);
 
       const pecahan = [
-        { label: 'Cuti Rehat / Cuti Kecemasan / Cuti Sakit', key: 'Cuti Rehat / Cuti Kecemasan / Cuti Sakit' },
-        { label: 'Kursus / Bengkel / Mesyuarat / Kerja Luar', key: 'Kursus / Bengkel / Mesyuarat / Kerja Luar' },
-        { label: 'Hari Bekerja Hibrid (HBH)', key: 'Hari Bekerja Hibrid (HBH)' },
-        { label: 'Lain-Lain', key: 'Lain-Lain' }
+        'Cuti Rehat / Cuti Kecemasan / Cuti Sakit',
+        'Kursus / Bengkel / Mesyuarat / Kerja Luar',
+        'Hari Bekerja Hibrid (HBH)',
+        'Lain-Lain'
       ];
-
-      const maxCount = Math.max(
-        1,
-        ...pecahan.map(p => semuaRekod.filter(r => r.kategori === p.key).length)
-      );
-
-      document.getElementById('pecahanKategoriBox').innerHTML = pecahan.map(p => {
-        const cnt = semuaRekod.filter(r => r.kategori === p.key).length;
-        const pct = Math.round((cnt / maxCount) * 100);
-        return `
-          <div class="bar-item">
-            <div class="bar-top">
-              <span>${esc(p.label)}</span>
-              <strong>${cnt}</strong>
-            </div>
-            <div class="bar-track">
-              <div class="bar-fill" style="width:${pct}%;"></div>
-            </div>
-          </div>
-        `;
+      const maxCount = Math.max(1, ...pecahan.map(k => semuaRekod.filter(r => r.kategori === k).length));
+      document.getElementById('pecahanKategoriBox').innerHTML = pecahan.map(k => {
+        const cnt = semuaRekod.filter(r => r.kategori === k).length;
+        return `<div class="bar-item"><div class="bar-top"><span>${esc(k)}</span><strong>${cnt}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.round((cnt / maxCount) * 100)}%;"></div></div></div>`;
       }).join('');
     }
 
     function renderGrafBulanan() {
-      const bulanEl = document.getElementById('bulanGrafInput');
-      const katEl = document.getElementById('kategoriGrafSelect');
-      const stafEl = document.getElementById('stafGrafSelect');
+      const bulan = document.getElementById('bulanGrafInput').value || '';
+      const katDipilih = document.getElementById('kategoriGrafSelect').value || 'SEMUA';
+      const stafDipilih = document.getElementById('stafGrafSelect').value || 'SEMUA';
       const boxEl = document.getElementById('kotakGrafBulanan');
       const staffBoxEl = document.getElementById('ringkasanGrafStaf');
-      if (!bulanEl || !katEl || !stafEl || !boxEl || !staffBoxEl) return;
-
-      const bulan = bulanEl.value || '';
-      const katDipilih = katEl.value || 'SEMUA';
-      const stafDipilih = stafEl.value || 'SEMUA';
 
       const bulanRecords = semuaRekod.filter(r => {
         const dNorm = normalizeRecordDate(r.tarikh);
         if (bulan && !dNorm.startsWith(bulan)) return false;
         const nama = String(r.namaKakitangan || r.namaStaf || '').trim();
-        if (stafDipilih !== 'SEMUA' && nama.toLowerCase() !== stafDipilih.toLowerCase()) return false;
-        return true;
+        return stafDipilih === 'SEMUA' || nama.toLowerCase() === stafDipilih.toLowerCase();
       });
 
-      const filteredByKat = katDipilih === 'SEMUA'
-        ? bulanRecords
-        : bulanRecords.filter(r => String(r.kategori || '').trim() === katDipilih);
-
-      const labelBulan = bulan ? formatBulanMelayu(bulan) : 'Semua Bulan';
-
+      const filtered = katDipilih === 'SEMUA' ? bulanRecords : bulanRecords.filter(r => r.kategori === katDipilih);
       const kategoriList = [
-        { key: 'Cuti Rehat / Cuti Kecemasan / Cuti Sakit', short: 'Cuti (CR/CK/CS)', color: '#8f7ae6' },
-        { key: 'Kursus / Bengkel / Mesyuarat / Kerja Luar', short: 'Kursus / Luar', color: '#38bdf8' },
+        { key: 'Cuti Rehat / Cuti Kecemasan / Cuti Sakit', short: 'Cuti', color: '#8f7ae6' },
+        { key: 'Kursus / Bengkel / Mesyuarat / Kerja Luar', short: 'Kursus/Luar', color: '#38bdf8' },
         { key: 'Hari Bekerja Hibrid (HBH)', short: 'HBH', color: '#fb7185' },
         { key: 'Lain-Lain', short: 'Lain-Lain', color: '#84cc16' }
       ];
-
-      const katSorted = kategoriList
-        .map(k => ({
-          ...k,
-          count: bulanRecords.filter(r => String(r.kategori || '').trim() === k.key).length
-        }))
-        .sort((a, b) => b.count - a.count || a.short.localeCompare(b.short, 'ms'));
-
       const stafMap = new Map();
-      filteredByKat.forEach(r => {
+      filtered.forEach(r => {
         const nama = String(r.namaKakitangan || r.namaStaf || '').trim() || 'Tanpa Nama';
-        const key = nama.toLowerCase();
-        if (!stafMap.has(key)) stafMap.set(key, { nama, count: 0 });
-        stafMap.get(key).count += 1;
+        stafMap.set(nama.toLowerCase(), { nama, count: (stafMap.get(nama.toLowerCase())?.count || 0) + 1 });
       });
-
-      const stafSorted = Array.from(stafMap.values()).sort((a, b) => {
-        if (b.count !== a.count) return b.count - a.count;
-        return a.nama.localeCompare(b.nama, 'ms');
-      });
+      const stafSorted = Array.from(stafMap.values()).sort((a, b) => b.count - a.count || a.nama.localeCompare(b.nama, 'ms'));
 
       const bars = katDipilih === 'SEMUA'
-        ? katSorted.map(k => ({ label: k.short, fullLabel: k.key, count: k.count, color: k.color }))
-        : stafSorted.slice(0, 8).map(s => ({ label: s.nama, fullLabel: s.nama, count: s.count, color: '#151916' }));
+        ? kategoriList.map(k => ({ label: k.short, count: bulanRecords.filter(r => r.kategori === k.key).length, color: k.color }))
+        : stafSorted.slice(0, 8).map(s => ({ label: s.nama, count: s.count, color: '#151916' }));
 
       const maxVal = Math.max(1, ...bars.map(b => b.count));
       const chartWidth = Math.max(460, bars.length * 86 + 60);
-      const chartHeight = 190;
       const baseY = 148;
-      const topPad = 24;
-      const usableH = baseY - topPad;
-
       const svgBars = bars.map((b, idx) => {
         const slotW = (chartWidth - 60) / Math.max(1, bars.length);
         const barW = Math.min(46, Math.max(24, slotW * 0.52));
         const x = 30 + idx * slotW + (slotW - barW) / 2;
-        const h = b.count > 0 ? Math.max(8, Math.round((b.count / maxVal) * usableH)) : 0;
+        const h = b.count > 0 ? Math.max(8, Math.round((b.count / maxVal) * 124)) : 0;
         const y = baseY - h;
-        const shortLabel = b.label.length > 13 ? b.label.slice(0, 12) + '…' : b.label;
-        const centerX = x + barW / 2;
-
-        return `
-          <g>
-            <text x="${centerX}" y="${y - 6}" text-anchor="middle" font-size="11" font-weight="800" fill="#141815">${b.count}</text>
-            <rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="7" fill="${b.color}"></rect>
-            <text x="${centerX}" y="${baseY + 18}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#374151">${esc(shortLabel)}</text>
-          </g>
-        `;
+        const cx = x + barW / 2;
+        const lbl = b.label.length > 13 ? b.label.slice(0, 12) + '…' : b.label;
+        return `<g><text x="${cx}" y="${y - 6}" text-anchor="middle" font-size="11" font-weight="800" fill="#141815">${b.count}</text><rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="7" fill="${b.color}"></rect><text x="${cx}" y="${baseY + 18}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#374151">${esc(lbl)}</text></g>`;
       }).join('');
 
-      const tajukGraf = katDipilih === 'SEMUA'
-        ? `Graf Bulanan Mengikut Kategori — ${labelBulan}`
-        : `Graf Bulanan Mengikut Nama Kakitangan (${katDipilih}) — ${labelBulan}`;
+      boxEl.innerHTML = `<div class="graph-meta-row"><strong style="color:var(--text);">Graf Bulanan — ${esc(bulan ? formatBulanMelayu(bulan) : 'Semua Bulan')}</strong><span>Jumlah: ${filtered.length} rekod</span></div><svg viewBox="0 0 ${chartWidth} 190" width="100%" height="190" style="display:block;"><line x1="24" y1="${baseY}" x2="${chartWidth - 20}" y2="${baseY}" stroke="#dbe2d5" stroke-width="1.5" />${svgBars}</svg>`;
 
-      const infoStaf = stafDipilih === 'SEMUA' ? 'Semua kakitangan' : stafDipilih;
-
-      boxEl.innerHTML = `
-        <div class="graph-meta-row">
-          <strong style="color:var(--text);">${esc(tajukGraf)}</strong>
-          <span>Kakitangan: ${esc(infoStaf)} · Jumlah: ${filteredByKat.length} rekod</span>
-        </div>
-        <svg viewBox="0 0 ${chartWidth} ${chartHeight}" width="100%" height="${chartHeight}" style="min-width:${Math.min(chartWidth, 420)}px; display:block;">
-          <line x1="24" y1="${baseY}" x2="${chartWidth - 20}" y2="${baseY}" stroke="#dbe2d5" stroke-width="1.5" />
-          ${svgBars}
-        </svg>
-      `;
-
-      if (stafSorted.length === 0) {
-        staffBoxEl.innerHTML = `<div class="empty-msg" style="padding:12px 6px;">Tiada rekod kakitangan untuk saringan bulan/kategori ini.</div>`;
+      if (!stafSorted.length) {
+        staffBoxEl.innerHTML = '<div class="empty-msg" style="padding:12px 6px;">Tiada rekod kakitangan untuk saringan ini.</div>';
       } else {
         const maxStaf = Math.max(1, stafSorted[0].count);
-        staffBoxEl.innerHTML = `
-          <div class="ck-summary-head" style="margin-bottom:10px;">
-            <h4 class="ck-summary-title">Susunan Nama Kakitangan (Tertinggi ke Terendah)</h4>
-            <span class="ck-summary-meta">${stafSorted.length} kakitangan</span>
-          </div>
-          <div class="ck-freq-grid">
-            ${stafSorted.map(s => {
-              const pct = Math.round((s.count / maxStaf) * 100);
-              return `
-                <div class="ck-freq-card">
-                  <div class="ck-freq-top">
-                    <span class="ck-freq-name">${esc(s.nama)}</span>
-                    <span class="ck-freq-badge">${s.count} rekod</span>
-                  </div>
-                  <div class="bar-track">
-                    <div class="bar-fill" style="width:${pct}%;"></div>
-                  </div>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        `;
+        staffBoxEl.innerHTML = `<div class="ck-freq-grid">${stafSorted.map(s => `<div class="ck-freq-card"><div class="ck-freq-top"><span class="ck-freq-name">${esc(s.nama)}</span><span class="ck-freq-badge">${s.count} rekod</span></div><div class="bar-track"><div class="bar-fill" style="width:${Math.round((s.count / maxStaf) * 100)}%;"></div></div></div>`).join('')}</div>`;
       }
     }
 
     function kemaskiniInfoCutiPanjang() {
       const jenis = document.getElementById('jenisCutiSelect').value;
-      const nota = document.getElementById('notaCutiPanjang');
       const cb = document.getElementById('lebihSatuHariCb');
-      const isLong = isCutiPanjangJenis(jenis);
-      if (isLong && cb) cb.checked = true;
+      if (isCutiPanjangJenis(jenis) && cb) cb.checked = true;
       kemaskiniPanduanTempoh();
     }
 
@@ -2743,518 +1540,219 @@
       const wrapJenisCuti = document.getElementById('wrapJenisCuti');
       const wrapCatatan = document.getElementById('wrapCatatan');
       const labelCatatan = document.getElementById('labelCatatanInput');
-      const jenisCutiSelect = document.getElementById('jenisCutiSelect');
-      const catatanInput = document.getElementById('catatanInput');
-
       if (kat === 'Cuti Rehat / Cuti Kecemasan / Cuti Sakit') {
         wrapJenisCuti.classList.remove('hidden');
         wrapCatatan.classList.add('hidden');
-        catatanInput.value = '';
+        document.getElementById('catatanInput').value = '';
       } else if (kat === 'Kursus / Bengkel / Mesyuarat / Kerja Luar' || kat === 'Lain-Lain') {
         wrapJenisCuti.classList.add('hidden');
         wrapCatatan.classList.remove('hidden');
-        jenisCutiSelect.value = '';
-        if (labelCatatan) {
-          labelCatatan.textContent = (kat === 'Lain-Lain' || kat === 'Kursus / Bengkel / Mesyuarat / Kerja Luar')
-            ? 'Catatan * (Wajib diisi)'
-            : 'Catatan';
-        }
+        document.getElementById('jenisCutiSelect').value = '';
+        if (labelCatatan) labelCatatan.textContent = 'Catatan * (Wajib diisi)';
       } else {
         wrapJenisCuti.classList.add('hidden');
         wrapCatatan.classList.add('hidden');
-        jenisCutiSelect.value = '';
-        catatanInput.value = '';
+        document.getElementById('jenisCutiSelect').value = '';
+        document.getElementById('catatanInput').value = '';
       }
-
-      if (kat === 'Kursus / Bengkel / Mesyuarat / Kerja Luar') {
-        document.getElementById('lebihSatuHariCb').checked = true;
-      }
+      if (kat === 'Kursus / Bengkel / Mesyuarat / Kerja Luar') document.getElementById('lebihSatuHariCb').checked = true;
       kemaskiniInfoCutiPanjang();
     }
 
     function selaraskanTarikhTamat() {
       const mula = document.getElementById('tarikhMulaInput').value;
       const tamatEl = document.getElementById('tarikhTamatInput');
-      if (!tamatEl.value || tamatEl.value < mula) {
-        tamatEl.value = mula;
-      }
+      if (!tamatEl.value || tamatEl.value < mula) tamatEl.value = mula;
       kemaskiniPanduanTempoh();
     }
 
     function kemaskiniPanduanTempoh() {
       const mula = document.getElementById('tarikhMulaInput').value;
       const tamatEl = document.getElementById('tarikhTamatInput');
-      const wrapTamat = document.getElementById('wrapTarikhTamat');
       const cb = document.getElementById('lebihSatuHariCb').checked;
       const box = document.getElementById('kotakTempohPanduan');
-      const jenis = document.getElementById('jenisCutiSelect').value;
-      const isLong = isCutiPanjangJenis(jenis);
-
-      if (wrapTamat) {
-        wrapTamat.classList.toggle('hidden', !cb);
-      }
-      if (!cb && mula && tamatEl) {
-        tamatEl.value = mula;
-      }
-
-      const tamat = tamatEl ? (tamatEl.value || mula) : mula;
-      if (!mula) return;
-      if (!cb) {
-        box.textContent = `Tempoh: 1 hari · ${formatDdMmYyyy(mula)}`;
-        return;
-      }
-      const d1 = new Date(mula + 'T00:00:00');
-      const d2 = new Date(tamat + 'T00:00:00');
-      const days = Math.round((d2 - d1) / (1000 * 60 * 60 * 24)) + 1;
-      if (days <= 0) {
-        box.textContent = 'Sila pastikan Tarikh tamat sama atau selepas Tarikh mula.';
-        return;
-      }
-      box.textContent = isLong
-        ? `Cuti Panjang (${days} hari kalendar) · ${formatDdMmYyyy(mula)} hingga ${formatDdMmYyyy(tamat)}`
-        : `Tempoh: ${days} hari · ${formatDdMmYyyy(mula)} hingga ${formatDdMmYyyy(tamat)}`;
+      document.getElementById('wrapTarikhTamat').classList.toggle('hidden', !cb);
+      if (!cb && mula) tamatEl.value = mula;
+      const tamat = tamatEl.value || mula;
+      if (!cb) { box.textContent = `Tempoh: 1 hari · ${formatDdMmYyyy(mula)}`; return; }
+      const days = Math.round((new Date(tamat + 'T00:00:00') - new Date(mula + 'T00:00:00')) / 86400000) + 1;
+      box.textContent = days > 0 ? `Tempoh: ${days} hari · ${formatDdMmYyyy(mula)} hingga ${formatDdMmYyyy(tamat)}` : 'Tarikh tamat mesti sama atau selepas tarikh mula.';
     }
 
     function renderSemuaRekod() {
       const q = String(document.getElementById('carianSemua').value || '').trim().toLowerCase();
       const kat = document.getElementById('tapisKategoriSemua').value;
-
-      const filtered = semuaRekod
-        .filter(r => {
-          const matchKat = kat === 'SEMUA' || r.kategori === kat;
-          const nama = (r.namaKakitangan || r.namaStaf || '').toLowerCase();
-          const tarikhNorm = normalizeRecordDate(r.tarikh).toLowerCase();
-          const tarikhDdMm = formatDdMmYyyy(r.tarikh).toLowerCase();
-          const catatanSelaras = selaraskanLabelJenisCuti(r.catatan).toLowerCase();
-          const matchQ = !q ||
-            nama.includes(q) ||
-            tarikhNorm.includes(q) ||
-            tarikhDdMm.includes(q) ||
-            String(r.catatan || '').toLowerCase().includes(q) ||
-            catatanSelaras.includes(q);
-          return matchKat && matchQ;
-        })
-        .slice()
-        .sort((a, b) => compareRecordDate(a, b, true));
-
-      const hadPaparan = (!q && kat === 'SEMUA') ? filtered.slice(0, 50) : filtered;
-      const infoHad = (!q && kat === 'SEMUA' && filtered.length > 50)
-        ? `<div class="ck-summary-meta" style="margin-bottom:10px;">Memaparkan 50 rekod teratas daripada ${filtered.length} rekod. Gunakan carian atau tapis kategori untuk melihat rekod lain.</div>`
-        : '';
-
-      document.getElementById('senaraiSemuaRekod').innerHTML = infoHad + renderStaffList(
-        hadPaparan,
-        'Tiada rekod ditemui.'
-      );
+      const filtered = semuaRekod.filter(r => {
+        if (kat !== 'SEMUA' && r.kategori !== kat) return false;
+        if (!q) return true;
+        return [r.namaKakitangan, r.namaStaf, r.tarikh, formatDdMmYyyy(r.tarikh), r.catatan, r.pengguna].some(v => String(v || '').toLowerCase().includes(q));
+      }).slice().sort((a, b) => compareRecordDate(a, b, true));
+      document.getElementById('senaraiSemuaRekod').innerHTML = renderStaffList(filtered.slice(0, 50), 'Tiada rekod ditemui.');
     }
 
     function isRekodCk(r) {
-      const kat = String(r.kategori || '').toUpperCase();
-      const cat = String(r.catatan || '').toUpperCase().trim();
-      return (
-        cat === 'CK' ||
-        /\bCK\b/.test(cat) ||
-        cat.includes('CK') ||
-        cat.includes('CUTI KECEMASAN') ||
-        (kat.includes('CUTI') && (cat.includes('CK') || cat.includes('KECEMASAN')))
-      );
+      const cat = String(r.catatan || '').toUpperCase();
+      return cat.includes('CK') || cat.includes('KECEMASAN');
     }
 
     function renderCkRekod() {
       const bulan = document.getElementById('bulanCkInput').value || '';
       const q = String(document.getElementById('carianCk').value || '').trim().toLowerCase();
-
-      const ckBulanList = semuaRekod.filter(r => {
-        if (!isRekodCk(r)) return false;
-        const tarikhNorm = normalizeRecordDate(r.tarikh);
-        if (bulan && !tarikhNorm.startsWith(bulan)) return false;
-        return true;
-      });
-
-      const kiraanMap = new Map();
+      const ckBulanList = semuaRekod.filter(r => isRekodCk(r) && (!bulan || normalizeRecordDate(r.tarikh).startsWith(bulan)));
+      const map = new Map();
       ckBulanList.forEach(r => {
         const nama = String(r.namaKakitangan || r.namaStaf || '').trim() || 'Tanpa Nama';
-        const key = nama.toLowerCase();
-        if (!kiraanMap.has(key)) {
-          kiraanMap.set(key, { nama, count: 0 });
-        }
-        kiraanMap.get(key).count += 1;
+        map.set(nama.toLowerCase(), { nama, count: (map.get(nama.toLowerCase())?.count || 0) + 1 });
       });
+      const ranking = Array.from(map.values()).sort((a, b) => b.count - a.count || a.nama.localeCompare(b.nama, 'ms'));
+      const maxCk = Math.max(1, ranking[0]?.count || 1);
+      document.getElementById('ringkasanCkBulanan').innerHTML = ranking.length
+        ? `<div class="ck-summary-head"><h4 class="ck-summary-title">Kekerapan Cuti Kecemasan — ${esc(bulan ? formatBulanMelayu(bulan) : 'Semua Bulan')}</h4><span class="ck-summary-meta">${ckBulanList.length} rekod</span></div><div class="ck-freq-grid">${ranking.map(s => `<div class="ck-freq-card"><div class="ck-freq-top"><span class="ck-freq-name">${esc(s.nama)}</span><span class="ck-freq-badge">${s.count} kali</span></div><div class="bar-track"><div class="bar-fill" style="width:${Math.round((s.count / maxCk) * 100)}%;"></div></div></div>`).join('')}</div>`
+        : '<div class="empty-msg" style="padding:6px;">Tiada rekod Cuti Kecemasan pada bulan ini.</div>';
 
-      const rankingStaf = Array.from(kiraanMap.values()).sort((a, b) => {
-        if (b.count !== a.count) return b.count - a.count;
-        return a.nama.localeCompare(b.nama, 'ms');
-      });
-
-      const labelBulan = bulan ? formatBulanMelayu(bulan) : 'Semua Bulan';
-      const ringkasanEl = document.getElementById('ringkasanCkBulanan');
-
-      if (rankingStaf.length === 0) {
-        ringkasanEl.innerHTML = `
-          <div class="ck-summary-head" style="margin-bottom:0;">
-            <h4 class="ck-summary-title">Kekerapan Cuti Kecemasan — ${esc(labelBulan)}</h4>
-            <span class="ck-summary-meta">0 rekod Cuti Kecemasan</span>
-          </div>
-          <div style="font-size:0.82rem; color:var(--muted); margin-top:6px;">Tiada kakitangan mengambil Cuti Kecemasan pada bulan ini.</div>
-        `;
-      } else {
-        const maxCk = Math.max(1, rankingStaf[0].count);
-        const cardsHtml = rankingStaf.map(staf => {
-          const pct = Math.round((staf.count / maxCk) * 100);
-          return `
-            <div class="ck-freq-card">
-              <div class="ck-freq-top">
-                <span class="ck-freq-name">${esc(staf.nama)}</span>
-                <span class="ck-freq-badge">${staf.count} kali</span>
-              </div>
-              <div class="bar-track">
-                <div class="bar-fill" style="width:${pct}%;"></div>
-              </div>
-            </div>
-          `;
-        }).join('');
-
-        ringkasanEl.innerHTML = `
-          <div class="ck-summary-head">
-            <h4 class="ck-summary-title">Kekerapan Cuti Kecemasan — ${esc(labelBulan)}</h4>
-            <span class="ck-summary-meta">${rankingStaf.length} kakitangan · ${ckBulanList.length} rekod Cuti Kecemasan</span>
-          </div>
-          <div class="ck-freq-grid">${cardsHtml}</div>
-        `;
-      }
-
-      const filtered = ckBulanList
-        .filter(r => {
-          if (!q) return true;
-          const nama = (r.namaKakitangan || r.namaStaf || '').toLowerCase();
-          const tarikhNorm = normalizeRecordDate(r.tarikh).toLowerCase();
-          const tarikhDdMm = formatDdMmYyyy(r.tarikh).toLowerCase();
-          const catatanSelaras = selaraskanLabelJenisCuti(r.catatan).toLowerCase();
-          return nama.includes(q) ||
-            tarikhNorm.includes(q) ||
-            tarikhDdMm.includes(q) ||
-            String(r.catatan || '').toLowerCase().includes(q) ||
-            catatanSelaras.includes(q);
-        })
-        .slice()
-        .sort((a, b) => compareRecordDate(a, b, true));
-
-      document.getElementById('senaraiCkRekod').innerHTML = renderStaffList(
-        filtered,
-        `Tiada rekod Cuti Kecemasan ditemui untuk ${labelBulan}.`
-      );
-    }
-
-    function bacaCacheAwal() {
-      try {
-        const rawRekod = localStorage.getItem(CACHE_REKOD_KEY);
-        const rawStaf = localStorage.getItem(CACHE_STAF_KEY);
-        const rawPanjang = localStorage.getItem(CACHE_PANJANG_KEY);
-        if (rawStaf) {
-          const parsedStaf = JSON.parse(rawStaf);
-          if (Array.isArray(parsedStaf) && parsedStaf.length) {
-            senaraiKakitangan = parsedStaf;
-            renderStaffDropdown(senaraiKakitangan);
-          }
-        }
-        if (rawPanjang) {
-          const parsedPanjang = JSON.parse(rawPanjang);
-          if (Array.isArray(parsedPanjang)) {
-            senaraiCutiPanjang = parsedPanjang;
-          }
-        }
-        if (rawRekod) {
-          const parsedRekod = JSON.parse(rawRekod);
-          if (Array.isArray(parsedRekod) && parsedRekod.length) {
-            semuaRekod = parsedRekod;
-            renderTabAktif(tabSemasa);
-          }
-        }
-      } catch (_) {}
-    }
-
-    function simpanCacheData(rekod, staf, panjang) {
-      try {
-        localStorage.setItem(CACHE_REKOD_KEY, JSON.stringify(rekod || []));
-        if (Array.isArray(staf)) {
-          localStorage.setItem(CACHE_STAF_KEY, JSON.stringify(staf));
-        }
-        if (Array.isArray(panjang)) {
-          localStorage.setItem(CACHE_PANJANG_KEY, JSON.stringify(panjang));
-        }
-      } catch (_) {}
+      const filtered = ckBulanList.filter(r => !q || [r.namaKakitangan, r.catatan, r.pengguna].some(v => String(v || '').toLowerCase().includes(q))).sort((a, b) => compareRecordDate(a, b, true));
+      document.getElementById('senaraiCkRekod').innerHTML = renderStaffList(filtered, 'Tiada rekod Cuti Kecemasan ditemui.');
     }
 
     async function muatSemulaData() {
+      if (!authSession || !authSession.emailOrId) return;
       try {
-        const res = await fetch(`${API_URL}?action=getRecords`);
+        const res = await fetch(`${API_URL}?action=getRecords&user=${encodeURIComponent(authSession.emailOrId)}`);
         const json = await res.json();
-        if (!json.ok) throw new Error(json.error || 'Gagal memuatkan data');
+        if (!json.ok) {
+          if (json.code === 'FORBIDDEN') { logoutSession(); return; }
+          throw new Error(json.error || 'Gagal memuatkan data');
+        }
+        if (json.auth) {
+          authSession = json.auth;
+          sessionStorage.setItem(SESSION_AUTH_KEY, JSON.stringify(authSession));
+          applyRolePermissions();
+        }
         semuaRekod = Array.isArray(json.data) ? json.data : [];
-        if (Array.isArray(json.longLeaves)) {
-          senaraiCutiPanjang = json.longLeaves;
-        }
-        if (Array.isArray(json.staff)) {
-          senaraiKakitangan = json.staff;
-          renderStaffDropdown(senaraiKakitangan);
-        } else {
-          await muatSenaraiKakitangan();
-        }
-        simpanCacheData(semuaRekod, senaraiKakitangan, senaraiCutiPanjang);
+        if (Array.isArray(json.longLeaves)) senaraiCutiPanjang = json.longLeaves;
+        if (Array.isArray(json.staff)) renderStaffDropdown(json.staff);
+        localStorage.setItem(CACHE_REKOD_KEY, JSON.stringify(semuaRekod));
+        localStorage.setItem(CACHE_PANJANG_KEY, JSON.stringify(senaraiCutiPanjang));
+        localStorage.setItem(CACHE_STAF_KEY, JSON.stringify(senaraiKakitangan));
         renderTabAktif(tabSemasa);
       } catch (err) {
-        const msg = 'Ralat memuatkan data: ' + (err && err.message ? err.message : err);
-        if (!semuaRekod || semuaRekod.length === 0) {
-          document.getElementById('senaraiHariIniDash').innerHTML = `<div class="empty-msg">${esc(msg)}</div>`;
-        }
+        document.getElementById('senaraiHariIniDash').innerHTML = `<div class="empty-msg">${esc(err.message || err)}</div>`;
       }
-    }
-
-    async function muatSenaraiKakitangan() {
-      try {
-        const res = await fetch(`${API_URL}?action=getStaff`);
-        const json = await res.json();
-        if (json.ok && Array.isArray(json.data)) {
-          senaraiKakitangan = json.data;
-          renderStaffDropdown(senaraiKakitangan);
-          simpanCacheData(semuaRekod, senaraiKakitangan, senaraiCutiPanjang);
-        }
-      } catch (_) {}
     }
 
     async function simpanRekodBaru() {
-      if (sedangMenyimpan) return;
-
+      if (sedangMenyimpan || !window.__bytesAttendCanWrite) return;
       const mula = document.getElementById('tarikhMulaInput').value;
       const lebihSatu = document.getElementById('lebihSatuHariCb').checked;
       const tamat = lebihSatu ? (document.getElementById('tarikhTamatInput').value || mula) : mula;
-      const inputEl = document.getElementById('namaKakitanganInput');
-      const hiddenEl = document.getElementById('namaKakitanganSelect');
-      const teksInput = (inputEl ? inputEl.value : '').trim();
-      const sahDipilih = (hiddenEl && hiddenEl.value ? hiddenEl.value : namaStafDipilihSah).trim();
-      const namaKakitangan = sahDipilih && teksInput.toLowerCase() === sahDipilih.toLowerCase() ? sahDipilih : '';
+      const namaKakitangan = (document.getElementById('namaKakitanganSelect').value || namaStafDipilihSah || '').trim();
       const kategori = document.getElementById('kategoriInput').value.trim();
       const jenisCuti = selaraskanLabelJenisCuti(document.getElementById('jenisCutiSelect').value.trim());
       const catatan = document.getElementById('catatanInput').value.trim();
-      const masaHantar = formatMasaHantarSemasa();
       const statusEl = document.getElementById('statusSimpan');
       const btnSimpan = document.getElementById('btnSimpanRekod');
 
-      if (!namaKakitangan) {
-        if (inputEl && teksInput) {
-          inputEl.value = '';
-          tapisDropdownStaf(true);
-        }
-        statusEl.textContent = 'Ralat: Sila klik/pilih nama kakitangan daripada senarai dropdown.';
-        return;
-      }
-      if (!kategori) {
-        statusEl.textContent = 'Ralat: Sila pilih kategori.';
-        return;
-      }
-      if (kategori === 'Cuti Rehat / Cuti Kecemasan / Cuti Sakit' && !jenisCuti) {
-        statusEl.textContent = 'Ralat: Sila pilih jenis cuti.';
-        return;
-      }
-      if (kategori === 'Kursus / Bengkel / Mesyuarat / Kerja Luar' && !catatan) {
-        statusEl.textContent = 'Ralat: Sila isi catatan bagi kategori Kursus / Bengkel / Mesyuarat / Kerja Luar.';
-        return;
-      }
-      if (kategori === 'Lain-Lain' && !catatan) {
-        statusEl.textContent = 'Ralat: Sila isi catatan bagi kategori Lain-Lain.';
-        return;
-      }
-
-      const payload = {
-        tarikhMula: mula,
-        tarikhTamat: tamat,
-        namaKakitangan: namaKakitangan,
-        kategori: kategori,
-        jenisCuti: jenisCuti,
-        catatan: catatan,
-        masaHantar: masaHantar
-      };
+      if (!namaKakitangan) { statusEl.textContent = 'Ralat: Sila pilih nama kakitangan daripada senarai.'; return; }
+      if (kategori === 'Cuti Rehat / Cuti Kecemasan / Cuti Sakit' && !jenisCuti) { statusEl.textContent = 'Ralat: Sila pilih jenis cuti.'; return; }
+      if ((kategori === 'Kursus / Bengkel / Mesyuarat / Kerja Luar' || kategori === 'Lain-Lain') && !catatan) { statusEl.textContent = 'Ralat: Sila isi catatan.'; return; }
 
       sedangMenyimpan = true;
-      if (btnSimpan) {
-        btnSimpan.disabled = true;
-        btnSimpan.textContent = 'Menyimpan...';
-      }
-      statusEl.textContent = 'Menyimpan rekod...';
+      btnSimpan.disabled = true;
+      btnSimpan.textContent = 'Menyimpan...';
 
       try {
         const res = await fetch(API_URL, {
           method: 'POST',
-          body: JSON.stringify({ action: 'saveRecord', payload: payload })
+          body: JSON.stringify({
+            action: 'saveRecord',
+            actor: authSession && authSession.emailOrId,
+            payload: { tarikhMula: mula, tarikhTamat: tamat, namaKakitangan, kategori, jenisCuti, catatan, masaHantar: formatMasaHantarSemasa() }
+          })
         });
         const json = await res.json();
-        if (!json.ok) throw new Error(json.error || 'Gagal menyimpan rekod');
+        if (!json.ok) throw new Error(json.error || 'Gagal menyimpan rekod.');
 
-        const isLong = Boolean(json.result && json.result.cutiPanjang);
-        const hari = json.result && json.result.jumlahHari ? json.result.jumlahHari : 1;
-        const diganti = json.result && json.result.rekodDiganti ? json.result.rekodDiganti : 0;
-        const infoGanti = diganti > 0 ? ` (${diganti} rekod lama pada hari sama digantikan)` : '';
+        statusEl.textContent = json.result && json.result.cutiPanjang
+          ? `Berjaya menyimpan ${jenisCuti} ke tab Cuti_Panjang!`
+          : 'Rekod berjaya disimpan ke Google Sheets!';
 
-        if (isLong) {
-          statusEl.textContent = `Berjaya menyimpan ${jenisCuti} ke tab Cuti_Panjang!${infoGanti}`;
-        } else {
-          statusEl.textContent = hari > 1
-            ? `Berjaya menyimpan ${hari} hari rekod ke Google Sheets!${infoGanti}`
-            : `Rekod berjaya disimpan ke Google Sheets!${infoGanti}`;
-        }
-
-        namaStafDipilihSah = '';
-        document.getElementById('namaKakitanganSelect').value = '';
-        document.getElementById('namaKakitanganInput').value = '';
+        bersihkanPilihanStaf();
         document.getElementById('jenisCutiSelect').value = '';
         document.getElementById('catatanInput').value = '';
         document.getElementById('lebihSatuHariCb').checked = false;
         kemaskiniMedanKategori();
-        kemaskiniPanduanTempoh();
         await muatSemulaData();
       } catch (err) {
-        statusEl.textContent = 'Ralat: ' + (err && err.message ? err.message : err);
+        statusEl.textContent = 'Ralat: ' + (err.message || err);
       } finally {
         sedangMenyimpan = false;
-        if (btnSimpan) {
-          btnSimpan.disabled = false;
-          btnSimpan.textContent = 'Simpan rekod';
-        }
+        btnSimpan.disabled = false;
+        btnSimpan.textContent = 'Simpan rekod';
       }
     }
 
     function janaTeksLaporanDariRekod(tarikhStr) {
       const targetIso = normalizeRecordDate(tarikhStr) || todayYyyyMmDd();
-      const formattedDate = formatDdMmYyyy(targetIso);
       const all = getRecordsForDateMerged(targetIso);
-
-      const cutiList = all.filter(r => r.kategori === 'Cuti Rehat / Cuti Kecemasan / Cuti Sakit');
-      const luarList = all.filter(r => r.kategori === 'Kursus / Bengkel / Mesyuarat / Kerja Luar');
-      const hbhList = all.filter(r => r.kategori === 'Hari Bekerja Hibrid (HBH)');
-      const lainList = all.filter(r => r.kategori === 'Lain-Lain');
-
-      const formatItem = (x, idx) => {
-        const nama = x.namaKakitangan || x.namaStaf || '-';
-        const cat = selaraskanLabelJenisCuti(x.catatan);
-        return `${idx + 1}. ${nama}${cat ? ' — ' + cat : ''}`;
-      };
-
-      const lines = [
-        'BytesAttend — JPPH Melaka',
-        `Laporan Keberadaan Harian (${formattedDate})`,
-        '',
-        `1. Cuti Rehat / Cuti Kecemasan / Cuti Sakit (${cutiList.length}):`,
-        ...(cutiList.length ? cutiList.map(formatItem) : ['- Tiada']),
-        '',
-        `2. Kursus / Bengkel / Mesyuarat / Kerja Luar (${luarList.length}):`,
-        ...(luarList.length ? luarList.map(formatItem) : ['- Tiada']),
-        '',
-        `3. Hari Bekerja Hibrid (HBH) (${hbhList.length}):`,
-        ...(hbhList.length ? hbhList.map(formatItem) : ['- Tiada']),
-        '',
-        `4. Lain-Lain (${lainList.length}):`,
-        ...(lainList.length ? lainList.map(formatItem) : ['- Tiada'])
+      const groups = [
+        ['1. Cuti Rehat / Cuti Kecemasan / Cuti Sakit', all.filter(r => r.kategori === 'Cuti Rehat / Cuti Kecemasan / Cuti Sakit')],
+        ['2. Kursus / Bengkel / Mesyuarat / Kerja Luar', all.filter(r => r.kategori === 'Kursus / Bengkel / Mesyuarat / Kerja Luar')],
+        ['3. Hari Bekerja Hibrid (HBH)', all.filter(r => r.kategori === 'Hari Bekerja Hibrid (HBH)')],
+        ['4. Lain-Lain', all.filter(r => r.kategori === 'Lain-Lain')]
       ];
-
-      return tukarFormatLaporanKeDdMmYyyy(lines.join('\n'));
+      const lines = ['BytesAttend — JPPH Melaka', `Laporan Keberadaan Harian (${formatDdMmYyyy(targetIso)})`, ''];
+      groups.forEach(([title, list]) => {
+        lines.push(`${title} (${list.length}):`);
+        lines.push(...(list.length ? list.map((x, i) => `${i + 1}. ${x.namaKakitangan}${x.catatan ? ' — ' + selaraskanLabelJenisCuti(x.catatan) : ''}`) : ['- Tiada']));
+        lines.push('');
+      });
+      return tukarFormatLaporanKeDdMmYyyy(lines.join('\n').trim());
     }
 
     function muatLaporanHarian() {
-      const tarikh = document.getElementById('tarikhLaporanInput').value || todayYyyyMmDd();
-      const pre = document.getElementById('teksLaporanPre');
-      pre.textContent = janaTeksLaporanDariRekod(tarikh);
+      document.getElementById('teksLaporanPre').textContent = janaTeksLaporanDariRekod(document.getElementById('tarikhLaporanInput').value);
     }
 
     function salinLaporanWhatsapp() {
       const teks = document.getElementById('teksLaporanPre').textContent;
-      const statusEl = document.getElementById('statusSalin');
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(teks).then(() => {
-          statusEl.textContent = 'Laporan disalin untuk WhatsApp!';
+          document.getElementById('statusSalin').textContent = 'Laporan disalin untuk WhatsApp!';
         });
       }
     }
 
-    const PdfA4Controller = (() => {
-      const OVERLAY_ID = 'bytesAttendPdfOverlay';
-      let stateAktif = false;
-
-      function tutup(dariPopstate = false) {
-        const el = document.getElementById(OVERLAY_ID);
-        if (el) el.remove();
-
-        if (stateAktif) {
-          stateAktif = false;
-          if (!dariPopstate && window.history.state && window.history.state.bytesAttendPdf) {
-            window.history.back();
-          }
-        }
-      }
-
-      function cetak() {
-        window.print();
-      }
-
-      function buka() {
-        const tarikhIso = document.getElementById('tarikhLaporanInput').value || todayYyyyMmDd();
-        const tarikhPapar = formatDdMmYyyy(tarikhIso);
-        const teksLaporan = document.getElementById('teksLaporanPre').textContent || '';
-        const statusEl = document.getElementById('statusSalin');
-
-        tutup(false);
-
-        const overlay = document.createElement('div');
-        overlay.id = OVERLAY_ID;
-        overlay.className = 'pdf-overlay-backdrop';
-        overlay.innerHTML = `
-          <div class="pdf-overlay-bar">
-            <button type="button" class="btn-outline" onclick="PdfA4Controller.tutup(false)">← Kembali ke App</button>
-            <button type="button" class="btn-dark" style="width:auto; padding:8px 14px;" onclick="PdfA4Controller.cetak()">Cetak / Simpan PDF</button>
-          </div>
-
-          <article class="pdf-a4-sheet">
-            <div>
-              <header class="pdf-a4-head">
-                <div>
-                  <div class="pdf-a4-title">BytesAttend — JPPH Melaka</div>
-                  <div class="pdf-a4-sub">Laporan Rasmi Keberadaan Kakitangan</div>
-                </div>
-                <div class="pdf-a4-tag">A4 · ${esc(tarikhPapar)}</div>
-              </header>
-              <pre class="pdf-a4-body">${esc(teksLaporan)}</pre>
-            </div>
-            <footer class="pdf-a4-foot">
-              <span>Dijana melalui BytesAttend</span>
-              <span>Tarikh: ${esc(tarikhPapar)}</span>
-            </footer>
-          </article>
-        `;
-
-        document.body.appendChild(overlay);
-        window.history.pushState({ bytesAttendPdf: true }, '');
-        stateAktif = true;
-        if (statusEl) {
-          statusEl.textContent = 'Paparan A4 dibuka — tekan Back atau Kembali ke App untuk tutup.';
-        }
-      }
-
-      window.addEventListener('popstate', () => {
-        if (stateAktif) {
-          tutup(true);
-        }
-      });
-
-      return { buka, tutup, cetak };
-    })();
-
     function bukaPaparanPdfA4() {
-      PdfA4Controller.buka();
+      const tarikhPapar = formatDdMmYyyy(document.getElementById('tarikhLaporanInput').value || todayYyyyMmDd());
+      const teksLaporan = document.getElementById('teksLaporanPre').textContent || '';
+      const old = document.getElementById('bytesAttendPdfOverlay');
+      if (old) old.remove();
+      const overlay = document.createElement('div');
+      overlay.id = 'bytesAttendPdfOverlay';
+      overlay.className = 'pdf-overlay-backdrop';
+      overlay.innerHTML = `<div class="pdf-overlay-bar"><button type="button" class="btn-outline" onclick="document.getElementById('bytesAttendPdfOverlay').remove()">← Kembali ke App</button><button type="button" class="btn-dark" style="width:auto; padding:8px 14px;" onclick="window.print()">Cetak / Simpan PDF</button></div><article class="pdf-a4-sheet"><header class="pdf-a4-head"><div><div class="pdf-a4-title">BytesAttend — JPPH Melaka</div><div class="pdf-a4-sub">Laporan Rasmi Keberadaan Kakitangan</div></div><div class="pdf-a4-tag">A4 · ${esc(tarikhPapar)}</div></header><pre class="pdf-a4-body">${esc(teksLaporan)}</pre><footer class="pdf-a4-foot"><span>Dijana melalui BytesAttend</span><span>Tarikh: ${esc(tarikhPapar)}</span></footer></article>`;
+      document.body.appendChild(overlay);
     }
 
     kemaskiniMedanKategori();
     kemaskiniPanduanTempoh();
-    bacaCacheAwal();
-    muatSemulaData();
+
+    try {
+      const savedSession = sessionStorage.getItem(SESSION_AUTH_KEY);
+      if (savedSession) {
+        authSession = JSON.parse(savedSession);
+        if (authSession && authSession.emailOrId) {
+          showAppShell();
+          const cachedStaf = JSON.parse(localStorage.getItem(CACHE_STAF_KEY) || '[]');
+          const cachedPanjang = JSON.parse(localStorage.getItem(CACHE_PANJANG_KEY) || '[]');
+          const cachedRekod = JSON.parse(localStorage.getItem(CACHE_REKOD_KEY) || '[]');
+          if (cachedStaf.length) renderStaffDropdown(cachedStaf);
+          if (cachedPanjang.length) senaraiCutiPanjang = cachedPanjang;
+          if (cachedRekod.length) { semuaRekod = cachedRekod; renderTabAktif(tabSemasa); }
+          muatSemulaData();
+        }
+      }
+    } catch (_) {}
   </script>
 </body>
 </html>
