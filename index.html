@@ -495,23 +495,86 @@
     .panel-sub { font-size: 0.8rem; color: var(--muted); margin-bottom: 14px; }
     .link-btn { border: none; background: transparent; color: var(--text); font-size: 0.8rem; font-weight: 700; cursor: pointer; }
 
-    .staff-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 12px;
-      border: 1px solid #eef0ed;
-      border-radius: 14px;
-      margin-bottom: 10px;
-      background: #ffffff;
-    }
+.staff-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #eef0ed;
+  border-radius: 14px;
+  margin-bottom: 10px;
+  background: #ffffff;
+}
 
-    .staff-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
-    .avatar-circle { width: 34px; height: 34px; border-radius: 999px; background: #f1f5f9; color: #334155; font-weight: 700; font-size: 0.8rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .staff-name-txt { font-weight: 700; font-size: 0.9rem; }
-    .staff-sub-txt { font-size: 0.77rem; color: var(--muted); word-break: break-word; }
-    .cat-pill { font-size: 0.69rem; font-weight: 700; padding: 5px 9px; border-radius: 999px; background: #eef2ff; color: #4338ca; white-space: nowrap; }
+.staff-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  flex: 1;
+}
+
+.staff-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.staff-name-txt {
+  font-weight: 700;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.staff-sub-txt {
+  font-size: 0.77rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cat-pill {
+  font-size: 0.69rem;
+  font-weight: 700;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #4338ca;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .staff-row {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .staff-left {
+    width: 100%;
+    flex: none;
+  }
+
+  .staff-name-txt {
+    font-size: 0.84rem;
+  }
+
+  .staff-sub-txt {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .cat-pill {
+    margin-left: 45px;
+    max-width: calc(100% - 45px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
     .long-pill { background: #fef3c7; color: #92400e; }
 
     .long-leave-card {
@@ -1027,7 +1090,7 @@
   </div>
 
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbw_yDsItshfH4oviW4mZ9ICzrQyeWRfvrKNtgAfucYfqyRryEGkFHKwwa-SGs8bheaRZA/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzA5ReUvUuEBoQqJUAPJogJn4udo3r36_vGhMgmvI__-1mU-brwx6sgbeKQvsjdvdAs6g/exec';
     const GOOGLE_CLIENT_ID = '610585720331-vs1f9md4hnhfp44sqadondcbrfk5ml2k.apps.googleusercontent.com';
     const SESSION_TOKEN_KEY = 'bytesAttend_session_token_v1';
     const SESSION_AUTH_KEY = 'bytesAttend_auth_session_v1';
@@ -1495,7 +1558,7 @@
       if (prev) sel.value = prev;
     }
 
-    function renderStaffList(list, emptyText) {
+function renderStaffList(list, emptyText) {
       if (!list || !list.length) return `<div class="empty-msg">${esc(emptyText)}</div>`;
       return list.map(item => {
         const nama = item.namaKakitangan || item.namaStaf || '-';
@@ -1505,7 +1568,7 @@
         const sub = `${tarikhPapar}${catatanPapar ? ' · ' + catatanPapar : ''}${audit}`;
         const badgeClass = item.cutiPanjang ? 'cat-pill long-pill' : 'cat-pill';
         const badgeLabel = item.cutiPanjang ? 'Cuti Panjang' : (item.kategori || 'Lain-Lain');
-        return `<div class="staff-row"><div class="staff-left"><div class="avatar-circle">${esc(getInitials(nama))}</div><div><div class="staff-name-txt">${esc(nama)}</div><div class="staff-sub-txt">${esc(sub)}</div></div></div><span class="${badgeClass}">${esc(badgeLabel)}</span></div>`;
+        return `<div class="staff-row"><div class="staff-left"><div class="avatar-circle">${esc(getInitials(nama))}</div><div class="staff-meta"><div class="staff-name-txt" title="${esc(nama)}">${esc(nama)}</div><div class="staff-sub-txt" title="${esc(sub)}">${esc(sub)}</div></div></div><span class="${badgeClass}" title="${esc(badgeLabel)}">${esc(badgeLabel)}</span></div>`;
       }).join('');
     }
 
