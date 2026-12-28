@@ -673,6 +673,36 @@
       white-space: nowrap;
     }
 
+    .long-pill {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .long-note-banner {
+      background: #fef9c3;
+      border: 1px solid #fde047;
+      color: #713f12;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .long-leave-card {
+      border: 1px solid #e7ebe5;
+      background: #f8faf5;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     .bar-item {
       margin-bottom: 14px;
     }
@@ -1474,7 +1504,7 @@
                 <h3 class="panel-title">Siapa tiada hari ini?</h3>
                 <button class="link-btn" onclick="selectPage('rekod')">Lihat semua →</button>
               </div>
-              <div class="panel-sub">Rekod kakitangan berdasarkan tarikh yang dipilih.</div>
+              <div class="panel-sub">Rekod kakitangan berdasarkan tarikh yang dipilih (termasuk Cuti Panjang aktif).</div>
               <div id="senaraiHariIniDash">Memuatkan rekod...</div>
             </div>
 
@@ -1518,13 +1548,20 @@
 
               <div id="wrapJenisCuti" class="hidden">
                 <label for="jenisCutiSelect">Jenis Cuti</label>
-                <select id="jenisCutiSelect">
+                <select id="jenisCutiSelect" onchange="kemaskiniInfoCutiPanjang()">
                   <option value="">-- Pilih Jenis Cuti --</option>
                   <option value="Cuti Kecemasan">Cuti Kecemasan</option>
                   <option value="Cuti Rehat">Cuti Rehat</option>
                   <option value="Cuti Sakit">Cuti Sakit</option>
+                  <option value="Cuti Kuarantin">Cuti Kuarantin</option>
+                  <option value="Cuti Bersalin">Cuti Bersalin</option>
+                  <option value="Cuti Tanpa Gaji">Cuti Tanpa Gaji</option>
                   <option value="Cuti Tanpa Rekod Kelompok">Cuti Tanpa Rekod Kelompok</option>
                 </select>
+              </div>
+
+              <div id="notaCutiPanjang" class="long-note-banner hidden">
+                Cuti Bersalin / Cuti Tanpa Gaji disimpan sebagai <strong>1 rekod tempoh</strong> di tab <strong>Cuti_Panjang</strong>, tetapi tetap keluar dalam Dashboard &amp; Laporan Harian sepanjang tempoh aktif.
               </div>
 
               <div id="wrapCatatan" class="hidden">
@@ -1576,7 +1613,7 @@
                 <div class="step-num">03</div>
                 <div>
                   <div style="font-weight:700; font-size:0.86rem;">Simpan rekod</div>
-                  <div style="font-size:0.78rem; color:#9ca3af;">Data dihantar terus ke tab Rekod_Cuti (1 nama = 1 rekod/hari).</div>
+                  <div style="font-size:0.78rem; color:#9ca3af;">Rekod harian ke Rekod_Cuti; Bersalin &amp; CTG ke Cuti_Panjang.</div>
                 </div>
               </div>
 
@@ -1587,8 +1624,17 @@
 
         <section id="pageRekod" class="hidden">
           <div class="panel-card">
+            <div class="panel-header">
+              <h3 class="panel-title">Cuti Panjang (Cuti Bersalin &amp; Cuti Tanpa Gaji)</h3>
+              <span class="cat-pill long-pill" id="badgeJumlahCutiPanjang">0 rekod</span>
+            </div>
+            <div class="panel-sub">Rekod tempoh berasingan di tab Cuti_Panjang (auto-sort ikut Tarikh_Mula terkini).</div>
+            <div id="senaraiCutiPanjang">Memuatkan Cuti Panjang...</div>
+          </div>
+
+          <div class="panel-card">
             <h3 class="panel-title">Semua rekod kakitangan</h3>
-            <div class="panel-sub">Cari dan tapis rekod berdasarkan kategori.</div>
+            <div class="panel-sub">Cari dan tapis rekod berdasarkan kategori (auto-sort ikut Tarikh terkini).</div>
 
             <div class="filter-toolbar">
               <input type="text" id="carianSemua" placeholder="Cari nama, tarikh atau catatan..." oninput="renderSemuaRekod()" />
@@ -1682,9 +1728,10 @@
   </div>
 
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbyertzU1wGYDgP5fRvoksw3UNwTwTZqQgknScWH8UIuuDaDAAcThlzyhHEIjgkN1ir9Dg/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbxEdJoDkm5bsi5si1HKWPVH5LMivi3Gu0n9CQ_Hh7TbMU7yD0UkODaH-3T3DUH1IL_I4A/exec';
     const CACHE_REKOD_KEY = 'bytesAttend_cache_rekod_v1';
     const CACHE_STAF_KEY = 'bytesAttend_cache_staf_v1';
+    const CACHE_PANJANG_KEY = 'bytesAttend_cache_panjang_v1';
 
     let deferredPrompt = null;
     window.addEventListener('beforeinstallprompt', (e) => {
@@ -2037,6 +2084,7 @@
     })();
 
     let semuaRekod = [];
+    let senaraiCutiPanjang = [];
     let senaraiKakitangan = [];
     let tabSemasa = 'dashboard';
     let sedangMenyimpan = false;
@@ -2100,6 +2148,17 @@
       return s;
     }
 
+    function compareRecordDate(a, b, desc = true) {
+      const da = normalizeRecordDate(a && a.tarikh) || '';
+      const db = normalizeRecordDate(b && b.tarikh) || '';
+      if (da !== db) {
+        return desc ? db.localeCompare(da) : da.localeCompare(db);
+      }
+      const na = String((a && (a.namaKakitangan || a.namaStaf)) || '');
+      const nb = String((b && (b.namaKakitangan || b.namaStaf)) || '');
+      return na.localeCompare(nb, 'ms');
+    }
+
     function selaraskanLabelJenisCuti(val) {
       const clean = String(val || '').trim();
       const up = clean.toUpperCase();
@@ -2107,7 +2166,15 @@
       if (up === 'CR' || up === 'CUTI REHAT') return 'Cuti Rehat';
       if (up === 'CS' || up === 'CUTI SAKIT') return 'Cuti Sakit';
       if (up === 'CTRK KELOMPOK' || up === 'CUTI TANPA REKOD KELOMPOK') return 'Cuti Tanpa Rekod Kelompok';
+      if (up === 'CUTI KUARANTIN') return 'Cuti Kuarantin';
+      if (up === 'CUTI BERSALIN') return 'Cuti Bersalin';
+      if (up === 'CTG' || up === 'CUTI TANPA GAJI') return 'Cuti Tanpa Gaji';
       return clean;
+    }
+
+    function isCutiPanjangJenis(val) {
+      const norm = selaraskanLabelJenisCuti(val);
+      return norm === 'Cuti Bersalin' || norm === 'Cuti Tanpa Gaji';
     }
 
     function tukarFormatLaporanKeDdMmYyyy(teks) {
@@ -2170,6 +2237,7 @@
       if (key === 'dashboard') {
         renderDashboard();
       } else if (key === 'rekod') {
+        renderCutiPanjang();
         renderSemuaRekod();
       } else if (key === 'ck') {
         renderCkRekod();
@@ -2211,6 +2279,34 @@
       const parts = clean.split(/\s+/);
       if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
       return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function getRecordsForDateMerged(yyyyMmDd) {
+      const daily = semuaRekod.filter(r => normalizeRecordDate(r.tarikh) === yyyyMmDd);
+      const dt = new Date(yyyyMmDd + 'T00:00:00');
+      const dow = isNaN(dt.getTime()) ? -1 : dt.getDay();
+      if (dow === 0 || dow === 6) return daily;
+
+      const seenNames = new Set(daily.map(r => String(r.namaKakitangan || r.namaStaf || '').trim().toLowerCase()));
+      const longActive = (senaraiCutiPanjang || [])
+        .filter(item => {
+          if (String(item.status || '').toLowerCase() === 'tamat') return false;
+          const mula = normalizeRecordDate(item.tarikhMula);
+          const tamat = normalizeRecordDate(item.tarikhTamat || item.tarikhMula);
+          return mula && yyyyMmDd >= mula && yyyyMmDd <= tamat;
+        })
+        .filter(item => !seenNames.has(String(item.namaKakitangan || '').trim().toLowerCase()))
+        .map(item => ({
+          tarikh: yyyyMmDd,
+          namaStaf: item.namaKakitangan,
+          namaKakitangan: item.namaKakitangan,
+          kategori: 'Cuti Rehat / Cuti Kecemasan / Cuti Sakit',
+          catatan: item.catatan ? `${item.jenisCuti} (${item.catatan})` : item.jenisCuti,
+          masaHantar: item.masaHantar || '',
+          cutiPanjang: true
+        }));
+
+      return daily.concat(longActive);
     }
 
     function renderStaffDropdown(names) {
@@ -2391,6 +2487,8 @@
         const tarikhPapar = formatDdMmYyyy(item.tarikh);
         const catatanPapar = selaraskanLabelJenisCuti(item.catatan);
         const sub = catatanPapar ? `${tarikhPapar} · ${catatanPapar}` : tarikhPapar;
+        const badgeClass = item.cutiPanjang ? 'cat-pill long-pill' : 'cat-pill';
+        const badgeLabel = item.cutiPanjang ? 'Cuti Panjang' : (item.kategori || 'Lain-Lain');
         return `
           <div class="staff-row">
             <div class="staff-left">
@@ -2400,17 +2498,74 @@
                 <div class="staff-sub-txt">${esc(sub || '-')}</div>
               </div>
             </div>
-            <span class="cat-pill">${esc(item.kategori || 'Lain-Lain')}</span>
+            <span class="${badgeClass}">${esc(badgeLabel)}</span>
           </div>
         `;
       }).join('');
+    }
+
+    function renderCutiPanjang() {
+      const box = document.getElementById('senaraiCutiPanjang');
+      const badge = document.getElementById('badgeJumlahCutiPanjang');
+      if (!box) return;
+
+      const list = (Array.isArray(senaraiCutiPanjang) ? senaraiCutiPanjang : [])
+        .slice()
+        .sort((a, b) => {
+          const da = normalizeRecordDate(a && a.tarikhMula) || '';
+          const db = normalizeRecordDate(b && b.tarikhMula) || '';
+          if (da !== db) return db.localeCompare(da);
+          return String((a && a.namaKakitangan) || '').localeCompare(String((b && b.namaKakitangan) || ''), 'ms');
+        });
+      if (badge) badge.textContent = `${list.length} rekod`;
+
+      if (list.length === 0) {
+        box.innerHTML = '<div class="empty-msg" style="padding:12px 6px;">Tiada rekod Cuti Bersalin atau Cuti Tanpa Gaji.</div>';
+        return;
+      }
+
+      box.innerHTML = list.map(item => {
+        const isAktif = String(item.status || 'Aktif').toLowerCase() !== 'tamat';
+        const nextStatus = isAktif ? 'Tamat' : 'Aktif';
+        const mula = formatDdMmYyyy(item.tarikhMula);
+        const tamat = formatDdMmYyyy(item.tarikhTamat || item.tarikhMula);
+        return `
+          <div class="long-leave-card">
+            <div>
+              <div class="staff-name-txt">${esc(item.namaKakitangan)} · <span class="cat-pill long-pill">${esc(item.jenisCuti)}</span></div>
+              <div class="staff-sub-txt">${esc(mula)} hingga ${esc(tamat)}${item.catatan ? ' · ' + esc(item.catatan) : ''}</div>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <span class="cat-pill">${isAktif ? 'Aktif' : 'Tamat'}</span>
+              ${item.rowIndex ? `<button type="button" class="btn-outline" onclick="tukarStatusCutiPanjang(${item.rowIndex}, '${nextStatus}')">Tanda ${nextStatus}</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function tukarStatusCutiPanjang(rowIndex, statusBaru) {
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'updateLongLeaveStatus',
+            payload: { rowIndex: rowIndex, status: statusBaru }
+          })
+        });
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.error || 'Gagal kemaskini status');
+        await muatSemulaData();
+      } catch (err) {
+        alert('Ralat kemaskini status: ' + (err && err.message ? err.message : err));
+      }
     }
 
     function renderDashboard() {
       const tarikh = document.getElementById('tarikhDashboard').value || todayYyyyMmDd();
       updateDateWidget(tarikh);
 
-      const hariIniList = semuaRekod.filter(r => normalizeRecordDate(r.tarikh) === tarikh);
+      const hariIniList = getRecordsForDateMerged(tarikh);
       document.getElementById('statJumlahHariIni').textContent = hariIniList.length;
       document.getElementById('statCuti').textContent = hariIniList.filter(r => r.kategori === 'Cuti Rehat / Cuti Kecemasan / Cuti Sakit').length;
       document.getElementById('statKursus').textContent = hariIniList.filter(r => r.kategori === 'Kursus / Bengkel / Mesyuarat / Kerja Luar').length;
@@ -2578,6 +2733,16 @@
       }
     }
 
+    function kemaskiniInfoCutiPanjang() {
+      const jenis = document.getElementById('jenisCutiSelect').value;
+      const nota = document.getElementById('notaCutiPanjang');
+      const cb = document.getElementById('lebihSatuHariCb');
+      const isLong = isCutiPanjangJenis(jenis);
+      if (nota) nota.classList.toggle('hidden', !isLong);
+      if (isLong && cb) cb.checked = true;
+      kemaskiniPanduanTempoh();
+    }
+
     function kemaskiniMedanKategori() {
       const kat = document.getElementById('kategoriInput').value;
       const wrapJenisCuti = document.getElementById('wrapJenisCuti');
@@ -2609,7 +2774,7 @@
       if (kat === 'Kursus / Bengkel / Mesyuarat / Kerja Luar') {
         document.getElementById('lebihSatuHariCb').checked = true;
       }
-      kemaskiniPanduanTempoh();
+      kemaskiniInfoCutiPanjang();
     }
 
     function selaraskanTarikhTamat() {
@@ -2627,6 +2792,8 @@
       const wrapTamat = document.getElementById('wrapTarikhTamat');
       const cb = document.getElementById('lebihSatuHariCb').checked;
       const box = document.getElementById('kotakTempohPanduan');
+      const jenis = document.getElementById('jenisCutiSelect').value;
+      const isLong = isCutiPanjangJenis(jenis);
 
       if (wrapTamat) {
         wrapTamat.classList.toggle('hidden', !cb);
@@ -2644,29 +2811,36 @@
       const d1 = new Date(mula + 'T00:00:00');
       const d2 = new Date(tamat + 'T00:00:00');
       const days = Math.round((d2 - d1) / (1000 * 60 * 60 * 24)) + 1;
-      box.textContent = days > 0
-        ? `Tempoh: ${days} hari · ${formatDdMmYyyy(mula)} hingga ${formatDdMmYyyy(tamat)}`
-        : 'Sila pastikan Tarikh tamat sama atau selepas Tarikh mula.';
+      if (days <= 0) {
+        box.textContent = 'Sila pastikan Tarikh tamat sama atau selepas Tarikh mula.';
+        return;
+      }
+      box.textContent = isLong
+        ? `Cuti Panjang (${days} hari kalendar) · ${formatDdMmYyyy(mula)} hingga ${formatDdMmYyyy(tamat)}`
+        : `Tempoh: ${days} hari · ${formatDdMmYyyy(mula)} hingga ${formatDdMmYyyy(tamat)}`;
     }
 
     function renderSemuaRekod() {
       const q = String(document.getElementById('carianSemua').value || '').trim().toLowerCase();
       const kat = document.getElementById('tapisKategoriSemua').value;
 
-      const filtered = semuaRekod.filter(r => {
-        const matchKat = kat === 'SEMUA' || r.kategori === kat;
-        const nama = (r.namaKakitangan || r.namaStaf || '').toLowerCase();
-        const tarikhNorm = normalizeRecordDate(r.tarikh).toLowerCase();
-        const tarikhDdMm = formatDdMmYyyy(r.tarikh).toLowerCase();
-        const catatanSelaras = selaraskanLabelJenisCuti(r.catatan).toLowerCase();
-        const matchQ = !q ||
-          nama.includes(q) ||
-          tarikhNorm.includes(q) ||
-          tarikhDdMm.includes(q) ||
-          String(r.catatan || '').toLowerCase().includes(q) ||
-          catatanSelaras.includes(q);
-        return matchKat && matchQ;
-      });
+      const filtered = semuaRekod
+        .filter(r => {
+          const matchKat = kat === 'SEMUA' || r.kategori === kat;
+          const nama = (r.namaKakitangan || r.namaStaf || '').toLowerCase();
+          const tarikhNorm = normalizeRecordDate(r.tarikh).toLowerCase();
+          const tarikhDdMm = formatDdMmYyyy(r.tarikh).toLowerCase();
+          const catatanSelaras = selaraskanLabelJenisCuti(r.catatan).toLowerCase();
+          const matchQ = !q ||
+            nama.includes(q) ||
+            tarikhNorm.includes(q) ||
+            tarikhDdMm.includes(q) ||
+            String(r.catatan || '').toLowerCase().includes(q) ||
+            catatanSelaras.includes(q);
+          return matchKat && matchQ;
+        })
+        .slice()
+        .sort((a, b) => compareRecordDate(a, b, true));
 
       const hadPaparan = (!q && kat === 'SEMUA') ? filtered.slice(0, 50) : filtered;
       const infoHad = (!q && kat === 'SEMUA' && filtered.length > 50)
@@ -2754,18 +2928,21 @@
         `;
       }
 
-      const filtered = ckBulanList.filter(r => {
-        if (!q) return true;
-        const nama = (r.namaKakitangan || r.namaStaf || '').toLowerCase();
-        const tarikhNorm = normalizeRecordDate(r.tarikh).toLowerCase();
-        const tarikhDdMm = formatDdMmYyyy(r.tarikh).toLowerCase();
-        const catatanSelaras = selaraskanLabelJenisCuti(r.catatan).toLowerCase();
-        return nama.includes(q) ||
-          tarikhNorm.includes(q) ||
-          tarikhDdMm.includes(q) ||
-          String(r.catatan || '').toLowerCase().includes(q) ||
-          catatanSelaras.includes(q);
-      });
+      const filtered = ckBulanList
+        .filter(r => {
+          if (!q) return true;
+          const nama = (r.namaKakitangan || r.namaStaf || '').toLowerCase();
+          const tarikhNorm = normalizeRecordDate(r.tarikh).toLowerCase();
+          const tarikhDdMm = formatDdMmYyyy(r.tarikh).toLowerCase();
+          const catatanSelaras = selaraskanLabelJenisCuti(r.catatan).toLowerCase();
+          return nama.includes(q) ||
+            tarikhNorm.includes(q) ||
+            tarikhDdMm.includes(q) ||
+            String(r.catatan || '').toLowerCase().includes(q) ||
+            catatanSelaras.includes(q);
+        })
+        .slice()
+        .sort((a, b) => compareRecordDate(a, b, true));
 
       document.getElementById('senaraiCkRekod').innerHTML = renderStaffList(
         filtered,
@@ -2777,11 +2954,18 @@
       try {
         const rawRekod = localStorage.getItem(CACHE_REKOD_KEY);
         const rawStaf = localStorage.getItem(CACHE_STAF_KEY);
+        const rawPanjang = localStorage.getItem(CACHE_PANJANG_KEY);
         if (rawStaf) {
           const parsedStaf = JSON.parse(rawStaf);
           if (Array.isArray(parsedStaf) && parsedStaf.length) {
             senaraiKakitangan = parsedStaf;
             renderStaffDropdown(senaraiKakitangan);
+          }
+        }
+        if (rawPanjang) {
+          const parsedPanjang = JSON.parse(rawPanjang);
+          if (Array.isArray(parsedPanjang)) {
+            senaraiCutiPanjang = parsedPanjang;
           }
         }
         if (rawRekod) {
@@ -2794,11 +2978,14 @@
       } catch (_) {}
     }
 
-    function simpanCacheData(rekod, staf) {
+    function simpanCacheData(rekod, staf, panjang) {
       try {
         localStorage.setItem(CACHE_REKOD_KEY, JSON.stringify(rekod || []));
         if (Array.isArray(staf)) {
           localStorage.setItem(CACHE_STAF_KEY, JSON.stringify(staf));
+        }
+        if (Array.isArray(panjang)) {
+          localStorage.setItem(CACHE_PANJANG_KEY, JSON.stringify(panjang));
         }
       } catch (_) {}
     }
@@ -2809,13 +2996,16 @@
         const json = await res.json();
         if (!json.ok) throw new Error(json.error || 'Gagal memuatkan data');
         semuaRekod = Array.isArray(json.data) ? json.data : [];
+        if (Array.isArray(json.longLeaves)) {
+          senaraiCutiPanjang = json.longLeaves;
+        }
         if (Array.isArray(json.staff)) {
           senaraiKakitangan = json.staff;
           renderStaffDropdown(senaraiKakitangan);
         } else {
           await muatSenaraiKakitangan();
         }
-        simpanCacheData(semuaRekod, senaraiKakitangan);
+        simpanCacheData(semuaRekod, senaraiKakitangan, senaraiCutiPanjang);
         renderTabAktif(tabSemasa);
       } catch (err) {
         const msg = 'Ralat memuatkan data: ' + (err && err.message ? err.message : err);
@@ -2832,7 +3022,7 @@
         if (json.ok && Array.isArray(json.data)) {
           senaraiKakitangan = json.data;
           renderStaffDropdown(senaraiKakitangan);
-          simpanCacheData(semuaRekod, senaraiKakitangan);
+          simpanCacheData(semuaRekod, senaraiKakitangan, senaraiCutiPanjang);
         }
       } catch (_) {}
     }
@@ -2905,13 +3095,18 @@
         const json = await res.json();
         if (!json.ok) throw new Error(json.error || 'Gagal menyimpan rekod');
 
+        const isLong = Boolean(json.result && json.result.cutiPanjang);
         const hari = json.result && json.result.jumlahHari ? json.result.jumlahHari : 1;
         const diganti = json.result && json.result.rekodDiganti ? json.result.rekodDiganti : 0;
         const infoGanti = diganti > 0 ? ` (${diganti} rekod lama pada hari sama digantikan)` : '';
 
-        statusEl.textContent = hari > 1
-          ? `Berjaya menyimpan ${hari} hari rekod ke Google Sheets!${infoGanti}`
-          : `Rekod berjaya disimpan ke Google Sheets!${infoGanti}`;
+        if (isLong) {
+          statusEl.textContent = `Berjaya menyimpan ${jenisCuti} ke tab Cuti_Panjang!${infoGanti}`;
+        } else {
+          statusEl.textContent = hari > 1
+            ? `Berjaya menyimpan ${hari} hari rekod ke Google Sheets!${infoGanti}`
+            : `Rekod berjaya disimpan ke Google Sheets!${infoGanti}`;
+        }
 
         namaStafDipilihSah = '';
         document.getElementById('namaKakitanganSelect').value = '';
@@ -2936,7 +3131,7 @@
     function janaTeksLaporanDariRekod(tarikhStr) {
       const targetIso = normalizeRecordDate(tarikhStr) || todayYyyyMmDd();
       const formattedDate = formatDdMmYyyy(targetIso);
-      const all = semuaRekod.filter(r => normalizeRecordDate(r.tarikh) === targetIso);
+      const all = getRecordsForDateMerged(targetIso);
 
       const cutiList = all.filter(r => r.kategori === 'Cuti Rehat / Cuti Kecemasan / Cuti Sakit');
       const luarList = all.filter(r => r.kategori === 'Kursus / Bengkel / Mesyuarat / Kerja Luar');
