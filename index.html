@@ -500,9 +500,9 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      padding: 12px;
+      padding: 12px 14px;
       border: 1px solid #eef0ed;
-      border-radius: 14px;
+      border-radius: 16px;
       margin-bottom: 10px;
       background: #ffffff;
     }
@@ -510,7 +510,7 @@
     .staff-left {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 12px;
       min-width: 0;
       flex: 1;
     }
@@ -518,6 +518,54 @@
     .staff-meta {
       min-width: 0;
       flex: 1;
+    }
+
+    /* BIRU: UI avatar gaya kad stat lembut (macam gambar no 2) */
+    .avatar-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      background: #e4f7c8;
+      color: #253f06;
+      border: 1px solid rgba(37, 63, 6, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    }
+
+    .avatar-cuti {
+      background: #ede9fe;
+      color: #4c1d95;
+      border-color: rgba(76, 29, 149, 0.16);
+    }
+
+    .avatar-kursus {
+      background: #e0f2fe;
+      color: #0c4a6e;
+      border-color: rgba(12, 74, 110, 0.16);
+    }
+
+    .avatar-hbh {
+      background: #ffe4e6;
+      color: #881337;
+      border-color: rgba(136, 19, 55, 0.16);
+    }
+
+    .avatar-lain {
+      background: #e4f7c8;
+      color: #253f06;
+      border-color: rgba(37, 63, 6, 0.16);
+    }
+
+    .avatar-panjang {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: rgba(146, 64, 14, 0.18);
     }
 
     .staff-name-txt {
@@ -536,27 +584,49 @@
       text-overflow: ellipsis;
     }
 
-    .cat-pill {
-      font-size: 0.69rem;
-      font-weight: 700;
-      padding: 5px 9px;
-      border-radius: 999px;
-      background: #eef2ff;
-      color: #4338ca;
-      white-space: nowrap;
-      flex-shrink: 0;
+    /* HIJAU: jenis cuti / catatan di-bold & diberi warna */
+    .note-highlight {
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 6px;
+      display: inline;
+    }
+
+    .note-cuti {
+      color: #5b21b6;
+      background: #f3e8ff;
+    }
+
+    .note-kursus {
+      color: #075985;
+      background: #e0f2fe;
+    }
+
+    .note-hbh {
+      color: #9f1239;
+      background: #ffe4e6;
+    }
+
+    .note-lain {
+      color: #253f06;
+      background: #e4f7c8;
+    }
+
+    .note-panjang {
+      color: #92400e;
+      background: #fef3c7;
     }
 
     @media (max-width: 640px) {
       .staff-row {
-        flex-wrap: wrap;
-        align-items: flex-start;
-        gap: 8px;
+        padding: 11px 12px;
       }
 
-      .staff-left {
-        width: 100%;
-        flex: none;
+      .avatar-circle {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        font-size: 0.78rem;
       }
 
       .staff-name-txt {
@@ -567,13 +637,17 @@
         white-space: normal;
         overflow-wrap: anywhere;
       }
+    }
 
-      .cat-pill {
-        margin-left: 45px;
-        max-width: calc(100% - 45px);
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
+    .cat-pill {
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #4338ca;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .long-pill { background: #fef3c7; color: #92400e; }
@@ -1132,11 +1206,12 @@
     const GOOGLE_CLIENT_ID = '610585720331-vs1f9md4hnhfp44sqadondcbrfk5ml2k.apps.googleusercontent.com';
     const SESSION_TOKEN_KEY = 'bytesAttend_session_token_v1';
     const SESSION_AUTH_KEY = 'bytesAttend_auth_session_v1';
+    const SESSION_PERSIST_DAYS = 7;
     const CACHE_REKOD_KEY = 'bytesAttend_cache_rekod_v2';
     const CACHE_STAF_KEY = 'bytesAttend_cache_staf_v2';
     const CACHE_PANJANG_KEY = 'bytesAttend_cache_panjang_v2';
 
-    let sessionToken = sessionStorage.getItem(SESSION_TOKEN_KEY) || '';
+    let sessionToken = '';
     let authSession = null;
     let semuaRekod = [];
     let senaraiCutiPanjang = [];
@@ -1148,6 +1223,29 @@
     let indeksAktifStaf = -1;
     let deferredPrompt = null;
     let tunjukSenaraiNamaGraf = false;
+
+    function saveSessionToStorage(token, auth) {
+      const expMs = Date.now() + SESSION_PERSIST_DAYS * 24 * 60 * 60 * 1000;
+      localStorage.setItem(SESSION_TOKEN_KEY, token);
+      localStorage.setItem(SESSION_AUTH_KEY, JSON.stringify({ auth, expMs }));
+      sessionStorage.removeItem(SESSION_TOKEN_KEY);
+      sessionStorage.removeItem(SESSION_AUTH_KEY);
+    }
+
+    function loadSessionFromStorage() {
+      const tok = localStorage.getItem(SESSION_TOKEN_KEY) || sessionStorage.getItem(SESSION_TOKEN_KEY) || '';
+      const raw = localStorage.getItem(SESSION_AUTH_KEY) || sessionStorage.getItem(SESSION_AUTH_KEY) || '';
+      if (!tok || !raw) return null;
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.expMs && Date.now() > parsed.expMs) return null;
+        const auth = parsed && parsed.auth ? parsed.auth : parsed;
+        if (!auth || !auth.emailOrId) return null;
+        return { token: tok, auth };
+      } catch (_) {
+        return null;
+      }
+    }
 
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
@@ -1225,6 +1323,8 @@
       authSession = null;
       sessionStorage.removeItem(SESSION_TOKEN_KEY);
       sessionStorage.removeItem(SESSION_AUTH_KEY);
+      localStorage.removeItem(SESSION_TOKEN_KEY);
+      localStorage.removeItem(SESSION_AUTH_KEY);
       localStorage.removeItem(CACHE_REKOD_KEY);
       localStorage.removeItem(CACHE_PANJANG_KEY);
       closeDrawer();
@@ -1243,7 +1343,8 @@
       }
       window.google.accounts.id.initialize({
         client_id: GOOGLE_CLIENT_ID,
-        callback: handleGoogleCredentialResponse
+        callback: handleGoogleCredentialResponse,
+        auto_select: true
       });
       target.innerHTML = '';
       const w = Math.min(380, Math.max(220, (target.parentElement?.clientWidth || 380) - 8));
@@ -1272,8 +1373,7 @@
 
         sessionToken = json.token;
         authSession = json.auth;
-        sessionStorage.setItem(SESSION_TOKEN_KEY, sessionToken);
-        sessionStorage.setItem(SESSION_AUTH_KEY, JSON.stringify(authSession));
+        saveSessionToStorage(sessionToken, authSession);
         showAppShell();
         await muatSemulaData();
       } catch (err) {
@@ -1308,8 +1408,7 @@
 
         sessionToken = json.token;
         authSession = json.auth;
-        sessionStorage.setItem(SESSION_TOKEN_KEY, sessionToken);
-        sessionStorage.setItem(SESSION_AUTH_KEY, JSON.stringify(authSession));
+        saveSessionToStorage(sessionToken, authSession);
         document.getElementById('loginPasswordInput').value = '';
         showAppShell();
         await muatSemulaData();
@@ -1433,6 +1532,23 @@
     function isCutiPanjangJenis(val) {
       const norm = selaraskanLabelJenisCuti(val);
       return norm === 'Cuti Bersalin' || norm === 'Cuti Tanpa Gaji';
+    }
+
+    function getCategoryTheme(item) {
+      if (item && item.cutiPanjang) {
+        return { avatarClass: 'avatar-panjang', noteClass: 'note-panjang' };
+      }
+      const kat = String((item && item.kategori) || '');
+      if (kat === 'Cuti Rehat / Cuti Kecemasan / Cuti Sakit') {
+        return { avatarClass: 'avatar-cuti', noteClass: 'note-cuti' };
+      }
+      if (kat === 'Kursus / Bengkel / Mesyuarat / Kerja Luar') {
+        return { avatarClass: 'avatar-kursus', noteClass: 'note-kursus' };
+      }
+      if (kat === 'Hari Bekerja Hibrid (HBH)') {
+        return { avatarClass: 'avatar-hbh', noteClass: 'note-hbh' };
+      }
+      return { avatarClass: 'avatar-lain', noteClass: 'note-lain' };
     }
 
     function tukarFormatLaporanKeDdMmYyyy(teks) {
@@ -1630,10 +1746,13 @@
         const catatanPapar = selaraskanLabelJenisCuti(item.catatan);
         const audit = item.pengguna ? ` · Oleh: ${item.pengguna}` : '';
         const waktuPart = masaPapar ? ` ${masaPapar}` : '';
-        const sub = `${tarikhPapar}${waktuPart}${catatanPapar ? ' · ' + catatanPapar : ''}${audit}`;
-        const badgeClass = item.cutiPanjang ? 'cat-pill long-pill' : 'cat-pill';
-        const badgeLabel = item.cutiPanjang ? 'Cuti Panjang' : (item.kategori || 'Lain-Lain');
-        return `<div class="staff-row"><div class="staff-left"><div class="avatar-circle">${esc(getInitials(nama))}</div><div class="staff-meta"><div class="staff-name-txt" title="${esc(nama)}">${esc(nama)}</div><div class="staff-sub-txt" title="${esc(sub)}">${esc(sub)}</div></div></div><span class="${badgeClass}" title="${esc(badgeLabel)}">${esc(badgeLabel)}</span></div>`;
+        const theme = getCategoryTheme(item);
+        const noteHtml = catatanPapar
+          ? ` · <span class="note-highlight ${theme.noteClass}">${esc(catatanPapar)}</span>`
+          : '';
+        const subHtml = `${esc(tarikhPapar)}${esc(waktuPart)}${noteHtml}${esc(audit)}`;
+        const subText = `${tarikhPapar}${waktuPart}${catatanPapar ? ' · ' + catatanPapar : ''}${audit}`;
+        return `<div class="staff-row"><div class="staff-left"><div class="avatar-circle ${theme.avatarClass}">${esc(getInitials(nama))}</div><div class="staff-meta"><div class="staff-name-txt" title="${esc(nama)}">${esc(nama)}</div><div class="staff-sub-txt" title="${esc(subText)}">${subHtml}</div></div></div></div>`;
       }).join('');
     }
 
@@ -1899,7 +2018,7 @@
         }
         if (json.auth) {
           authSession = json.auth;
-          sessionStorage.setItem(SESSION_AUTH_KEY, JSON.stringify(authSession));
+          saveSessionToStorage(sessionToken, authSession);
           applyRolePermissions();
         }
         semuaRekod = Array.isArray(json.data) ? json.data : [];
@@ -2276,19 +2395,19 @@
     initGoogleSignIn();
 
     try {
-      const savedSession = sessionStorage.getItem(SESSION_AUTH_KEY);
-      if (sessionToken && savedSession) {
-        authSession = JSON.parse(savedSession);
-        if (authSession && authSession.emailOrId) {
-          showAppShell();
-          const cachedStaf = JSON.parse(localStorage.getItem(CACHE_STAF_KEY) || '[]');
-          const cachedPanjang = JSON.parse(localStorage.getItem(CACHE_PANJANG_KEY) || '[]');
-          const cachedRekod = JSON.parse(localStorage.getItem(CACHE_REKOD_KEY) || '[]');
-          if (cachedStaf.length) renderStaffDropdown(cachedStaf);
-          if (cachedPanjang.length) senaraiCutiPanjang = cachedPanjang;
-          if (cachedRekod.length) { semuaRekod = cachedRekod; renderTabAktif(tabSemasa); }
-          muatSemulaData();
-        }
+      const restored = loadSessionFromStorage();
+      if (restored) {
+        sessionToken = restored.token;
+        authSession = restored.auth;
+        saveSessionToStorage(sessionToken, authSession);
+        showAppShell();
+        const cachedStaf = JSON.parse(localStorage.getItem(CACHE_STAF_KEY) || '[]');
+        const cachedPanjang = JSON.parse(localStorage.getItem(CACHE_PANJANG_KEY) || '[]');
+        const cachedRekod = JSON.parse(localStorage.getItem(CACHE_REKOD_KEY) || '[]');
+        if (cachedStaf.length) renderStaffDropdown(cachedStaf);
+        if (cachedPanjang.length) senaraiCutiPanjang = cachedPanjang;
+        if (cachedRekod.length) { semuaRekod = cachedRekod; renderTabAktif(tabSemasa); }
+        muatSemulaData();
       }
     } catch (_) {}
   </script>
