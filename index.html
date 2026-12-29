@@ -495,86 +495,87 @@
     .panel-sub { font-size: 0.8rem; color: var(--muted); margin-bottom: 14px; }
     .link-btn { border: none; background: transparent; color: var(--text); font-size: 0.8rem; font-weight: 700; cursor: pointer; }
 
-.staff-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  padding: 12px;
-  border: 1px solid #eef0ed;
-  border-radius: 14px;
-  margin-bottom: 10px;
-  background: #ffffff;
-}
+    .staff-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid #eef0ed;
+      border-radius: 14px;
+      margin-bottom: 10px;
+      background: #ffffff;
+    }
 
-.staff-left {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  min-width: 0;
-  flex: 1;
-}
+    .staff-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
+    }
 
-.staff-meta {
-  min-width: 0;
-  flex: 1;
-}
+    .staff-meta {
+      min-width: 0;
+      flex: 1;
+    }
 
-.staff-name-txt {
-  font-weight: 700;
-  font-size: 0.9rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
+    .staff-name-txt {
+      font-weight: 700;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
-.staff-sub-txt {
-  font-size: 0.77rem;
-  color: var(--muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
+    .staff-sub-txt {
+      font-size: 0.77rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
-.cat-pill {
-  font-size: 0.69rem;
-  font-weight: 700;
-  padding: 5px 9px;
-  border-radius: 999px;
-  background: #eef2ff;
-  color: #4338ca;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
+    .cat-pill {
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #4338ca;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
 
-@media (max-width: 640px) {
-  .staff-row {
-    flex-wrap: wrap;
-    align-items: flex-start;
-    gap: 8px;
-  }
+    @media (max-width: 640px) {
+      .staff-row {
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 8px;
+      }
 
-  .staff-left {
-    width: 100%;
-    flex: none;
-  }
+      .staff-left {
+        width: 100%;
+        flex: none;
+      }
 
-  .staff-name-txt {
-    font-size: 0.84rem;
-  }
+      .staff-name-txt {
+        font-size: 0.84rem;
+      }
 
-  .staff-sub-txt {
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
+      .staff-sub-txt {
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
 
-  .cat-pill {
-    margin-left: 45px;
-    max-width: calc(100% - 45px);
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-}
+      .cat-pill {
+        margin-left: 45px;
+        max-width: calc(100% - 45px);
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+
     .long-pill { background: #fef3c7; color: #92400e; }
 
     .long-leave-card {
@@ -652,8 +653,27 @@
     .ck-toolbar { display: grid; grid-template-columns: 180px 1.5fr auto; gap: 10px; align-items: start; margin-bottom: 14px; }
     .filter-toolbar input, .filter-toolbar select, .ck-toolbar input { margin-bottom: 0; }
 
-    .graph-filters-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
-    .graph-filters-grid input, .graph-filters-grid select { margin-bottom: 0; }
+    .graph-filters-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .graph-filters-grid-4 input,
+    .graph-filters-grid-4 select {
+      margin-bottom: 0;
+    }
+
+    .graph-actions-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
     .graph-canvas-box { border: 1px solid var(--border); background: #f8faf5; border-radius: 16px; padding: 14px; margin-bottom: 12px; overflow-x: auto; }
     .graph-meta-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; font-size: 0.78rem; color: var(--muted); font-weight: 600; }
     .graph-staff-list { margin-top: 10px; }
@@ -682,7 +702,7 @@
       .close-drawer-btn { display: inline-flex; align-items: center; justify-content: center; }
       .mobile-topbar { display: block; }
       .main-area { padding: 16px 14px 44px; }
-      .hero-grid, .bottom-grid, .split-2, .ck-freq-grid, .graph-filters-grid, .form-grid-2, .filter-toolbar, .ck-toolbar { grid-template-columns: 1fr; }
+      .hero-grid, .bottom-grid, .split-2, .ck-freq-grid, .graph-filters-grid-4, .form-grid-2, .filter-toolbar, .ck-toolbar { grid-template-columns: 1fr; }
       .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   </style>
@@ -1040,11 +1060,18 @@
 
         <section id="pageLaporan" class="hidden">
           <div class="panel-card">
-            <h3 class="panel-title">Graf bulanan mengikut kategori &amp; nama kakitangan</h3>
-            <div class="panel-sub">Pilih bulan, tapis kategori, dan pilih nama kakitangan untuk melihat perbandingan rekod bulanan.</div>
+            <h3 class="panel-title">Graf rekod mengikut kategori, julat tarikh &amp; nama kakitangan</h3>
+            <div class="panel-sub">Pilih julat tarikh (Dari – Hingga) atau bulan, tapis kategori, dan pilih individu untuk pantau rekod pada graf.</div>
 
-            <div class="graph-filters-grid">
-              <div><label for="bulanGrafInput">Bulan</label><input type="month" id="bulanGrafInput" onchange="renderGrafBulanan()" /></div>
+            <div class="graph-filters-grid-4">
+              <div>
+                <label for="tarikhGrafDariInput">Dari tarikh</label>
+                <input type="date" id="tarikhGrafDariInput" onchange="syncGrafDariJulatTarikh()" />
+              </div>
+              <div>
+                <label for="tarikhGrafHinggaInput">Hingga tarikh</label>
+                <input type="date" id="tarikhGrafHinggaInput" onchange="syncGrafDariJulatTarikh()" />
+              </div>
               <div>
                 <label for="kategoriGrafSelect">Kategori</label>
                 <select id="kategoriGrafSelect" onchange="renderGrafBulanan()">
@@ -1057,12 +1084,23 @@
               </div>
               <div>
                 <label for="stafGrafSelect">Nama Kakitangan</label>
-                <select id="stafGrafSelect" onchange="renderGrafBulanan()"><option value="SEMUA">Semua kakitangan</option></select>
+                <select id="stafGrafSelect" onchange="renderGrafBulanan()">
+                  <option value="SEMUA">Semua kakitangan</option>
+                </select>
               </div>
             </div>
 
-            <div class="graph-canvas-box" id="kotakGrafBulanan">Memuatkan graf bulanan...</div>
-            <div class="graph-staff-list" id="ringkasanGrafStaf"></div>
+            <div class="graph-actions-row">
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <label for="bulanGrafInput" style="margin:0; font-size:0.78rem;">Pintasan bulan:</label>
+                <input type="month" id="bulanGrafInput" style="width:auto; margin:0; padding:6px 10px;" onchange="setJulatDariBulanGraf()" />
+                <button type="button" class="btn-outline" onclick="resetJulatGrafBulanIni()">Bulan ini</button>
+              </div>
+              <button type="button" class="btn-outline" id="btnToggleSenaraiGraf" onclick="toggleSenaraiNamaGraf()">Tunjuk senarai nama</button>
+            </div>
+
+            <div class="graph-canvas-box" id="kotakGrafBulanan">Memuatkan graf...</div>
+            <div class="graph-staff-list hidden" id="ringkasanGrafStaf"></div>
           </div>
 
           <div class="split-2">
@@ -1109,6 +1147,7 @@
     let senaraiTapisanStaf = [];
     let indeksAktifStaf = -1;
     let deferredPrompt = null;
+    let tunjukSenaraiNamaGraf = false;
 
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
@@ -1340,6 +1379,13 @@
       return `${d}/${m}/${y} ${hh}:${mm}:${ss}`;
     }
 
+    function formatMasaSubmitRingkas(masaHantar) {
+      const raw = String(masaHantar || '').trim();
+      if (!raw) return '';
+      const m = raw.match(/(\d{1,2}:\d{2}(?::\d{2})?)/);
+      return m ? m[1] : raw;
+    }
+
     function todayYyyyMm() { return todayYyyyMmDd().slice(0, 7); }
 
     function formatDdMmYyyy(val) {
@@ -1424,6 +1470,22 @@
       }
     }
 
+    function initJulatGrafDefault() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const firstDay = `${y}-${m}-01`;
+      const lastDayDate = new Date(y, now.getMonth() + 1, 0);
+      const lastDay = `${y}-${m}-${String(lastDayDate.getDate()).padStart(2, '0')}`;
+
+      const dariEl = document.getElementById('tarikhGrafDariInput');
+      const hinggaEl = document.getElementById('tarikhGrafHinggaInput');
+      const bulanEl = document.getElementById('bulanGrafInput');
+      if (dariEl) dariEl.value = firstDay;
+      if (hinggaEl) hinggaEl.value = lastDay;
+      if (bulanEl) bulanEl.value = `${y}-${m}`;
+    }
+
     const todayStr = todayYyyyMmDd();
     const currentYm = todayYyyyMm();
     document.getElementById('tarikhDashboard').value = todayStr;
@@ -1432,6 +1494,7 @@
     document.getElementById('tarikhLaporanInput').value = todayStr;
     document.getElementById('bulanCkInput').value = currentYm;
     document.getElementById('bulanGrafInput').value = currentYm;
+    initJulatGrafDefault();
     updateDateWidget(todayStr);
 
     const pageConfig = {
@@ -1558,14 +1621,16 @@
       if (prev) sel.value = prev;
     }
 
-function renderStaffList(list, emptyText) {
+    function renderStaffList(list, emptyText) {
       if (!list || !list.length) return `<div class="empty-msg">${esc(emptyText)}</div>`;
       return list.map(item => {
         const nama = item.namaKakitangan || item.namaStaf || '-';
         const tarikhPapar = formatDdMmYyyy(item.tarikh);
+        const masaPapar = formatMasaSubmitRingkas(item.masaHantar);
         const catatanPapar = selaraskanLabelJenisCuti(item.catatan);
         const audit = item.pengguna ? ` · Oleh: ${item.pengguna}` : '';
-        const sub = `${tarikhPapar}${catatanPapar ? ' · ' + catatanPapar : ''}${audit}`;
+        const waktuPart = masaPapar ? ` ${masaPapar}` : '';
+        const sub = `${tarikhPapar}${waktuPart}${catatanPapar ? ' · ' + catatanPapar : ''}${audit}`;
         const badgeClass = item.cutiPanjang ? 'cat-pill long-pill' : 'cat-pill';
         const badgeLabel = item.cutiPanjang ? 'Cuti Panjang' : (item.kategori || 'Lain-Lain');
         return `<div class="staff-row"><div class="staff-left"><div class="avatar-circle">${esc(getInitials(nama))}</div><div class="staff-meta"><div class="staff-name-txt" title="${esc(nama)}">${esc(nama)}</div><div class="staff-sub-txt" title="${esc(sub)}">${esc(sub)}</div></div></div><span class="${badgeClass}" title="${esc(badgeLabel)}">${esc(badgeLabel)}</span></div>`;
@@ -1633,21 +1698,63 @@ function renderStaffList(list, emptyText) {
       }).join('');
     }
 
+    function setJulatDariBulanGraf() {
+      const ym = document.getElementById('bulanGrafInput')?.value || '';
+      if (!/^\d{4}-\d{2}$/.test(ym)) return;
+      const [yStr, mStr] = ym.split('-');
+      const lastDay = new Date(Number(yStr), Number(mStr), 0).getDate();
+      document.getElementById('tarikhGrafDariInput').value = `${yStr}-${mStr}-01`;
+      document.getElementById('tarikhGrafHinggaInput').value = `${yStr}-${mStr}-${String(lastDay).padStart(2, '0')}`;
+      renderGrafBulanan();
+    }
+
+    function syncGrafDariJulatTarikh() {
+      const dari = document.getElementById('tarikhGrafDariInput')?.value || '';
+      const hingga = document.getElementById('tarikhGrafHinggaInput')?.value || '';
+      if (dari && hingga && hingga < dari) {
+        document.getElementById('tarikhGrafHinggaInput').value = dari;
+      }
+      const bulanEl = document.getElementById('bulanGrafInput');
+      if (bulanEl && dari) bulanEl.value = dari.slice(0, 7);
+      renderGrafBulanan();
+    }
+
+    function resetJulatGrafBulanIni() {
+      initJulatGrafDefault();
+      renderGrafBulanan();
+    }
+
+    function toggleSenaraiNamaGraf() {
+      tunjukSenaraiNamaGraf = !tunjukSenaraiNamaGraf;
+      const box = document.getElementById('ringkasanGrafStaf');
+      const btn = document.getElementById('btnToggleSenaraiGraf');
+      if (box) box.classList.toggle('hidden', !tunjukSenaraiNamaGraf);
+      if (btn) btn.textContent = tunjukSenaraiNamaGraf ? 'Sembunyi senarai nama' : 'Tunjuk senarai nama';
+    }
+
     function renderGrafBulanan() {
-      const bulan = document.getElementById('bulanGrafInput').value || '';
+      const dariInput = document.getElementById('tarikhGrafDariInput');
+      const hinggaInput = document.getElementById('tarikhGrafHinggaInput');
+      if (dariInput && hinggaInput && (!dariInput.value || !hinggaInput.value)) {
+        initJulatGrafDefault();
+      }
+
+      const dari = normalizeRecordDate(dariInput?.value || '');
+      const hingga = normalizeRecordDate(hinggaInput?.value || '');
       const katDipilih = document.getElementById('kategoriGrafSelect').value || 'SEMUA';
       const stafDipilih = document.getElementById('stafGrafSelect').value || 'SEMUA';
       const boxEl = document.getElementById('kotakGrafBulanan');
       const staffBoxEl = document.getElementById('ringkasanGrafStaf');
 
-      const bulanRecords = semuaRekod.filter(r => {
+      const rangeRecords = semuaRekod.filter(r => {
         const dNorm = normalizeRecordDate(r.tarikh);
-        if (bulan && !dNorm.startsWith(bulan)) return false;
+        if (dari && dNorm < dari) return false;
+        if (hingga && dNorm > hingga) return false;
         const nama = String(r.namaKakitangan || r.namaStaf || '').trim();
         return stafDipilih === 'SEMUA' || nama.toLowerCase() === stafDipilih.toLowerCase();
       });
 
-      const filtered = katDipilih === 'SEMUA' ? bulanRecords : bulanRecords.filter(r => r.kategori === katDipilih);
+      const filtered = katDipilih === 'SEMUA' ? rangeRecords : rangeRecords.filter(r => r.kategori === katDipilih);
       const kategoriList = [
         { key: 'Cuti Rehat / Cuti Kecemasan / Cuti Sakit', short: 'Cuti', color: '#8f7ae6' },
         { key: 'Kursus / Bengkel / Mesyuarat / Kerja Luar', short: 'Kursus/Luar', color: '#38bdf8' },
@@ -1662,11 +1769,11 @@ function renderStaffList(list, emptyText) {
       const stafSorted = Array.from(stafMap.values()).sort((a, b) => b.count - a.count || a.nama.localeCompare(b.nama, 'ms'));
 
       const bars = katDipilih === 'SEMUA'
-        ? kategoriList.map(k => ({ label: k.short, count: bulanRecords.filter(r => r.kategori === k.key).length, color: k.color }))
-        : stafSorted.slice(0, 8).map(s => ({ label: s.nama, count: s.count, color: '#151916' }));
+        ? kategoriList.map(k => ({ label: k.short, count: rangeRecords.filter(r => r.kategori === k.key).length, color: k.color }))
+        : stafSorted.slice(0, 10).map(s => ({ label: s.nama, count: s.count, color: '#151916' }));
 
       const maxVal = Math.max(1, ...bars.map(b => b.count));
-      const chartWidth = Math.max(460, bars.length * 86 + 60);
+      const chartWidth = Math.max(460, bars.length * 88 + 60);
       const baseY = 148;
       const svgBars = bars.map((b, idx) => {
         const slotW = (chartWidth - 60) / Math.max(1, bars.length);
@@ -1679,7 +1786,12 @@ function renderStaffList(list, emptyText) {
         return `<g><text x="${cx}" y="${y - 6}" text-anchor="middle" font-size="11" font-weight="800" fill="#141815">${b.count}</text><rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="7" fill="${b.color}"></rect><text x="${cx}" y="${baseY + 18}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#374151">${esc(lbl)}</text></g>`;
       }).join('');
 
-      boxEl.innerHTML = `<div class="graph-meta-row"><strong style="color:var(--text);">Graf Bulanan — ${esc(bulan ? formatBulanMelayu(bulan) : 'Semua Bulan')}</strong><span>Jumlah: ${filtered.length} rekod</span></div><svg viewBox="0 0 ${chartWidth} 190" width="100%" height="190" style="display:block;"><line x1="24" y1="${baseY}" x2="${chartWidth - 20}" y2="${baseY}" stroke="#dbe2d5" stroke-width="1.5" />${svgBars}</svg>`;
+      const julatLabel = (dari || hingga)
+        ? `${dari ? formatDdMmYyyy(dari) : 'Awal'} hingga ${hingga ? formatDdMmYyyy(hingga) : 'Kini'}`
+        : 'Semua tarikh';
+      const stafLabel = stafDipilih === 'SEMUA' ? 'Semua staf' : stafDipilih;
+
+      boxEl.innerHTML = `<div class="graph-meta-row"><strong style="color:var(--text);">Graf — ${esc(julatLabel)} · ${esc(stafLabel)}</strong><span>Jumlah: ${filtered.length} rekod</span></div><svg viewBox="0 0 ${chartWidth} 190" width="100%" height="190" style="display:block;"><line x1="24" y1="${baseY}" x2="${chartWidth - 20}" y2="${baseY}" stroke="#dbe2d5" stroke-width="1.5" />${svgBars}</svg>`;
 
       if (!stafSorted.length) {
         staffBoxEl.innerHTML = '<div class="empty-msg" style="padding:12px 6px;">Tiada rekod kakitangan untuk saringan ini.</div>';
@@ -1687,6 +1799,7 @@ function renderStaffList(list, emptyText) {
         const maxStaf = Math.max(1, stafSorted[0].count);
         staffBoxEl.innerHTML = `<div class="ck-freq-grid">${stafSorted.map(s => `<div class="ck-freq-card"><div class="ck-freq-top"><span class="ck-freq-name">${esc(s.nama)}</span><span class="ck-freq-badge">${s.count} rekod</span></div><div class="bar-track"><div class="bar-fill" style="width:${Math.round((s.count / maxStaf) * 100)}%;"></div></div></div>`).join('')}</div>`;
       }
+      staffBoxEl.classList.toggle('hidden', !tunjukSenaraiNamaGraf);
     }
 
     function kemaskiniInfoCutiPanjang() {
@@ -1855,6 +1968,71 @@ function renderStaffList(list, emptyText) {
       }
     }
 
+    function buildDateRangesForGroup(list, targetIso) {
+      const byPerson = new Map();
+
+      list.forEach(item => {
+        const nama = String(item.namaKakitangan || item.namaStaf || '-').trim();
+        const catatan = selaraskanLabelJenisCuti(item.catatan || '');
+        const iso = normalizeRecordDate(item.tarikh);
+        const key = `${nama.toLowerCase()}||${catatan.toLowerCase()}`;
+        if (!byPerson.has(key)) {
+          byPerson.set(key, {
+            namaKakitangan: nama,
+            catatan,
+            cutiPanjang: Boolean(item.cutiPanjang),
+            dates: new Set()
+          });
+        }
+        if (iso) byPerson.get(key).dates.add(iso);
+      });
+
+      const rows = [];
+      byPerson.forEach(entry => {
+        const sortedDates = Array.from(entry.dates).sort();
+        let rangeLabel = '';
+
+        if (entry.cutiPanjang) {
+          const longMatch = (senaraiCutiPanjang || []).find(lp =>
+            String(lp.status || '').toLowerCase() !== 'tamat' &&
+            String(lp.namaKakitangan || '').trim().toLowerCase() === entry.namaKakitangan.toLowerCase()
+          );
+          if (longMatch && longMatch.tarikhMula && longMatch.tarikhTamat) {
+            rangeLabel = `${formatDdMmYyyy(longMatch.tarikhMula)} hingga ${formatDdMmYyyy(longMatch.tarikhTamat)}`;
+          }
+        } else if (sortedDates.length > 1) {
+          const blocks = [];
+          let curStart = sortedDates[0];
+          let curPrev = sortedDates[0];
+
+          for (let i = 1; i < sortedDates.length; i++) {
+            const cur = sortedDates[i];
+            const diffDays = Math.round((new Date(cur + 'T00:00:00') - new Date(curPrev + 'T00:00:00')) / 86400000);
+            if (diffDays <= 3) {
+              curPrev = cur;
+            } else {
+              blocks.push([curStart, curPrev]);
+              curStart = cur;
+              curPrev = cur;
+            }
+          }
+          blocks.push([curStart, curPrev]);
+
+          const activeBlock = blocks.find(([s, e]) => targetIso >= s && targetIso <= e) || blocks[0];
+          if (activeBlock && activeBlock[0] !== activeBlock[1]) {
+            rangeLabel = `${formatDdMmYyyy(activeBlock[0])} hingga ${formatDdMmYyyy(activeBlock[1])}`;
+          }
+        }
+
+        const parts = [];
+        if (entry.catatan) parts.push(entry.catatan);
+        if (rangeLabel) parts.push(`(${rangeLabel})`);
+        rows.push(`${entry.namaKakitangan}${parts.length ? ' — ' + parts.join(' ') : ''}`);
+      });
+
+      return rows;
+    }
+
     function janaTeksLaporanDariRekod(tarikhStr) {
       const targetIso = normalizeRecordDate(tarikhStr) || todayYyyyMmDd();
       const all = getRecordsForDateMerged(targetIso);
@@ -1866,8 +2044,9 @@ function renderStaffList(list, emptyText) {
       ];
       const lines = ['BytesAttend — JPPH Melaka', `Laporan Keberadaan Harian (${formatDdMmYyyy(targetIso)})`, ''];
       groups.forEach(([title, list]) => {
+        const formattedRows = buildDateRangesForGroup(list, targetIso);
         lines.push(`${title} (${list.length}):`);
-        lines.push(...(list.length ? list.map((x, i) => `${i + 1}. ${x.namaKakitangan}${x.catatan ? ' — ' + selaraskanLabelJenisCuti(x.catatan) : ''}`) : ['- Tiada']));
+        lines.push(...(formattedRows.length ? formattedRows.map((txt, i) => `${i + 1}. ${txt}`) : ['- Tiada']));
         lines.push('');
       });
       return tukarFormatLaporanKeDdMmYyyy(lines.join('\n').trim());
