@@ -1116,7 +1116,7 @@
   </div>
 
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbyi4IfZNvXlEreJQSvlhpjcJdHdtN6H-MLPxvmXDdOPXNF1EOa2_ap-fvuWZsAfGHY2og/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwdecKDUac5XwLl3yVUHlOif4a5w65yYXJPejEOuqKbkuxG-1NCpgwmzZo-4bCSXXfBcg/exec';
     const GOOGLE_CLIENT_ID = '610585720331-vs1f9md4hnhfp44sqadondcbrfk5ml2k.apps.googleusercontent.com';
     const SESSION_TOKEN_KEY = 'bytesAttend_session_token_v1';
     const SESSION_AUTH_KEY = 'bytesAttend_auth_session_v1';
@@ -1225,7 +1225,35 @@
       }
       window.__bytesAttendIsAdmin = isAdmin;
       window.__bytesAttendCanWrite = canWrite;
+      syncNamaKakitanganDenganSesi();
     }
+
+    function syncNamaKakitanganDenganSesi() {
+     const inputEl = document.getElementById('namaKakitanganInput');
+     const hiddenEl = document.getElementById('namaKakitanganSelect');
+     const clearBtn = document.querySelector('.staff-combo-clear');
+     const menuEl = document.getElementById('namaKakitanganMenu');
+     if (!inputEl || !hiddenEl) return;
+
+     const isAdmin = Boolean(window.__bytesAttendIsAdmin);
+     const namaSesi = String((authSession && authSession.nama) || '').trim();
+
+     if (!isAdmin && namaSesi) {
+       namaStafDipilihSah = namaSesi;
+       hiddenEl.value = namaSesi;
+       inputEl.value = namaSesi;
+       inputEl.readOnly = true;
+       inputEl.style.background = '#f3f4f6';
+       inputEl.style.cursor = 'not-allowed';
+       if (clearBtn) clearBtn.classList.add('hidden');
+       if (menuEl) menuEl.classList.add('hidden');
+     } else {
+       inputEl.readOnly = false;
+       inputEl.style.background = '#ffffff';
+       inputEl.style.cursor = 'text';
+       if (clearBtn) clearBtn.classList.remove('hidden');
+  }
+}
 
     function showAppShell() {
       document.getElementById('authScreen').classList.add('hidden');
@@ -1609,9 +1637,13 @@
       document.getElementById('namaKakitanganSelect').value = '';
       const inputEl = document.getElementById('namaKakitanganInput');
       inputEl.value = '';
+      if (!window.__bytesAttendIsAdmin && authSession && authSession.nama) {
+        pilihNamaStaf(authSession.nama);
+        syncNamaKakitanganDenganSesi();
+        return;
       inputEl.focus();
       tapisDropdownStaf(true);
-    }
+      }
 
     function pilihNamaStaf(nama) {
       namaStafDipilihSah = String(nama || '').trim();
