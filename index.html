@@ -28,7 +28,7 @@
       --stat-coral: #fca48b;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
@@ -520,7 +520,6 @@
       flex: 1;
     }
 
-    /* BIRU: UI avatar gaya kad stat lembut (macam gambar no 2) */
     .avatar-circle {
       width: 44px;
       height: 44px;
@@ -538,35 +537,11 @@
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
     }
 
-    .avatar-cuti {
-      background: #ede9fe;
-      color: #4c1d95;
-      border-color: rgba(76, 29, 149, 0.16);
-    }
-
-    .avatar-kursus {
-      background: #e0f2fe;
-      color: #0c4a6e;
-      border-color: rgba(12, 74, 110, 0.16);
-    }
-
-    .avatar-hbh {
-      background: #ffe4e6;
-      color: #881337;
-      border-color: rgba(136, 19, 55, 0.16);
-    }
-
-    .avatar-lain {
-      background: #e4f7c8;
-      color: #253f06;
-      border-color: rgba(37, 63, 6, 0.16);
-    }
-
-    .avatar-panjang {
-      background: #fef3c7;
-      color: #92400e;
-      border-color: rgba(146, 64, 14, 0.18);
-    }
+    .avatar-cuti { background: #ede9fe; color: #4c1d95; border-color: rgba(76, 29, 149, 0.16); }
+    .avatar-kursus { background: #e0f2fe; color: #0c4a6e; border-color: rgba(12, 74, 110, 0.16); }
+    .avatar-hbh { background: #ffe4e6; color: #881337; border-color: rgba(136, 19, 55, 0.16); }
+    .avatar-lain { background: #e4f7c8; color: #253f06; border-color: rgba(37, 63, 6, 0.16); }
+    .avatar-panjang { background: #fef3c7; color: #92400e; border-color: rgba(146, 64, 14, 0.18); }
 
     .staff-name-txt {
       font-weight: 700;
@@ -584,59 +559,18 @@
       text-overflow: ellipsis;
     }
 
-    /* HIJAU: jenis cuti / catatan di-bold & diberi warna */
-    .note-highlight {
-      font-weight: 800;
-      padding: 1px 6px;
-      border-radius: 6px;
-      display: inline;
-    }
-
-    .note-cuti {
-      color: #5b21b6;
-      background: #f3e8ff;
-    }
-
-    .note-kursus {
-      color: #075985;
-      background: #e0f2fe;
-    }
-
-    .note-hbh {
-      color: #9f1239;
-      background: #ffe4e6;
-    }
-
-    .note-lain {
-      color: #253f06;
-      background: #e4f7c8;
-    }
-
-    .note-panjang {
-      color: #92400e;
-      background: #fef3c7;
-    }
+    .note-highlight { font-weight: 800; padding: 1px 6px; border-radius: 6px; display: inline; }
+    .note-cuti { color: #5b21b6; background: #f3e8ff; }
+    .note-kursus { color: #075985; background: #e0f2fe; }
+    .note-hbh { color: #9f1239; background: #ffe4e6; }
+    .note-lain { color: #253f06; background: #e4f7c8; }
+    .note-panjang { color: #92400e; background: #fef3c7; }
 
     @media (max-width: 640px) {
-      .staff-row {
-        padding: 11px 12px;
-      }
-
-      .avatar-circle {
-        width: 40px;
-        height: 40px;
-        border-radius: 12px;
-        font-size: 0.78rem;
-      }
-
-      .staff-name-txt {
-        font-size: 0.84rem;
-      }
-
-      .staff-sub-txt {
-        white-space: normal;
-        overflow-wrap: anywhere;
-      }
+      .staff-row { padding: 11px 12px; }
+      .avatar-circle { width: 40px; height: 40px; border-radius: 12px; font-size: 0.78rem; }
+      .staff-name-txt { font-size: 0.84rem; }
+      .staff-sub-txt { white-space: normal; overflow-wrap: anywhere; }
     }
 
     .cat-pill {
@@ -727,27 +661,9 @@
     .ck-toolbar { display: grid; grid-template-columns: 180px 1.5fr auto; gap: 10px; align-items: start; margin-bottom: 14px; }
     .filter-toolbar input, .filter-toolbar select, .ck-toolbar input { margin-bottom: 0; }
 
-    .graph-filters-grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .graph-filters-grid-4 input,
-    .graph-filters-grid-4 select {
-      margin-bottom: 0;
-    }
-
-    .graph-actions-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-
+    .graph-filters-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .graph-filters-grid-4 input, .graph-filters-grid-4 select { margin-bottom: 0; }
+    .graph-actions-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
     .graph-canvas-box { border: 1px solid var(--border); background: #f8faf5; border-radius: 16px; padding: 14px; margin-bottom: 12px; overflow-x: auto; }
     .graph-meta-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; font-size: 0.78rem; color: var(--muted); font-weight: 600; }
     .graph-staff-list { margin-top: 10px; }
@@ -782,7 +698,6 @@
   </style>
 </head>
 <body>
-  <!-- SKRIN LOG MASUK & DAFTAR MYSTEP/INTERN -->
   <section id="authScreen" class="auth-screen">
     <div class="auth-card">
       <div class="brand-left" style="margin-bottom: 10px;">
@@ -840,7 +755,6 @@
     </div>
   </section>
 
-  <!-- APLIKASI UTAMA -->
   <div id="appShell" class="app-shell hidden">
     <div id="drawerBackdrop" onclick="closeDrawer()"></div>
 
@@ -1202,7 +1116,7 @@
   </div>
 
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbxgN3M-4F1zpCjnHA-A-HgfF9tte0E2XtgsWTrOMFeE0pIwdEq4yiEwvQStIjjr2jQfjA/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbyi4IfZNvXlEreJQSvlhpjcJdHdtN6H-MLPxvmXDdOPXNF1EOa2_ap-fvuWZsAfGHY2og/exec';
     const GOOGLE_CLIENT_ID = '610585720331-vs1f9md4hnhfp44sqadondcbrfk5ml2k.apps.googleusercontent.com';
     const SESSION_TOKEN_KEY = 'bytesAttend_session_token_v1';
     const SESSION_AUTH_KEY = 'bytesAttend_auth_session_v1';
@@ -1294,7 +1208,7 @@
 
     function applyRolePermissions() {
       const role = String((authSession && authSession.peranan) || 'Viewer').toLowerCase();
-      const canWrite = role === 'admin' || role === 'kerani';
+      const canWrite = role === 'admin' || role === 'kakitangan' || role === 'kerani';
       const isAdmin = role === 'admin';
 
       const navIsytihar = document.getElementById('navIsytihar');
@@ -1302,8 +1216,9 @@
       if (navIsytihar) navIsytihar.classList.toggle('hidden', !canWrite);
       if (heroBtn) heroBtn.classList.toggle('hidden', !canWrite);
 
+      const displayRole = role === 'kerani' ? 'Kakitangan' : ((authSession && authSession.peranan) || 'Viewer');
       document.getElementById('sessionUserLabel').textContent = (authSession && (authSession.nama || authSession.emailOrId)) || '-';
-      document.getElementById('sessionRoleLabel').textContent = (authSession && authSession.peranan) || 'Viewer';
+      document.getElementById('sessionRoleLabel').textContent = displayRole;
 
       if (!canWrite && tabSemasa === 'isytihar') {
         selectPage('dashboard');
@@ -1984,8 +1899,11 @@
     }
 
     function isRekodCk(r) {
+      if (!r) return false;
+      const kat = String(r.kategori || '').trim();
+      if (kat !== 'Cuti Rehat / Cuti Kecemasan / Cuti Sakit') return false;
       const cat = String(r.catatan || '').toUpperCase();
-      return cat.includes('CK') || cat.includes('KECEMASAN');
+      return /\bCK\b/.test(cat) || cat.includes('CUTI KECEMASAN') || cat.includes('KECEMASAN');
     }
 
     function renderCkRekod() {
@@ -2196,7 +2114,6 @@
       document.body.appendChild(overlay);
     }
 
-    // --- SWIPE / SLIDE DRAWER ---
     (() => {
       const OPEN_SWIPE_MIN_PX = 42;
       const CLOSE_SWIPE_MIN_PX = 45;
