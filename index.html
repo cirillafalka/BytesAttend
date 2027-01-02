@@ -732,8 +732,8 @@
         </div>
         <button type="button" class="auth-back hidden" id="authBackBtn" onclick="switchAuthTab('login')">← Kembali</button>
         <div class="auth-heading">
-          <h1 id="authTitle">Selamat Kembali</h1>
-          <p id="authSub">Sambung semula dari tempat anda berhenti.</p>
+          <h1 id="authTitle">Selamat Datang</h1>
+          <p id="authSub">Kami Menghargai Kerjasama Anda, Warga JPPH Melaka.</p>
         </div>
       </div>
 
@@ -1214,7 +1214,7 @@
       document.getElementById('waveRegister').classList.toggle('hidden', isLogin);
       document.getElementById('authBrand').classList.toggle('hidden', !isLogin);
       document.getElementById('authBackBtn').classList.toggle('hidden', isLogin);
-      document.getElementById('authTitle').innerHTML = isLogin ? 'Selamat Kembali' : 'Cipta<br>Akaun<br>Baharu';
+      document.getElementById('authTitle').innerHTML = isLogin ? 'Selamat Datang' : 'Cipta<br>Akaun<br>Baharu';
       document.getElementById('authSub').classList.toggle('hidden', !isLogin);
       window.scrollTo(0, 0);
       if (isLogin) initGoogleSignIn();
