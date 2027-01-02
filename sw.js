@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bytesattend-v31';
+const CACHE_NAME = 'bytesattend-v32';
 const ASSETS = [
   './',
   './index.html',
